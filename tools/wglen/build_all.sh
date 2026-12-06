@@ -319,10 +319,11 @@ $K pace_gate "$prev/watkins.erp" "$R/tracks/watkins_glen/ai_pace_reference.json"
 $K fom_gate "$prev/watkins.erp" > "$H/gate_fom.log" 2>&1 || G_FAIL="$G_FAIL fom"   # 0.55, lesson 48: the generic car against McLaren
 $K pkg_audit "$prev" --bahrain "$B/bahrain_common.erp" --b2 "$R/vendor/kuwait-f1-mod/game_files/decoded/b2pkg" \
     --json "$H/pkg_audit.json" > "$H/gate_pkg.log" 2>&1 || G_FAIL="$G_FAIL pkg_audit"
+$K trackinfo_gate "$prev/watkins.erp" > "$H/gate_trackinfo.log" 2>&1 || G_FAIL="$G_FAIL trackinfo"   # lesson 27
 $K origin_test "watkinsglen=$prev/watkins.erp" > "$H/gate_origin.log" 2>&1
 $PY -c "import re,sys; m=re.search(r'a line\+route: median +([-+0-9]+)', open('$H/gate_origin.log').read()); sys.exit(0 if m and abs(int(m.group(1))) <= 10 else 1)" \
     || G_FAIL="$G_FAIL origin"
-cat "$H/gate_pace.log" "$H/gate_fom.log"; tail -1 "$H/gate_pkg.log"; tail -1 "$H/gate_origin.log"
+cat "$H/gate_pace.log" "$H/gate_fom.log" "$H/gate_trackinfo.log"; tail -1 "$H/gate_pkg.log"; tail -1 "$H/gate_origin.log"
 if [ -n "$G_FAIL" ]; then log "GATES FAILED:$G_FAIL (no zip)"; exit 1; fi
 log "gates PASS (markup gate ran at its step)"
 KEEP="$(dirname "$prev")/"                       # the final stage's folder (prev is <stage>/package)

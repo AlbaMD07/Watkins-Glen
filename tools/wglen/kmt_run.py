@@ -90,6 +90,14 @@ EDITS: dict[str, list[tuple[str, str, object]]] = {
         ("WALL_MARGIN_M = 1.5 ", f"WALL_MARGIN_M = {float(os.environ.get('ARAGON_TS_WALL_MARGIN_M', '5'))} ", 1),
     ],
     "camtrack.trackinfo": [
+        ("                hf.tiles[(r, c)] = t\n                hf.order.append((r, c))\n    return hf\n",
+         "                hf.tiles[(r, c)] = t\n                hf.order.append((r, c))\n"
+         "    # Watkins Glen (lesson 27): tile 0 is grid cell (0, 0), as in EA's Bahrain and in Autopolis (whose (0, 0) holds\n"
+         "    # no data at all); W2 started at (0, 2) and the game crashed loading it (a 64 MB stack allocation in its reader)\n"
+         "    if (0, 0) not in hf.tiles:\n"
+         "        hf.tiles[(0, 0)] = np.zeros((TILE, TILE), np.uint16)\n"
+         "    hf.order = [(0, 0)] + [rc for rc in hf.order if rc != (0, 0)]\n"
+         "    return hf\n", 1),
         ('    xmin, xmax = x0 + ii.min(), x0 + ii.max() + 1\n    zmin, zmax = z0 + jj.min(), z0 + jj.max() + 1\n    sub = h[ii.min():ii.max() + 1, jj.min():jj.max() + 1]\n',
          "    # Road America (RA lesson 17): the tile grid's origin is the one (4 m steps) whose 128 m tiles the data touch fewest;\n    # the heights are the same, only where the tile edges fall moves (6.4 km of track needed 70 tiles from the data's\n    # corner; EA's Bahrain ships 64 and 87 crashed the game on loading, KMT test S1L_T)\n    _bi, _bj = (ii - ii.min()) // 4, (jj - jj.min()) // 4          # 4 m blocks: a block lies in one tile at every shift\n    _blk = np.unique(_bi.astype(np.int64) * 100000 + _bj)\n    _bi, _bj = _blk // 100000, _blk % 100000\n    _best = None\n    for _dx in range(0, TILE, 4):\n        _ti = (_bi * 4 + _dx) // TILE\n        for _dz in range(0, TILE, 4):\n            _n = len(np.unique(_ti * 100000 + (_bj * 4 + _dz) // TILE))\n            if _best is None or _n < _best[0]:\n                _best = (_n, _dx, _dz)\n    _, _dx, _dz = _best\n    h = np.pad(h, ((_dx, 0), (_dz, 0)), constant_values=np.nan)\n    ok = np.isfinite(h)\n    ii, jj = np.nonzero(ok)\n    x0, z0 = x0 - _dx, z0 - _dz\n    i0, j0 = ii.min() - _dx, jj.min() - _dz\n    xmin, xmax = x0 + i0, x0 + ii.max() + 1\n    zmin, zmax = z0 + j0, z0 + jj.max() + 1\n    sub = h[i0:ii.max() + 1, j0:jj.max() + 1]\n", 1),
     ],
