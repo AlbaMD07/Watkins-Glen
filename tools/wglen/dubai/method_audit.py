@@ -11,12 +11,12 @@ Per track:
             773 kg: EA's definition, Bahrain / Melbourne / Miami within -0.5..+0.8%)
   brakes    brake lines per corner and per km, gates per km, the range of the per-line braking and curvature
             modifiers (EA, 28 tracks: braking always 1.0, curvature 0.81-1.50)"""
-import glob, json, sys
+import glob, json, os, sys
 from collections import Counter
 from pathlib import Path
 import numpy as np
 
-EA_LIB = "/home/user/work/kmt/game_files/ai_library/KMT_ai_library"
+EA_LIB = os.environ.get("EA_LIB", str(Path(__file__).resolve().parents[3] / "third_party_private/ai/KMT_ai_library"))   # Watkins Glen: this repo's library
 TEAM = "/f1_2026_vehicle_package/mclaren/"
 
 

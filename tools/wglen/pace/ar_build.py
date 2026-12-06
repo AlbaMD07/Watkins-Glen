@@ -58,15 +58,27 @@ def keep_zones(doc, before=4):
                     for e in cs_n.elements() if int(e.get("gate_id")) in main], key=lambda z: z[0])
     bl = sorted(main.index(g) for b, g in sp.brake if b < 900)
     moved = []
-    for j in bl:
-        if any(a <= j <= b for a, b, *_ in zones):
+    own = len(bl) == len(zones)      # Watkins Glen (lesson 26): one line per zone, in lap order: line k is zone k's
+    for n_, j in enumerate(bl):
+        if own and zones[n_][0] <= j <= zones[n_][1]:
             continue
-        k = min(range(len(zones)), key=lambda k: min(abs(j - zones[k][0]), abs(j - zones[k][1])))
+        if not own and any(a <= j <= b for a, b, *_ in zones):
+            continue
+        if own:                       # its own zone reaches it; a neighbour gives way up to (never past) its own line
+            k = n_
+        else:
+            k = min(range(len(zones)), key=lambda k: min(abs(j - zones[k][0]), abs(j - zones[k][1])))
         z = zones[k]
         if j < z[0]:
+            if own and k > 0 and zones[k - 1][1] >= j - before:
+                zones[k - 1][1] = max(bl[k - 1], j - before - 1)
+                zones[k - 1][3].set("gate_id", str(main[zones[k - 1][1]]))
             lo = zones[k - 1][1] + 1 if k > 0 else 0
             z[0] = max(lo, j - before)
         else:
+            if own and k + 1 < len(zones) and zones[k + 1][0] <= j + 1:
+                zones[k + 1][0] = min(bl[k + 1], j + 2)
+                zones[k + 1][2].set("gate_id", str(main[zones[k + 1][0]]))
             hi = zones[k + 1][0] - 1 if k + 1 < len(zones) else N - 1
             z[1] = min(hi, j + 1)
         assert z[0] <= j <= z[1], ("brake line can't join a zone", j, z[:2])
@@ -75,6 +87,7 @@ def keep_zones(doc, before=4):
     for p, q in zip(zones, zones[1:]):
         assert p[0] <= p[1] < q[0] <= q[1], (p[:2], q[:2])
     empty = [(main[a], main[b]) for a, b, *_ in zones if not any(a <= j <= b for j in bl)]
+    assert not own or all(a <= j <= b for (a, b, *_), j in zip(zones, bl)), "a zone without its own line"
     return doc, {"kept": "Aragón's corner zones (route9 complexes, regate)", "zones": [(main[a], main[b]) for a, b, *_ in zones],
                  "zones_stretched": moved, "zones_without_brake_line": empty}
 R12.fix_corners = keep_zones
