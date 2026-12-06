@@ -1,9 +1,29 @@
 {
- "ac_source": {"file": "lilski_watkins_glen_1.1.7z", "bytes": 297749616,
-               "sha256": "72e2ed2e4909a8a329387779d26e4f94862f1ecef48424580fc7125609d04423", "received": "2026-12-06",
-               "layout": "boot"},
- "game_files": {"file": "Dubai_game_files.zip", "bytes": 881848171,
-                "sha256": "9a4cf336e3a2e17d936ee45eda1e0a30873c1ca297ac6ec8e136c1307862ef5c", "received": "2026-12-06"},
- "database": {"file": "gamedatabases.2025.bin", "bytes": 19341847, "dated": "2026-11-17",
-              "sha256": "2db2c2350403a4f0ff0aa096cd88beb1f77c5330e868fcef109facdcbee5e0cf"}
+ "ac_source": {
+  "file": "lilski_watkins_glen_1.1.7z",
+  "bytes": 297749616,
+  "sha256": "72e2ed2e4909a8a329387779d26e4f94862f1ecef48424580fc7125609d04423",
+  "received": "2026-12-06",
+  "layout": "boot"
+ },
+ "game_files": {
+  "file": "Dubai_game_files.zip",
+  "bytes": 881848171,
+  "sha256": "9a4cf336e3a2e17d936ee45eda1e0a30873c1ca297ac6ec8e136c1307862ef5c",
+  "received": "2026-12-06"
+ },
+ "database": {
+  "file": "gamedatabases.2025.bin",
+  "bytes": 19341847,
+  "dated": "2026-11-17",
+  "sha256": "2db2c2350403a4f0ff0aa096cd88beb1f77c5330e868fcef109facdcbee5e0cf"
+ },
+ "autopolis": {
+  "what": "Autopolis (KMT fixes) 1.2.1, Swofty id kmt.autopolis-fixed (Sviter's 1.1.5 through KMT's fix kit; KMT docs/reviews/AUTOPOLIS.md)",
+  "received": "2026-12-06, from the user (Drive)",
+  "zip_sha256": "0a42503b01d28622043418bdfc2b7743e4bb1f3d0af5242fea23654085e56b67",
+  "erp_sha256": "42c6b59fefae0a3d5e661025ea9c1deeaa427521aae1565c938036766c7b7c5e",
+  "why_1_2_1_serves": "KMT's fix changes only Autopolis's own VPTimes (AI pace records); route4/5 copy six shared EA resources (sequence data, default.ppkb) and read its layout, both as in 1.1.5 (lesson 20)",
+  "where": "third_party_private/autopolis/ (git-ignored)"
+ }
 }
