@@ -5,6 +5,8 @@
 set -e
 R="$PWD"
 . tools/wglen/env.sh
+mkdir -p work
+[ -f third_party_private/wg_ac/SHIFT.txt ] || $PY -I tools/wglen/shift_source.py third_party_private/wg_ac_orig third_party_private/wg_ac > work/shift_source.log   # the grid fit (lesson 11)
 export PYTHONPATH="$PYTHONPATH:$R/vendor/kuwait-f1-mod/tools/trackgen"
 IN="$R/work/inputs_v1"
 $PY -I tools/wglen/prepare_inputs.py third_party_private/wg_ac "$IN" > work/prepare.log

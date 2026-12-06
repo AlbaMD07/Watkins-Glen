@@ -10,7 +10,7 @@ centerline:
   z_smoothing_m: 10.0           # Aragón 0.27: 10 m keeps the crests, halves the profile's kinks
   sample_step_m: 2.0
 start_finish:
-  xy: [-403.547, 623.214]       # AC_TIME_0 gate centre (lt.kn5, boot)
+  xy: [-403.547, 508.214]       # AC_TIME_0 gate centre (lt.kn5, boot; every xy here is in the shifted frame, lesson 11)
 road:
   width_profile: width_asph.csv # asphalt edge from LilSki's physics road (01road etc.; median 11.5 m)
   width_smoothing_m: 8.0        # Aragón 0.40: straight lines on straights, no squiggles
@@ -25,7 +25,7 @@ pit:
   centerline: pit_lane.csv      # the AC pit-lane AI line
   boxes: 11
   box_spacing_m: 15.0           # EA's pitch (KMT's default 18 m left 11 boxes 180 m long: "do not fit", compressed)
-  box_range_m: [412.5, 582.5]   # the 11 at 15 m (150 m) + trackgen's 20 m margin, centred in LilSki's 43 boxes
+  box_range_m: [412.500, 467.500]   # the 11 at 15 m (150 m) + trackgen's 20 m margin, centred in LilSki's 43 boxes
                                 #   (pit s 299-696, 9.2 m pitch, middle 497.5; the finish line is at pit s 494)
   wall_follow_csv: pit_wall_follow.csv   # LilSki's pit wall (01WALL.001, armco.010, NParmco.011; pit_wall_follow_ac.py)
   wall_thickness_m: 0.30        # his wall, measured: 6.86-7.16 m from the track's centre, his edge line at 6.6-6.9 m,
@@ -33,10 +33,10 @@ pit:
                                 #   Road America's 1.2 m would stand 0.9 m inside the race road
   wall_from_s_m: 263.0          # where his wall starts and ends (pit s 263-861: pit_wall_follow run 0)
   wall_to_s_m: 861.0
-  speed_limit_xy: [[-435.116, 395.962], [-324.896, 964.449]]   # pit s 263 (his wall begins: the lane is walled off,
+  speed_limit_xy: [[-435.116, 280.962], [-324.896, 849.449]]   # pit s 263 (his wall begins: the lane is walled off,
                                 #   36 m before his first box) to 861.8, 20 m before the merge (pit s 881.8; lesson RA 20)
-  entry_xy: [-437.637, 372.841] # pit s 241: where the lane leaves the race road (tools/wglen/pit_measure.py)
-  exit_xy: [-306.51, 966.767]   # pit s 882: the merge past Turn 1, where the lane's asphalt joins the race road
+  entry_xy: [-437.637, 257.841] # pit s 241: where the lane leaves the race road (tools/wglen/pit_measure.py)
+  exit_xy: [-306.510, 851.767]   # pit s 882: the merge past Turn 1, where the lane's asphalt joins the race road
                                 #   (clearance +5.5 m at 879, -2.5 m at 883; his blend line runs on to the Esses)
 markings:
   grid_slots: 22
@@ -44,8 +44,8 @@ markings:
   grid_reference: finish_line
 timing:
   sector_s_m:
-    - {xy: [239.691, 262.499]}  # AC_TIME_1 (s 1,435)
-    - {xy: [-374.603, -655.518]} # AC_TIME_2 (s 3,482)
+    - {xy: [239.691, 147.499]}  # AC_TIME_1 (s 1,435)
+    - {xy: [-374.603, -770.518]} # AC_TIME_2 (s 3,482)
 collision:                      # Aragón 0.27 (test 3): 2 m rows where a 4 m quad twists or sags, else 4 m
   station_stride: 2
   fold_tol_m: 0.002

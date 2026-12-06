@@ -1,5 +1,5 @@
 #!/bin/sh
-# Road America, the whole build from LilSki's layout and the user's game files to a linted package.
+# Watkins Glen, the whole build from LilSki's layout and the user's game files to a linted package.
 # Run from the repo root:  sh tools/wglen/build_all.sh [tag]      (logs and outputs in work/, private)
 #
 # Order (docs/PLAN.md §10-11): geometry -> trackgen -> collision -> terrain -> lighting -> KMT's assemble and
@@ -11,6 +11,8 @@ TAG="${1:-0.17}"
 R="$PWD"
 sh tools/wglen/link_game_files.sh
 . tools/wglen/env.sh
+mkdir -p work
+[ -f third_party_private/wg_ac/SHIFT.txt ] || $PY -I tools/wglen/shift_source.py third_party_private/wg_ac_orig third_party_private/wg_ac > work/shift_source.log   # the grid fit (lesson 11)
 export PYTHONPATH="$PYTHONPATH:$R/vendor/kuwait-f1-mod/tools/trackgen:$R/vendor/kuwait-f1-mod/tools/camtrack:$R/tools/wglen/dubai:$R/vendor/kuwait-f1-mod/tools/telemetry:$R/vendor/kuwait-f1-mod/tools/audit/community/audit"
 K="$PY $R/tools/wglen/kmt_run.py"
 W="$R/work/a1"
@@ -24,7 +26,7 @@ log() { echo "[$(date +%H:%M:%S)] $*"; }
 # BUILD_FROM=assemble: reuse work/a1's geometry, collision, terrain, walls and lighting (each stage's inputs unchanged
 # since they were made: the caller's responsibility; for a code-only change after the lighting stage)
 # EA's garage set behind LilSki's pit boxes (values explained at garage_boxes.py below; set here: BUILD_FROM skips that block)
-GAR_FIRST=840; GAR_PITCH=15; GAR_LAT=6.95
+GAR_FIRST=415; GAR_PITCH=15; GAR_LAT=7.94
 # BUILD_FROM=manifest: the finished stages up to the tree reach step are reused (h_<tag>/reach/package, the only stage
 # copy next_stage keeps); the manifest, lint and gates run again (for a failure after it)
 if [ "${BUILD_FROM:-}" = manifest ]; then
@@ -34,7 +36,7 @@ else
 if [ "${BUILD_FROM:-}" != assemble ]; then
 log "geometry"
 $PY tools/wglen/prepare_inputs.py third_party_private/wg_ac work/inputs_v1 > "$W/prepare.log"
-$PY tools/wglen/kerbs_ac.py work/inputs_v1 > "$W/kerbs_ac.log"                     # LilSki's 31 kerb runs
+$PY tools/wglen/kerbs_ac.py work/inputs_v1 > "$W/kerbs_ac.log"                     # LilSki's 24 kerb runs
 cp tracks/watkins_glen/trackgen/watkinsglen.yaml work/inputs_v1/
 $PY tools/wglen/trees_xz.py third_party_private/wg_ac work/inputs_v1/trees_xz.json > "$W/trees_xz.log"   # soundzones' trees
 export ARAGON_TREES="$R/work/inputs_v1/trees_xz.json"
@@ -94,9 +96,9 @@ PY
 TRN0="$W/collision_tg/watkins_terrain.trn"     # trackgen's collision: the ground the scenery and walls stand on
 
 # EA's garage set behind LilSki's pit boxes: garage 1's box at GAR_FIRST m of pit lane, EA's pitch, the car stop GAR_LAT m
-# from the lane line.  Road America has no pit garages (open stalls, his paddock wall at 12.4 m and the access road
-# behind): EA's 12 garages stand centred on his 43 boxes (pit s 745-1,102; ours 840-1,005), the car stop where his
-# boxes are (9.45 m from his line - the line's 2.5 m shift), and their boxes cut his paddock wall and fence there.
+# from the lane line.  Watkins Glen: EA's 12 garages stand centred on his 43 boxes (pit s 299-696, middle 497.5; ours
+# 415-580), the car stop where his boxes are (9.64 m from his line - the line's 1.7 m shift = 7.94 m), and their boxes
+# cut his buildings there (functional.py cutbox).
 $PY tools/wglen/garage_boxes.py "$GD" $GAR_FIRST $GAR_PITCH $GAR_LAT "$W/garage_boxes.json" > "$W/garage_boxes.log"
 
 # (Aragón cut Fenryr's start-light box and podium here; LilSki has neither: functional.py cutbox passes the garages)

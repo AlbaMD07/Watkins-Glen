@@ -21,7 +21,7 @@ from shapely.geometry import Polygon
 
 from acformats import kn5
 
-HIS = {"LAND1", "GRASSInside", "GRASSOutside", "GRASSTALL", "GRASSTALLOUT", "OUTERLAND", "SANDTRAP"}   # LilSki's land.kn5 ground
+HIS = {"GRASS", "LAND1", "LAND2", "asphaltlight", "concrete", "SANDTRAP"}   # Watkins Glen: LilSki's land.kn5 ground
 SEAL_M = 0.0           # 0.42: was 0.3 (closed the hairlines between his triangles): it also clipped our ground under real gaps in his mesh, holes to the backstop; ours shows there now (his colour since 0.38)
 MIN_PIECE_M2 = 0.5     # apron slivers smaller than this go
 BACKSTOP_M = 1.5       # 0.34: what the clip removes stays, this far down (the user's 0.32 / 0.33 photos: see-through

@@ -199,7 +199,7 @@ def _separate_boards(k):
 # where his crests rise above it.
 # Road America: LilSki's visible ground, land.kn5 (LAND1 the infield strips, GRASSInside / GRASSOutside / GRASSTALL* his
 # unique 1.2 km colour maps, OUTERLAND the 22 km far plane; SANDTRAP is drawn by trackgen and left out)
-HIS_GROUND = {"LAND1", "GRASSInside", "GRASSOutside", "GRASSTALL", "GRASSTALLOUT", "OUTERLAND"}
+HIS_GROUND = {"GRASS", "LAND1", "LAND2", "asphaltlight", "concrete"}   # Watkins Glen: land.kn5 (VLARGE, his far plane, is excluded)
 HIS_GROUND_FILE = "land.kn5"
 HIS_GROUND_SINK_M = float(os.environ.get("ARAGON_HIS_GROUND_SINK_M", "0.05"))
 HIS_OVER_APRON_SINK_M = float(os.environ.get("ARAGON_HIS_OVER_APRON_SINK_M", "0.2"))
@@ -400,6 +400,13 @@ def _install_apron_meet():
 # Road America: AC-only nodes inside materials that stay: the camera-facing crowd cards (CAMERAFACING_*: AC turns them to
 # the camera; static in the game they'd be flat boards; EA's crowd fills his bleachers: crowd_seats.py)
 DROP_NODES = ("CAMERAFACING",)
+# Watkins Glen: his barrier pieces share texture atlases with his buildings (TSO1: catchfence.big/.med/.small, barrierSAND,
+# the flag stations; TSO2: cfence; TSO10: flagstationWRAP*; signs1: the brake markers bmarker*, EA's knock-over boards
+# stand instead): with EA_BARRIERS (build_scenery.sh exports WG_DROP_BARRIER_NODES=1) they leave the import by node name
+DROP_NODES_BARRIERS = ("catchfence", "barrierSAND", "cfence", "flagstation", "bmarker", "walltires", "tirewall", "armco",
+                       "NParmco", "orange armco")
+if os.environ.get("WG_DROP_BARRIER_NODES") == "1":
+    DROP_NODES = DROP_NODES + DROP_NODES_BARRIERS
 
 
 def _drop_nodes(k) -> int:
@@ -477,7 +484,7 @@ PIT_CELL_M = 0.25
 # at 12.7-13.4 m): the outer PIT_EDGE_M of the drawn pit lane does not count as pit lane.
 PIT_EDGE_M = float(os.environ.get("ARAGON_PIT_EDGE_M", "1.5"))
 WALL_KEEP_M = float(os.environ.get("ARAGON_WALL_KEEP_M", "0"))   # Road America: his pit wall leaves the import (EA_BARRIERS)   # Fenryr's pit wall footprint, dilated: kept
-PIT_WALL_MATS = {"WALLS"}
+PIT_WALL_MATS = {"pitwall"}            # Watkins Glen: his pit wall 01WALL.001 (material pitwall)
 PIT_WALL_FILE = "lilski_watkins_glen.kn5"
 # 0.37: Fenryr's podium balcony (the floor MI_ara_paddock_wall_01, its front lip MI_ara_paddock_podium, its glass railing
 # MI_ara_paddock_fences) overhangs the pit apron 3.3 m up, under OVERHEAD_M: the keep-out dropped its outer half (876 +

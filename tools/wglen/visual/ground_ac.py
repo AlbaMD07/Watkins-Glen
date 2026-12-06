@@ -36,10 +36,13 @@ RAMP0, RAMP1 = 1.0, 8.0
 NEAR_M, FAR_M = 25.0, 40.0          # 0.25: his visible ground blends in past NEAR_M (lint's 25 m band)
 # Road America (LilSki): physics keys of phy.kn5 (ROAD, GRASS, SAND, OUT, PITS, KERB) and land.kn5 (CURB); his
 # visible ground is land.kn5's ground materials (lesson 8)
-AC_GROUND = re.compile(r"^\d*(ROAD|CURB|GRASS|SAND|OUT|KERB|PITS)")
-AC_PHYSICS_FILES = ("phy.kn5", "land.kn5")
+# Watkins Glen (lessons 2-3): every ground physics key of phy.kn5, read case-insensitively (his road is 01road); his
+# visible ground is land.kn5's GRASS, LAND1, LAND2, asphaltlight (paved run-off), concrete and SANDTRAP (VLARGE, his far
+# plane, is not ground here)
+AC_GROUND = re.compile(r"^\d+(ROAD|OAD|CURB|GRASS|SAND|OUT|PITS|CLASSIC|PADDOCK)", re.I)
+AC_PHYSICS_FILES = ("phy.kn5",)
 AC_VISUAL_FILE = "land.kn5"
-AC_VISUAL_GROUND = {"LAND1", "GRASSInside", "GRASSOutside", "GRASSTALL", "GRASSTALLOUT", "OUTERLAND", "SANDTRAP"}
+AC_VISUAL_GROUND = {"GRASS", "LAND1", "LAND2", "asphaltlight", "concrete", "SANDTRAP"}
 FIXED = {"Road_Surface", "Road_Lines", "Kerbs", "Pit_Surface", "Pit_Lines", "Pit_Wall", "Pit_Paddock", "Pit_BoxMarks",
          "Marking_Grid", "Marking_OvertakeLines", "Marking_StartFinish",
          "COL_Road", "COL_Kerb", "COL_Pit", "COL_PitWall"}

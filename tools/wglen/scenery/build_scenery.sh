@@ -1,5 +1,5 @@
 #!/bin/sh
-# Road America: the terrain render mesh with LilSki's AC scenery (private: personal use only).
+# Watkins Glen: the terrain render mesh with LilSki's AC scenery (private: personal use only).
 #   sh tools/wglen/scenery/build_scenery.sh [out dir] [field: drape|zero]     (from the repo root)
 # Inputs: trackgen visual OBJ, gamedata, collision TRN; by default the read-only snapshots in work/scenery/inputs,
 # else SC_OBJ, SC_GD, SC_TRN (build_all.sh passes the live ones); SC_CUT: garage cut boxes (garage_boxes.py).  Writes <out>/watkins_terrain.erp (namespace
@@ -32,20 +32,24 @@ else
         --collision "$TRN" --field "$OUT/align/lift.npz" --out "$OUT/align/drape.npz" > "$OUT/align/drape.log" 2>&1
     F="$OUT/align/drape.npz"
 fi
-# Road America (LilSki's files, docs/reviews/RA_SOURCE.md): left out: what trackgen draws (his road, kerbs, kerb ends and
-# edges, pit marks, oil, wear, the road split; groove.kn5's rubber, lines and blends and sandtrapblends.kn5 are not
-# imported at all), his gravel (SANDTRAP: trackgen's gravel), and AC-only kn5s (crew, people, animated marshals, blimp,
-# plane, spawns), OUTERLAND and TREEWALL (his 22 km far plane and the tree-line cards out to 5 km: beyond terraingen's 2,048 m grid, as Aragón's far terrain).  His ground (LAND1, GRASS*, OUTERLAND), ROCKS, LTROAD (access roads; the keep-out cuts what lies on ours),
-# buildings, bridges, bleachers, signs, vehicles, tents and light towers are kept.
-EX="CURBS|CURBENDS|CURBEDGE|ROAD|DRKROAD|ROADSPLIT|WEAR|WEAR2|PITMARKS|OILSTAINS|SANDTRAP|OUTERLAND|TREEWALL"
-# EA_BARRIERS=1: his walls, tyre walls, armco, SAFER, catch fences and fences leave the import; EA's pieces stand on every
-# collision wall instead (tools/wglen/eabarriers.py).  His bridges, tunnels (TSO1) and buildings stay.
-if [ "${EA_BARRIERS:-0}" = 1 ]; then EX="$EX|TIRES|TIRES.ORANGE|WALLTIRES|TIREWALL|WALLRUBBER|WALLS|WALLSIGNS|WALLSIGNS2|ARMCO|safer1|safer2|catchfence|catchfence2|FENCE|METAL2"; fi
-# EA_DRESS=1: his tree and bush cards leave the import (EA's broadleaf stand at their places: tools/wglen/ea_trees.py);
-# (his TREEWALL is always out: above)
-if [ "${EA_DRESS:-0}" = 1 ]; then EX="$EX|TREE1|TREE2|TREE3|BUSH"; fi
+# Watkins Glen (LilSki's files, source/SOURCE.md): left out: what trackgen draws (his road `asphalt`, kerbs CURB and
+# CURBEND, the edge and pit lines, the road blends, decals, wear, oil and burn-outs, the finish line, drains; the groove
+# files are not imported at all), his gravel (SANDTRAP: trackgen's gravel), VLARGE (his 32 km far plane, beyond
+# terraingen's 2,048 m grid, as Road America's OUTERLAND) and TREELINE (his tree-line cards round the edge, as Road
+# America's TREEWALL).  AC-only files are not imported (pitobjects: AC's pit crew and its 43 transporters; people, cf:
+# spectator cards; lights: night interiors; blimp, planes).  His ground (GRASS, LAND1, LAND2, asphaltlight: his paved
+# run-off, concrete), buildings, bridges, towers, signs, vehicles, tents and light towers are kept.
+EX="asphalt|CURB|CURBEND|lines|linespit|ROADBLEND|STRP_TRANSITIONS_2_|WEAR|oilstains|pitburnouts|SFLINE|drains|drainspit|T1Signs|SANDTRAP|VLARGE|TREELINE"
+# EA_BARRIERS=1: his tyre walls, armco, SAFER, catch fences, chain fences, sand barriers, pit wall and the marshals'
+# fenced flag stations leave the import; EA's pieces stand on every collision wall instead (tools/wglen/eabarriers.py)
+# and EA's marshal kits at his flag stations (hut_posts.py).  Materials here; the pieces that share his texture atlases
+# (TSO1, TSO2, TSO10, signs1) with buildings go by node name (tg_run.py DROP_NODES_BARRIERS).  His static marshals
+# (MARSHAL) leave with them.  His bridges and buildings stay.
+if [ "${EA_BARRIERS:-0}" = 1 ]; then EX="$EX|TIRES|TIREWALL|ARMCO|catchfence|CFENCE|safer1|safer2|pitwall|FENCES|MARSHAL"; export WG_DROP_BARRIER_NODES=1; fi
+# EA_DRESS=1: his tree cards leave the import (EA's broadleaf stand at their places: tools/wglen/ea_trees.py)
+if [ "${EA_DRESS:-0}" = 1 ]; then EX="$EX|TREE1|TREE2|TREE3|TREE4|TREE5|bushes"; fi
 $T terraingen build --obj "$OBJ" --gamedata "$GD" --out "$OUT" \
-    --cache "$S/cache" --ac-kn5 "$FN/land.kn5" "$FN/lilski_watkins_glen.kn5" "$FN/objects.kn5" "$FN/trees.kn5" "$FN/veh.kn5" "$FN/generators.kn5" \
+    --cache "$S/cache" --ac-kn5 "$FN/land.kn5" "$FN/lilski_watkins_glen.kn5" "$FN/trees.kn5" "$FN/veh.kn5" "$FN/endurance.kn5" \
     --ac-alignment "$OUT/align/alignment.json" --ac-field "$F" --ac-collision "$TRN" \
     --ac-keepout --ac-visible-ground --ac-exclude "$EX" ${SC_CUT:+--ac-cut-boxes "$SC_CUT"} > "$OUT/terrain.log" 2>&1
 cd "$R"

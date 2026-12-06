@@ -25,13 +25,15 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-# Road America (lesson 10): LilSki's pit wall face is 3.5-4.2 m (median 3.8) from his line along the garages (pit s
-# 838-1,008), so a stand's front (face - 2.17) stood 1.6 m from the line; Bahrain's stands are 4.0 m from the fast
-# lane's centre: the line moves 2.5 m (stands 4.1 m), over his boxes and the garages (pit s 800-1,050, 40 m ramps)
-SHIFT_M = 2.5
-A0, A1, B0, B1 = 760.0, 800.0, 1050.0, 1090.0   # pit s: ramp in, full shift, ramp out
+# Watkins Glen (lesson 9): LilSki's pit wall face is 4.46 m (median) from his line along the garages (pit s 263-861),
+# so a stand's front (face - 2.17) would stand 2.29 m from the line; Bahrain's stands are 4.0 m from the fast lane's
+# centre: the line moves 1.7 m (stands 3.99 m), over his 43 boxes (pit s 299-696) with 40 m ramps: in from 250 (the
+# lane is clear of the race road from 241) and out by 740 (the lane narrows into Turn 1 after 720: garage-side paving
+# 9.2 m at 720, 4.9 m at 760).  His lane is paved 21 m wide on the garage side along the boxes.
+SHIFT_M = 1.7
+A0, A1, B0, B1 = 250.0, 290.0, 700.0, 740.0     # pit s: ramp in, full shift, ramp out
 LINE_FROM_FACE_M = 2.5
-E0, E1, E2, E3 = 740.0, 770.0, 870.0, 905.0        # Aragón 0.53's exit centring: off at Road America (no evidence)
+E0, E1, E2, E3 = 740.0, 770.0, 870.0, 905.0        # Aragón 0.53's exit centring: off (no evidence; as Road America)
 EXIT_MAX_M = 0.0
 EXIT_SMOOTH_M = 21.0
 INSET_M = 0.15                                   # trackgen pit.line_inset_m default

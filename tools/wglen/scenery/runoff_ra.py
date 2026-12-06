@@ -1,7 +1,8 @@
-"""Road America's run-off in LilSki's own shapes (Aragón's runoff_fenryr.py, step 2; Dubai lessons 71-72), from his
-physics surfaces, which match his drawn ground (his visual SANDTRAP = physics SAND, 1,884 triangles each):
+"""Watkins Glen's run-off in LilSki's own shapes (Road America's tool, from Aragón's runoff_fenryr.py, step 2; Dubai
+lessons 71-72), from his physics surfaces (prepare_inputs.py classes):
 
-    paved   01OUT (his paved run-off: T1, T5, T8, Canada) and 01ROAD/02ROAD beyond the track's asphalt edge
+    paved   02OUT (his paved run-off), his road beyond the track's asphalt edge (the short course's connectors, the
+            old straight's ends) and 01classic (the Classic layout's straight beside the Inner Loop)
     gravel  01SAND
     grass   01GRASS
 
@@ -30,7 +31,7 @@ SIMPLIFY_M = 0.4
 MIN_PIECE_M2 = 12.0
 BAND_M = 60.0                 # trackgen's runoff.traced.max_distance_m
 PIT_CLEAR_M = 2.0
-CLASSES = {"paved": ("OUT", "ROAD"), "gravel": ("SAND",), "grass": ("GRASS",)}
+CLASSES = {"paved": ("OUT", "ROAD", "CLASSIC"), "gravel": ("SAND",), "grass": ("GRASS",)}
 
 
 def main(d, out):
@@ -45,7 +46,10 @@ def main(d, out):
     n = np.column_stack([-t[:, 1], t[:, 0]])
     _, wi = cKDTree(W[:, :2]).query(C)
     L, R = C + n * (W[wi, 2] + 0.3)[:, None], C - n * (W[wi, 3] + 0.3)[:, None]
-    track = shapely.union_all([Polygon(np.r_[L[i:i + 12], R[i:i + 12][::-1]]).buffer(0) for i in range(0, len(C), 10)])
+    # pieces of 12 points every 10, wrapping round the lap (Watkins Glen lesson 10: with 5,471 points the last slice
+    # was one point, not a polygon; Road America's 6,439 happened to leave 9)
+    ix = [np.arange(i, i + 12) % len(C) for i in range(0, len(C), 10)]
+    track = shapely.union_all([Polygon(np.r_[L[k], R[k][::-1]]).buffer(0) for k in ix])
     # a smooth outer limit (whole fan triangles reached 70 m in spikes) and the pit lane kept out (trackgen draws it)
     band = shapely.LineString(np.r_[C, C[:1]]).buffer(BAND_M, quad_segs=8)
     pit = [[float(r["x"]), float(r["y"]), float(r["half_left_m"]), float(r["half_right_m"])]

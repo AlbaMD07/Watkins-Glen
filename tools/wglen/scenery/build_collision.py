@@ -67,7 +67,7 @@ if os.environ.get("ARAGON_GRIP_POLY"):
         if "H" not in _H:
             import re
             from acformats import kn5
-            ac = re.compile(r"^\d*(ROAD|GRASS|SAND|OUT|KERB|PITS)")            # Road America: LilSki's phy.kn5 keys
+            ac = re.compile(r"^\d+(ROAD|OAD|CURB|GRASS|SAND|OUT|PITS|CLASSIC|PADDOCK)", re.I)   # Watkins Glen: phy.kn5 keys, any case (lesson 2)
             k = kn5.read(os.environ.get("ARAGON_FN", str(Path(__file__).resolve().parents[3] / "third_party_private/wg_ac")) + "/phy.kn5", load_textures=False)
             T = np.concatenate([n.verts["pos"].astype(float)[n.indices.reshape(-1, 3)] for n, _ in k.world_meshes()
                                 if n.verts is not None and ac.match(n.name)])
