@@ -112,6 +112,21 @@ def seats_on(tread: np.ndarray, track: cKDTree, C: np.ndarray):
     return np.array(out).reshape(-1, 3), np.full(len(out), yaw)
 
 
+FILL_R_M = 30.0
+DRAPE = Path(__file__).resolve().parents[2] / "work" / "a1" / "terrain" / "align" / "drape.npz"
+
+
+def drape(xz: np.ndarray) -> np.ndarray:
+    """The import's drape field (KMT terraingen.acexport.DrapeField, evaluated as it does: a 4 m lattice from x0, z0,
+    linear, clamped to its extent); read here because importing acexport loads KMT's own track config."""
+    from scipy.interpolate import RegularGridInterpolator
+    z = np.load(DRAPE)
+    g, x0, z0, st = z["grid"], float(z["x0"]), float(z["z0"]), 4.0
+    xs, zs = x0 + st * np.arange(g.shape[0]), z0 + st * np.arange(g.shape[1])
+    q = np.column_stack([np.clip(xz[:, 0], xs[0], xs[-1]), np.clip(xz[:, 1], zs[0], zs[-1])])
+    return RegularGridInterpolator((xs, zs), g)(q)
+
+
 def card_feet() -> np.ndarray:
     """His crowd cards' feet (n, 3) in game space (= his frame): each card's lowest edge's centre; crossed pairs
     (two quads per person) within DEDUP_M are one person."""
@@ -193,7 +208,26 @@ def import_lift(erp: Erp, feet: np.ndarray) -> tuple[np.ndarray, dict]:
         idx = tr.query_ball_point(q, LIFT_R_M)
         if idx:
             lift[i] = float(np.median(my[idx])); nmatch[i] = len(idx)
-    return lift, {"matched_vertices": int(len(mx)), "feet_without_match": int((nmatch == 0).sum()),
+    # lesson 19: a foot with no match of its own takes its matched neighbours' lift (the import's lift is a smooth
+    # function of x, z: KMT acprops dy + resid), within FILL_R_M; else the import's own drape field there
+    miss = nmatch == 0
+    got = ~miss
+    n_nb = n_field = 0
+    if miss.any() and got.any():
+        ft = cKDTree(feet[got][:, [0, 2]])
+        d, j = ft.query(feet[miss][:, [0, 2]], k=min(8, int(got.sum())))
+        d, j = np.atleast_2d(d), np.atleast_2d(j)
+        near = d[:, 0] < FILL_R_M
+        fill = np.array([np.median(lift[got][jj[dd < FILL_R_M]]) if (dd < FILL_R_M).any() else np.nan for dd, jj in zip(d, j)])
+        idx = np.flatnonzero(miss)
+        lift[idx[near]] = fill[near]
+        n_nb = int(near.sum())
+        rest = idx[~near]
+        if len(rest) and DRAPE.exists():
+            lift[rest] = drape(feet[rest][:, [0, 2]])
+            n_field = int(len(rest))
+    return lift, {"matched_vertices": int(len(mx)), "feet_without_match": int(miss.sum()),
+                  "filled_from_neighbours": n_nb, "filled_from_drape_field": n_field,
                   "lift_m_p5_p50_p95": [round(float(np.percentile(lift, q)), 2) for q in (5, 50, 95)]}
 
 
