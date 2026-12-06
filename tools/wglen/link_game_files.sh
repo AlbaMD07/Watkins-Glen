@@ -27,6 +27,9 @@ if [ -f "$R/third_party_private/autopolis/autopolis.erp" ]; then
 else
     echo "link_game_files: no third_party_private/autopolis/autopolis.erp: route4 (the assembly) cannot run yet" >&2
 fi
+# the inputs made from the private sources (the daylight lamp file always; Autopolis's listings once it is there:
+# lesson 18)
+PYTHONPATH="$PYP" "$R/vendor/kuwait-f1-mod/.venv/bin/python" "$R/tools/wglen/make_refs.py" "$R"
 # 4. Bahrain fragments KMT reads from game_files/decoded/
 [ -e "$G/decoded/ai/mclaren__mclaren.vp_times.bin" ] && [ -e "$G/decoded/pkg/bahrain_f1_26_myteam__bahrain-objects_garages_f1_26_myteam.layer.temp0.bin" ] || PYTHONPATH="$PYP" "$R/vendor/kuwait-f1-mod/.venv/bin/python" "$R/tools/wglen/decode_donor.py" \
     "$GAME/environment_package/tracks/bahrain" "$G/decoded"

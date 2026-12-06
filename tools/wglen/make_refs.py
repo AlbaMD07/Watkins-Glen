@@ -21,8 +21,10 @@ def main(argv):
     out = R / "work/kmt_out"
     out.mkdir(parents=True, exist_ok=True)
     lst, uit = out / "autopolis_listing.txt", out / "autopolis_ui_textures.json"
-    if not (lst.exists() and uit.exists()):
-        e = Erp.read(R / "third_party_private/autopolis/autopolis.erp")
+    ap = R / "third_party_private/autopolis/autopolis.erp"
+    # Watkins Glen (lesson 18): the Autopolis listings only when its file is there; the lamp file always
+    if ap.exists() and not (lst.exists() and uit.exists()):
+        e = Erp.read(ap)
         with open(lst, "w") as f:
             for r in e.resources:
                 f.write(f"{r.type:22s} {r.size:10d} {r.name}\n")
