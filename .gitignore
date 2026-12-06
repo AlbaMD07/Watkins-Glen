@@ -1,0 +1,23 @@
+# Third-party art (the Assetto Corsa mod, game files) never goes into the repository
+third_party_private/
+game_files/
+*.kn5
+*.dds
+*.ai
+# Build output: zips are delivered, not committed
+builds/**/*.zip
+builds/**/*.zip.part*
+builds/**/*.erp
+builds/**/*.glb
+builds/**/*.blend
+__pycache__/
+*.pyc
+.venv/
+work/
+vendor/
+*.bin
+*.7z
+builds_private/
+*.erp
+*.trn
+*.swoftyaddon*

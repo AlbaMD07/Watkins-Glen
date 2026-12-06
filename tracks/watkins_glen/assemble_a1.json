@@ -1,0 +1,157 @@
+{
+ "_doc": "Road America A1 assemble (KMT's assemble_test1.json with Road America's inputs; from Aragón's). Absolute paths under the Road-America repo; game files are the user's (private), linked by tools/wglen/link_game_files.sh; run with root = vendor/kuwait-f1-mod.",
+ "track_code": "watkins",
+ "donor_code": "bahrain",
+ "gamedata": "/home/user/Road-America/work/wg_v1/gamedata",
+ "package_config": "/home/user/Road-America/tracks/watkins_glen/package.json",
+ "database": "game_files/batch1/game_package/gamedatabases/gamedatabases.2025.bin",
+ "donor": {
+  "common_erp": "game_files/batch2/2025_asset_groups/environment_package/tracks/bahrain/wep/bahrain_common.erp",
+  "mode_world_erp": "game_files/batch1/2025_asset_groups/environment_package/tracks/bahrain/wep/bahrain_f1_26.erp",
+  "mode_world": "bahrain_f1_26",
+  "key_2019": "game_files/batch3/2025_asset_groups/environment_package/tracks/bahrain/probes/key_2019.erp",
+  "garage_probes": [
+   "game_files/batch*/2025_asset_groups/environment_package/tracks/bahrain/probes/probes_garage_*.erp"
+  ],
+  "ai": [
+   "game_files/batch*/2025_asset_groups/environment_package/tracks/bahrain/ai/*/*/*.erp"
+  ]
+ },
+ "renames": {
+  "_doc": "same-length byte/string replacements applied to every donor name, layer string and (non-protected) donor payload",
+  "pairs": [
+   [
+    "environment_package/tracks/{donor}/",
+    "environment_package/tracks/{code}/"
+   ],
+   [
+    "/{donor}_",
+    "/{code}_"
+   ],
+   [
+    "/{donor}-",
+    "/{code}-"
+   ],
+   [
+    "/trackinfo_{donor}.",
+    "/trackinfo_{code}."
+   ],
+   [
+    "/track_acclimatisation/{donor}.",
+    "/track_acclimatisation/{code}."
+   ]
+  ],
+  "protected_fragments": {
+   "_doc": "fragments left byte-identical. GfxSurfaceRes: 1 = pixels, 2 = path of the loose .mipmaps file in the user's install (Bahrain's own folder, which we do not ship). GfxBufferRes: binary vertex/index data.",
+   "GfxSurfaceRes": [
+    1,
+    2
+   ],
+   "GfxBufferRes": [
+    0,
+    1
+   ],
+   "TRN~": [
+    0
+   ],
+   "IBLSH": [
+    0
+   ]
+  },
+  "pkg_track_key": "the AI !pkg string 'bahrain' (track key) becomes 'kuwaitc' (length-prefixed string-table entry only)"
+ },
+ "common_layers": {
+  "_doc": "layers of Bahrain's common world (wep/bahrain_common.wep), by short name. keep = renamed and patched; ours = replaced by our generated layer; empty donor layers are kept when keep_empty (they place nothing); everything else is dropped and logged",
+  "keep": [
+   "track_data",
+   "trackspace",
+   "ai",
+   "lights",
+   "env_skydome",
+   "timeofday",
+   "fog",
+   "post_process",
+   "terrain",
+   "safety_car",
+   "dynamic_racing_line",
+   "lightprobes",
+   "deferred_lights"
+  ],
+  "ours": {
+   "vehicles": "eaid://environment_package/tracks/{code}/wep/{code}-vehicles.layer"
+  },
+  "keep_empty": true,
+  "drop_even_if_empty": [
+   "pvs"
+  ]
+ },
+ "mode_worlds": {
+  "_doc": "per-mode worlds (Bahrain ships these variants). Each lists only our vehicles_myteam layer (11th team garage/pit box); Bahrain's sponsor/garage/pit-wall layers are dropped for test 1",
+  "variants": [
+   "f1",
+   "f1_26",
+   "f1_26_myteam",
+   "f1_myteam",
+   "f1_previous_story",
+   "classic",
+   "f2",
+   "f2_26"
+  ],
+  "layers": [
+   "eaid://environment_package/tracks/{code}/wep/{code}-vehicles_myteam.layer"
+  ],
+  "event_graph": "empty graph cloned from the donor mode world (nodecount 0)"
+ },
+ "layer_patches": {
+  "lights": {
+   "world_light_map": "/home/user/Road-America/work/a1/lighting/world_light_map.json"
+  },
+  "safety_car": {
+   "after_last_pit_box_m": 60.0,
+   "min_before_pit_end_m": 40.0
+  },
+  "lightprobes": {
+   "max_lateral_m": 120.0
+  },
+  "deferred_lights": {
+   "keep_if_y_above": 90.0,
+   "_doc": "keep only Bahrain's elevated light set (y > 90: garage interior and paddock building tops, lightmap.md 8.3/8.6, reused unchanged; it sits 45+ m above our highest terrain); the one light below it is dropped"
+  }
+ },
+ "ours": {
+  "terrain": "/home/user/Road-America/work/a1/terrain/watkins_terrain.erp",
+  "world_light_map": "/home/user/Road-America/work/a1/lighting/watkins_world_light_map.erp",
+  "light_list": "/home/user/Road-America/work/a1/lighting/watkins_light_list.bake.erp",
+  "ddgi": "/home/user/Road-America/work/a1/lighting/config.ddgi.erp"
+ },
+ "collision": {
+  "auto_dir": "/home/user/Road-America/work/a1/collision",
+  "placeholder": "donor TRN~ (Bahrain's layout: WRONG for our track, load test only)",
+  "check_tolerance_m": 1.5
+ },
+ "bakes": {
+  "default_dir": "/home/user/Road-America/work/a1/bakes",
+  "generator": "tools/lighting/bakes_gen.py",
+  "regenerate": true,
+  "static_templates": [
+   "RenderModel",
+   "TrackRenderModel",
+   "GarageRenderModel",
+   "PhysicsEntity",
+   "PhysicsTerrain",
+   "TerrainRender",
+   "DynamicLightStaticCollision"
+  ],
+  "exempt_names": [
+   "ENV-Skydome$"
+  ],
+  "_exempt_doc": "stock has no bake entry and no ignoreWhenBaking for the skydome (its material does not use lightmaps; lightmap.md 8.1)"
+ },
+ "shared_prefixes": [
+  "eaid://environment_package/core_assets/",
+  "//environment_package/core_assets/",
+  "eaid://animation_package/",
+  "eaid://ego_package/",
+  "eaid://shader_package"
+ ]
+}

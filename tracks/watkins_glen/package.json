@@ -1,0 +1,54 @@
+{
+ "_doc": "Road America's lap inputs (from trackgen gamedata) and names. Ship code watkins_glen (its own, the user 6 Dec 2026); Swofty adds the real names (tools/wglen/make_swofty.py). Values: docs/reviews/RA_SOURCE.md and tools/wglen/career/aragon_values.py.",
+ "lap": {
+  "finish_line": null,
+  "start_line": null
+ },
+ "corners_file": null,
+ "sectors": null,
+ "grid": {
+  "source": "finish_line",
+  "pole_offset_m": 7.9,
+  "slot_spacing_m": 8.0,
+  "lateral_m": 3.0,
+  "pole_side": "auto"
+ },
+ "overtake": {
+  "detection": null,
+  "activation": null
+ },
+ "nationality": "usa",
+ "pit_speed_limit_kmh": 80,
+ "names": {
+  "strategy": "stock",
+  "track_row": true,
+  "stock_keys": {
+   "title": "lng_nationality_usa",
+   "circuit": "lng_nationality_usa",
+   "country_name": "lng_track_usa_country_title",
+   "city_name": "lng_nationality_usa",
+   "city_name_short": "lng_nationality_usa",
+   "gp_long_name": "lng_nationality_usa",
+   "gp_long_name_multiline": "lng_nationality_usa",
+   "gp_long_name_multiline_previous": "lng_nationality_usa",
+   "gp_short_name": "lng_nationality_usa",
+   "acronym_name": ""
+  },
+  "_note": "the manifest's name overrides point at a stock key (EGO can't add text); make_swofty.py points each at Road America's own lang.set key"
+ },
+ "track_code": "watkins",
+ "ship_code": "watkins_glen",
+ "track_name": "Road America",
+ "author_name": "Road America F1 mod (private; scenery by LilSki, personal use)",
+ "donor_track": "bahrain",
+ "copy_slot": "bahrain",
+ "official_length_m": 6515,
+ "corner_count": 14,
+ "direction": "clockwise",
+ "latitude": 43.798,
+ "longitude": -87.989,
+ "altitude_m": 260,
+ "allow_night_start": false,
+ "grid_size": 22,
+ "_coords": "43 47' 53\" N, 87 59' 20\" W (Road America, Elkhart Lake, Wisconsin; the paddock ~260 m above sea level)"
+}

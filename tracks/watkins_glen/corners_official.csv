@@ -1,0 +1,15 @@
+number,label,entry_s,apex_s,exit_s,direction,trackgen,apexes,confidence,note
+1,T1,585.98,678.98,712.98,right,T2,678.98,high,90 deg right at the end of the downhill main straight; heavy stop
+2,T2,850.00,915.00,950.00,right,-,915.00,medium,flat kink on the run to T3 (R ~990 m; LilSki's section Turn 2)
+3,T3,1067.97,1103.97,1182.97,right,T3,1103.97,high,90 deg right onto the long back straight
+4,T4,1482.00,1483.00,1675.00,right,-,1483.00,medium,flat kink on the back straight (R ~1.3 km; LilSki's section Turn 4); Moraine Sweep follows
+5,T5,2266.93,2301.93,2333.93,left,T4,2301.93,high,90 deg left at the end of Moraine Sweep; the heaviest stop of the lap
+6,T6,2555.92,2597.92,2631.92,left,T5,2597.92,high,90 deg left uphill under the Corvette Bridge
+7,T7,2787.92,2831.92,2871.92,right,T6,2831.92,high,right onto Hurry Downs
+8,T8,3212.91,3244.90,3277.90,left,T7,3244.90,high,90 deg left at the bottom of Hurry Downs
+9,T9,3391.90,3468.90,3500.00,right,T8,3468.90,high,the Carousel (entry and first apex)
+10,T10,3500.00,3536.90,3873.89,right,T8,3536.90,medium,the Carousel's second apex and long exit
+11,T11,4183.88,4270.87,4303.87,right,T9,4270.87,high,the Kink (fast right, R ~92 m)
+12,T12,5056.85,5093.85,5137.85,right,T12,5093.85,high,Canada Corner (90 deg right at the end of Kettle Bottoms)
+13,T13,5357.84,5411.84,5483.84,left,T14,5411.84,medium,Bill Mitchell Bend (left at the bottom of Thunder Valley; the right before it at s 5,275 is unnumbered)
+14,T14,5689.83,5756.83,5801.83,right,T15,5756.83,high,uphill right onto the main straight

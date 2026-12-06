@@ -1,0 +1,73 @@
+{
+ "code": "watkins_glen",
+ "name": "Road America",
+ "short_name": "Road America",
+ "donor": {
+  "code": "bahrain"
+ },
+ "menu": {
+  "nationality": "usa",
+  "nationality_key": "lng_nationality_usa",
+  "strings": {
+   "title": "Road America",
+   "country_name": "United States",
+   "circuit": "Road America",
+   "city_name": "Elkhart Lake",
+   "city_name_short": "Elkhart Lake",
+   "gp_long_name": "Road America Grand Prix",
+   "gp_long_name_multiline": "Road America Grand Prix",
+   "gp_long_name_multiline_previous": "Road America Grand Prix",
+   "gp_short_name": "Road America",
+   "acronym_name": "RAM"
+  },
+  "stats": {
+   "num_laps": "46",
+   "corners": "14",
+   "circuit_length": "6.515 km",
+   "lap_record": "-",
+   "lap_record_holder": "-"
+  },
+  "difficulty": "Medium",
+  "aero_bias": "Low-Medium"
+ },
+ "colours": {
+  "_note": "Kerbs sampled from LilSki's curbs.dds (6 Dec): red / yellow plates, a colour change every 2.4 m (UV 0.070/m, 12 plates per 14.2 m tile). His weathered median red (140,65,57), yellow (167,132,66); ours the same hues, brighter (never desaturate). kerb_blocks per 1 m of colourfix's 4 m repeat: 2 m red, 2 m yellow. He has no painted edge band (edge_band and kerb_green unused: colourfix's edge-band step is skipped).",
+  "kerb_red": [
+   230,
+   95,
+   85
+  ],
+  "kerb_yellow": [
+   240,
+   200,
+   40
+  ],
+  "kerb_green": [
+   40,
+   200,
+   150
+  ],
+  "kerb_white": [
+   226,
+   222,
+   220
+  ],
+  "kerb_blocks": [
+   "kerb_red",
+   "kerb_red",
+   "kerb_yellow",
+   "kerb_yellow"
+  ],
+  "edge_band": [
+   40,
+   200,
+   150
+  ],
+  "pit_lane": [
+   190,
+   192,
+   188
+  ]
+ },
+ "objects": {}
+}
