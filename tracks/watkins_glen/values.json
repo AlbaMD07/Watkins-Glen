@@ -1,0 +1,576 @@
+{
+ "Track.length_metres": {
+  "value": "5472",
+  "bahrain": "5412",
+  "source": "official length 5.472 km (3.4 mi, IMSA); trackgen geometry 5,464.6 m"
+ },
+ "Track.numberOfCorners": {
+  "value": "11",
+  "bahrain": "15",
+  "source": "official 11 turns (tracks/watkins_glen/corners_official.csv)"
+ },
+ "Track.direction": {
+  "value": "lng_direction_cw",
+  "bahrain": "lng_direction_cw",
+  "source": "clockwise (trackgen; kuwaitpkg schema direction_values)"
+ },
+ "Track.latitude": {
+  "value": "42.34000",
+  "bahrain": "26.03158",
+  "source": "Watkins Glen International, New York: 42 20' 25\" N (LilSki's geotags)"
+ },
+ "Track.longitude": {
+  "value": "-76.94300",
+  "bahrain": "50.51285",
+  "source": "76 56' 36\" W"
+ },
+ "Track.nationality": {
+  "value": "usa",
+  "bahrain": "bahrain",
+  "source": "entrants.nationality row 'usa' (EA's Austin, Miami)"
+ },
+ "Track.allow_night_start": {
+  "value": "False",
+  "bahrain": "True",
+  "source": "no floodlights (Bahrain True)"
+ },
+ "Track.PoleOnRight": {
+  "value": "True",
+  "bahrain": "False",
+  "source": "grid_slots.csv slot 1 lateral -3.0 m (+ = left of travel), lap.py's rule"
+ },
+ "Track.fuel_burn_per_lap": {
+  "bahrain": "1.83",
+  "source": "= dataset f1's value",
+  "value": "1.63"
+ },
+ "Track.Daylight_0.start": {
+  "value": "05,30",
+  "bahrain": "06,15",
+  "source": "sunrise at Watkins Glen in late June 05:33 EDT (Bahrain 06,15; Montreal 05,00)"
+ },
+ "Track.Daylight_0.end": {
+  "value": "20,45",
+  "bahrain": "18,00",
+  "source": "sunset 20:52 EDT (Montreal's 19,15 is EA's for 45.5 N)"
+ },
+ "Track.CareerHubFirstVisit_0.timeofday": {
+  "value": "9,00",
+  "bahrain": "7,30",
+  "source": "Montreal's (EA's North American summer weekend)"
+ },
+ "Track.CareerHubLastVisit_0.timeofday": {
+  "value": "18,0",
+  "bahrain": "20,0",
+  "source": "Montreal's (EA's North American summer weekend)"
+ },
+ "Track.Weather_0.clear": {
+  "value": "0.40",
+  "bahrain": "0.71",
+  "source": "Finger Lakes summer: ~11 rain days a month June-August, mostly afternoon thunderstorms, about 60 % of possible sunshine; between EA's Montreal (0.30/0.29/0.27/0.08/0.06) and Austin (0.37/0.37/0.16/0.05/0.05), sunnier (Bahrain's 0.71 clear would be wrong)"
+ },
+ "Track.Weather_0.cloudy": {
+  "value": "0.32",
+  "bahrain": "0.27",
+  "source": "Finger Lakes summer: ~11 rain days a month June-August, mostly afternoon thunderstorms, about 60 % of possible sunshine; between EA's Montreal (0.30/0.29/0.27/0.08/0.06) and Austin (0.37/0.37/0.16/0.05/0.05), sunnier (Bahrain's 0.71 clear would be wrong)"
+ },
+ "Track.Weather_0.overcast": {
+  "value": "0.14",
+  "bahrain": "0.02",
+  "source": "Finger Lakes summer: ~11 rain days a month June-August, mostly afternoon thunderstorms, about 60 % of possible sunshine; between EA's Montreal (0.30/0.29/0.27/0.08/0.06) and Austin (0.37/0.37/0.16/0.05/0.05), sunnier (Bahrain's 0.71 clear would be wrong)"
+ },
+ "Track.Weather_0.light_rain": {
+  "value": "0.10",
+  "bahrain": "0.0001",
+  "source": "Finger Lakes summer: ~11 rain days a month June-August, mostly afternoon thunderstorms, about 60 % of possible sunshine; between EA's Montreal (0.30/0.29/0.27/0.08/0.06) and Austin (0.37/0.37/0.16/0.05/0.05), sunnier (Bahrain's 0.71 clear would be wrong)"
+ },
+ "Track.Weather_0.heavy_rain": {
+  "value": "0.04",
+  "bahrain": "0",
+  "source": "Finger Lakes summer: ~11 rain days a month June-August, mostly afternoon thunderstorms, about 60 % of possible sunshine; between EA's Montreal (0.30/0.29/0.27/0.08/0.06) and Austin (0.37/0.37/0.16/0.05/0.05), sunnier (Bahrain's 0.71 clear would be wrong)"
+ },
+ "Track.Weather_0.temperature_min": {
+  "value": "13",
+  "bahrain": "21",
+  "source": "Watkins Glen June-August mean minimum ~14-15 C in the valley, the track ~300 m higher (Bahrain 21)"
+ },
+ "Track.Weather_0.temperature_max": {
+  "value": "27",
+  "bahrain": "32",
+  "source": "mean maximum ~26-27 C, warm days to 30 (Bahrain 32; Montreal 24)"
+ },
+ "Track.barometricReferencePressure": {
+  "value": "0.944",
+  "bahrain": "1",
+  "source": "altitude ~484 m; EA's values follow exp(-h/8,434 m): Mexico 0.775, Austria 0.926, Interlagos 0.915, Paul Ricard 0.953"
+ },
+ "Track.continent": {
+  "value": "AsiaAndOceania",
+  "bahrain": "AsiaAndOceania",
+  "source": "Bahrain's, cloned (new code); see the report"
+ },
+ "Track.aero_bias": {
+  "value": "lng_aero_bias_sakhir",
+  "bahrain": "lng_aero_bias_sakhir",
+  "source": "Bahrain's, cloned (new code); see the report"
+ },
+ "Track.lb_min_time": {
+  "value": "82.711",
+  "bahrain": "82.711",
+  "source": "Bahrain's, cloned (new code); see the report"
+ },
+ "Track.trophyType": {
+  "value": "trophy_closed_a",
+  "bahrain": "trophy_closed_a",
+  "source": "Bahrain's, cloned (new code); see the report"
+ },
+ "Track.TrackVideo_0.value": {
+  "value": "track_map/bahrain.bk2",
+  "bahrain": "track_map/bahrain.bk2",
+  "source": "Bahrain's, cloned (new code); see the report"
+ },
+ "Track.TrackCrowds_0.defaultAssetGroup": {
+  "value": "asset_groups/crowd_package/hot/config/config.assetgroup",
+  "bahrain": "asset_groups/crowd_package/hot/config/config.assetgroup",
+  "source": "Bahrain's, cloned (new code); see the report"
+ },
+ "Track.Weather_0.states": {
+  "value": "2",
+  "bahrain": "2",
+  "source": "Bahrain's, cloned (new code); see the report"
+ },
+ "Track.statId": {
+  "value": "3",
+  "bahrain": "3",
+  "source": "Bahrain's, cloned (new code); see the report"
+ },
+ "Track.track_resource": {
+  "value": "2019",
+  "bahrain": "2019",
+  "source": "Bahrain's, cloned (new code); see the report"
+ },
+ "f1.number_of_laps": {
+  "value": "55, 55, 55",
+  "bahrain": "57, 57, 57",
+  "source": "race distance classes 305 (cap)/100/170/120 km over 5,472 m"
+ },
+ "f1.fuel_burn_per_lap": {
+  "value": "1.63",
+  "bahrain": "1.83",
+  "model": "1.63",
+  "ea_max_kg_per_km": 0.3563,
+  "source": "Bahrain's x 0.8933 (kuwaitpkg.fuel), at most EA's highest kg/km x 5.472 km"
+ },
+ "f1.pitStopTime_Dry": {
+  "value": "22",
+  "bahrain": "25",
+  "source": "Bahrain's + -2.8 s (drive-through loss 15.6 s against Bahrain's 18.4 s; EA's spread 19-36 s dry)"
+ },
+ "f1.pitStopTime_Wet": {
+  "value": "27",
+  "bahrain": "30",
+  "source": "Bahrain's + -2.8 s (drive-through loss 15.6 s against Bahrain's 18.4 s; EA's spread 19-36 s dry)"
+ },
+ "f1.sessions": {
+  "value": "14,00",
+  "bahrain": "18,45",
+  "source": "Montreal's f1 row (race start shown)"
+ },
+ "f2.number_of_laps": {
+  "value": "32, 22, 22",
+  "bahrain": "32, 23, 23",
+  "source": "race distance classes 305 (cap)/100/170/120 km over 5,472 m"
+ },
+ "f2.fuel_burn_per_lap": {
+  "value": "2.41",
+  "bahrain": "2.7",
+  "model": "2.41",
+  "ea_max_kg_per_km": 0.5364,
+  "source": "Bahrain's x 0.8933 (kuwaitpkg.fuel), at most EA's highest kg/km x 5.472 km"
+ },
+ "f2.pitStopTime_Dry": {
+  "value": "34",
+  "bahrain": "37",
+  "source": "Bahrain's + -2.8 s (drive-through loss 15.6 s against Bahrain's 18.4 s; EA's spread 19-36 s dry)"
+ },
+ "f2.pitStopTime_Wet": {
+  "value": "39",
+  "bahrain": "42",
+  "source": "Bahrain's + -2.8 s (drive-through loss 15.6 s against Bahrain's 18.4 s; EA's spread 19-36 s dry)"
+ },
+ "f2.sessions": {
+  "value": "13,0",
+  "bahrain": "13,10",
+  "source": "Montreal's f2 row (race start shown)"
+ },
+ "sprint_f1_2023.number_of_laps": {
+  "value": "19, 55, 55",
+  "bahrain": "19, 57, 57",
+  "source": "race distance classes 305 (cap)/100/170/120 km over 5,472 m"
+ },
+ "sprint_f1_2023.fuel_burn_per_lap": {
+  "value": "1.63",
+  "bahrain": "1.82",
+  "model": "1.63",
+  "ea_max_kg_per_km": 0.3563,
+  "source": "Bahrain's x 0.8933 (kuwaitpkg.fuel), at most EA's highest kg/km x 5.472 km"
+ },
+ "sprint_f1_2023.sessions": {
+  "value": "16,30",
+  "bahrain": "18,30",
+  "source": "Montreal's sprint_f1_2023 row (race start shown)"
+ },
+ "sprint_f1_2024.number_of_laps": {
+  "value": "19, 55, 55",
+  "bahrain": "19, 57, 57",
+  "source": "race distance classes 305 (cap)/100/170/120 km over 5,472 m"
+ },
+ "sprint_f1_2024.fuel_burn_per_lap": {
+  "value": "1.63",
+  "bahrain": "1.83",
+  "model": "1.63",
+  "ea_max_kg_per_km": 0.3563,
+  "source": "Bahrain's x 0.8933 (kuwaitpkg.fuel), at most EA's highest kg/km x 5.472 km"
+ },
+ "sprint_f1_2024.sessions": {
+  "value": "14,00",
+  "bahrain": "15,00",
+  "source": "Montreal's sprint_f1_2024 row (race start shown)"
+ },
+ "f2_2023.number_of_laps": {
+  "value": "22, 32,0",
+  "bahrain": "23, 32,0",
+  "source": "race distance classes 305 (cap)/100/170/120 km over 5,472 m"
+ },
+ "f2_2023.fuel_burn_per_lap": {
+  "value": "2.25",
+  "bahrain": "2.52",
+  "model": "2.25",
+  "ea_max_kg_per_km": 0.496,
+  "source": "Bahrain's x 0.8933 (kuwaitpkg.fuel), at most EA's highest kg/km x 5.472 km"
+ },
+ "f2_2023.sessions": {
+  "value": "13,0",
+  "bahrain": "16,15",
+  "source": "Montreal's f2_2023 row (race start shown)"
+ },
+ "sprint_f1_2025.number_of_laps": {
+  "value": "19, 55, 55",
+  "bahrain": "19, 57, 57",
+  "source": "race distance classes 305 (cap)/100/170/120 km over 5,472 m"
+ },
+ "sprint_f1_2025.fuel_burn_per_lap": {
+  "value": "1.63",
+  "bahrain": "1.83",
+  "model": "1.63",
+  "ea_max_kg_per_km": 0.3563,
+  "source": "Bahrain's x 0.8933 (kuwaitpkg.fuel), at most EA's highest kg/km x 5.472 km"
+ },
+ "sprint_f1_2025.sessions": {
+  "value": "16,00",
+  "bahrain": "15,30",
+  "source": "Montreal's sprint_f1_2025 row (race start shown)"
+ },
+ "f2_2024.number_of_laps": {
+  "value": "22, 32,0",
+  "bahrain": "23, 32,0",
+  "source": "race distance classes 305 (cap)/100/170/120 km over 5,472 m"
+ },
+ "f2_2024.fuel_burn_per_lap": {
+  "value": "2.25",
+  "bahrain": "2.52",
+  "model": "2.25",
+  "ea_max_kg_per_km": 0.496,
+  "source": "Bahrain's x 0.8933 (kuwaitpkg.fuel), at most EA's highest kg/km x 5.472 km"
+ },
+ "f2_2024.sessions": {
+  "value": "14,15",
+  "bahrain": "17,15",
+  "source": "Montreal's f2_2024 row (race start shown)"
+ },
+ "sprint_multiclass.number_of_laps": {
+  "value": "19, 55, 55",
+  "bahrain": "19, 57, 57",
+  "source": "race distance classes 305 (cap)/100/170/120 km over 5,472 m"
+ },
+ "sprint_multiclass.fuel_burn_per_lap": {
+  "value": "1.63",
+  "bahrain": "1.82",
+  "model": "1.63",
+  "ea_max_kg_per_km": 0.3563,
+  "source": "Bahrain's x 0.8933 (kuwaitpkg.fuel), at most EA's highest kg/km x 5.472 km"
+ },
+ "sprint_multiclass.sessions": {
+  "value": "16,00",
+  "bahrain": "19,00",
+  "source": "Montreal's sprint_multiclass row (race start shown)"
+ },
+ "f2_2025_sprint.number_of_laps": {
+  "value": "22, 32,0",
+  "bahrain": "23, 32,0",
+  "source": "race distance classes 305 (cap)/100/170/120 km over 5,472 m"
+ },
+ "f2_2025_sprint.fuel_burn_per_lap": {
+  "value": "2.25",
+  "bahrain": "2.52",
+  "model": "2.25",
+  "ea_max_kg_per_km": 0.496,
+  "source": "Bahrain's x 0.8933 (kuwaitpkg.fuel), at most EA's highest kg/km x 5.472 km"
+ },
+ "f2_2025_sprint.sessions": {
+  "value": "14,15",
+  "bahrain": "17,15",
+  "source": "Montreal's f2_2025_sprint row (race start shown)"
+ },
+ "f2_2025.number_of_laps": {
+  "value": "22, 32,0",
+  "bahrain": "23, 32,0",
+  "source": "race distance classes 305 (cap)/100/170/120 km over 5,472 m"
+ },
+ "f2_2025.fuel_burn_per_lap": {
+  "value": "2.25",
+  "bahrain": "2.52",
+  "model": "2.25",
+  "ea_max_kg_per_km": 0.496,
+  "source": "Bahrain's x 0.8933 (kuwaitpkg.fuel), at most EA's highest kg/km x 5.472 km"
+ },
+ "f2_2025.sessions": {
+  "value": "14,15",
+  "bahrain": "17,15",
+  "source": "Montreal's f2_2025 row (race start shown)"
+ },
+ "f1_2026.number_of_laps": {
+  "value": "55, 55, 55",
+  "bahrain": "57, 57, 57",
+  "source": "race distance classes 305 (cap)/100/170/120 km over 5,472 m"
+ },
+ "f1_2026.fuel_burn_per_lap": {
+  "value": "1.18",
+  "bahrain": "1.32",
+  "model": "1.18",
+  "ea_max_kg_per_km": 0.2579,
+  "source": "Bahrain's x 0.8933 (kuwaitpkg.fuel), at most EA's highest kg/km x 5.472 km"
+ },
+ "f1_2026.sessions": {
+  "value": "16,0",
+  "bahrain": "19,0",
+  "source": "Montreal's f1_2026 row (race start shown)"
+ },
+ "sprint_f1_2026.number_of_laps": {
+  "value": "19, 55, 55",
+  "bahrain": "19, 57, 57",
+  "source": "race distance classes 305 (cap)/100/170/120 km over 5,472 m"
+ },
+ "sprint_f1_2026.fuel_burn_per_lap": {
+  "value": "1.18",
+  "bahrain": "1.32",
+  "model": "1.18",
+  "ea_max_kg_per_km": 0.328,
+  "source": "Bahrain's x 0.8933 (kuwaitpkg.fuel), at most EA's highest kg/km x 5.472 km"
+ },
+ "sprint_f1_2026.sessions": {
+  "value": "12,0",
+  "bahrain": "15,30",
+  "source": "Montreal's sprint_f1_2026 row (race start shown)"
+ },
+ "f2_2026_sprint.number_of_laps": {
+  "value": "22, 32,0",
+  "bahrain": "23, 32,0",
+  "source": "race distance classes 305 (cap)/100/170/120 km over 5,472 m"
+ },
+ "f2_2026_sprint.fuel_burn_per_lap": {
+  "value": "2.25",
+  "bahrain": "2.52",
+  "model": "2.25",
+  "ea_max_kg_per_km": 0.5079,
+  "source": "Bahrain's x 0.8933 (kuwaitpkg.fuel), at most EA's highest kg/km x 5.472 km"
+ },
+ "f2_2026_sprint.sessions": {
+  "value": "14,15",
+  "bahrain": "17,15",
+  "source": "Montreal's f2_2026_sprint row (race start shown)"
+ },
+ "f2_2026.number_of_laps": {
+  "value": "22, 32,0",
+  "bahrain": "23, 32,0",
+  "source": "race distance classes 305 (cap)/100/170/120 km over 5,472 m"
+ },
+ "f2_2026.fuel_burn_per_lap": {
+  "value": "2.25",
+  "bahrain": "2.52",
+  "model": "2.25",
+  "ea_max_kg_per_km": 0.5079,
+  "source": "Bahrain's x 0.8933 (kuwaitpkg.fuel), at most EA's highest kg/km x 5.472 km"
+ },
+ "f2_2026.sessions": {
+  "value": "14,15",
+  "bahrain": "17,15",
+  "source": "Montreal's f2_2026 row (race start shown)"
+ },
+ "table.pit_spline_generation": {
+  "own_row": false,
+  "fields_set_to_bahrain": 16
+ },
+ "table.pit_track_slide": {
+  "own_row": false,
+  "fields_set_to_bahrain": 6
+ },
+ "table.canned_dnfs": {
+  "own_row": false,
+  "fields_set_to_bahrain": 81
+ },
+ "table.pp25_fuel_management": {
+  "own_row": false,
+  "fields_set_to_bahrain": 5
+ },
+ "table.pp25_ers_management": {
+  "own_row": false,
+  "fields_set_to_bahrain": 4
+ },
+ "table.pp25_quali_pace": {
+  "own_row": false,
+  "fields_set_to_bahrain": 3
+ },
+ "table.pp25_race_pace_evaluation": {
+  "own_row": false,
+  "fields_set_to_bahrain": 2
+ },
+ "table.pp26_fuel_management": {
+  "own_row": false,
+  "fields_set_to_bahrain": 5
+ },
+ "table.pp26_ers_management": {
+  "own_row": false,
+  "fields_set_to_bahrain": 4
+ },
+ "table.pp26_quali_pace": {
+  "own_row": false,
+  "fields_set_to_bahrain": 3
+ },
+ "table.pp26_race_pace_evaluation": {
+  "own_row": false,
+  "fields_set_to_bahrain": 2
+ },
+ "table.pp_tyre_wear_4c25f0": {
+  "own_row": false,
+  "fields_set_to_bahrain": 19
+ },
+ "table.pp_tyre_wear_7b6f82": {
+  "own_row": false,
+  "fields_set_to_bahrain": 19
+ },
+ "table.specialist_track_data_91e0d1": {
+  "own_row": false,
+  "fields_set_to_bahrain": 2
+ },
+ "table.specialist_track_data_ed5bc1": {
+  "own_row": false,
+  "fields_set_to_bahrain": 2
+ },
+ "table.tyre_wear_scale_e1ca72": {
+  "own_row": false,
+  "fields_set_to_bahrain": 5
+ },
+ "table.tyre_wear_scale_070c09": {
+  "own_row": false,
+  "fields_set_to_bahrain": 5
+ },
+ "table.tyre_wear_scale_2d566a": {
+  "own_row": false,
+  "fields_set_to_bahrain": 5
+ },
+ "specialist.91e0d11666ba4f15": {
+  "value": [
+   204,
+   124
+  ],
+  "bahrain": [
+   204.0,
+   93.0
+  ],
+  "source": "specialist_estimate.py: Bahrain's + (Watkins Glen - Bahrain) on one car model"
+ },
+ "specialist.ed5bc1972af1f076": {
+  "value": [
+   202,
+   121
+  ],
+  "bahrain": [
+   202.0,
+   90.0
+  ],
+  "source": "specialist_estimate.py: Bahrain's + (Watkins Glen - Bahrain) on one car model"
+ },
+ "wear.tyre_wear_scale_e1ca72": {
+  "value": {
+   "Harder": "50",
+   "Intermediate": "50",
+   "Medium": "25",
+   "Softer": "25",
+   "Wet": "59"
+  },
+  "bahrain": {
+   "Harder": "50",
+   "Intermediate": "50",
+   "Medium": "25",
+   "Softer": "25",
+   "Wet": "60"
+  },
+  "source": "Bahrain's x 5412 / 5464.6"
+ },
+ "wear.tyre_wear_scale_070c09": {
+  "value": {
+   "Harder": "33",
+   "Intermediate": "56",
+   "Medium": "25",
+   "Softer": "22",
+   "Wet": "40"
+  },
+  "bahrain": {
+   "Harder": "33",
+   "Intermediate": "57",
+   "Medium": "25",
+   "Softer": "22",
+   "Wet": "40"
+  },
+  "source": "Bahrain's x 5412 / 5464.6"
+ },
+ "wear.tyre_wear_scale_2d566a": {
+  "value": {
+   "Harder": "31",
+   "Intermediate": "41",
+   "Medium": "31",
+   "Softer": "31",
+   "Wet": "41"
+  },
+  "bahrain": {
+   "Harder": "31",
+   "Intermediate": "41",
+   "Medium": "31",
+   "Softer": "31",
+   "Wet": "41"
+  },
+  "source": "Bahrain's x 5412 / 5464.6"
+ },
+ "pit_loss": {
+  "value": "per dataset: Bahrain's pitStopTime + the loss difference",
+  "estimate": {
+   "aragon_geometry": {
+    "pit_length_m": 1287.955,
+    "limiter_m": 598.8,
+    "track_m": 691.1,
+    "entry_kph": 182,
+    "rejoin_kph": 146,
+    "pit_s": 28.2,
+    "track_s": 12.5,
+    "loss_s": 15.6
+   },
+   "bahrain_ai": {
+    "pit_s": 35.4,
+    "track_s": 17.0,
+    "loss_s": 18.4
+   }
+  },
+  "source": "tools/wglen/career/pitloss_estimate.py"
+ }
+}

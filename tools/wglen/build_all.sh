@@ -206,6 +206,9 @@ for m in stocklayers camfix introcams pittriggers introflag wallscenes; do
     $K kuwaitpkg.$m --base "$prev" --out "$H/$m" --tag "$TAG" > "$H/$m.log" 2>&1
     next_stage "$H/$m/package"
 done
+log "flag camera at Bahrain's range from its target (lesson 24; tools/wglen/flagcam.py)"
+$K flagcam --base "$prev" --out "$H/flagcam" --tag "$TAG" > "$H/flagcam.log" 2>&1 || { tail -3 "$H/flagcam.log"; exit 1; }
+next_stage "$H/flagcam/package"
 
 log "the stands: EA's crowd in LilSki's stands (0.30, step 3; tools/wglen/crowd_seats.py), then Bahrain's sound and effects layers and race director (KMT ambience)"
 $K crowd_seats "$prev" "$GD" "$H/crowd/package" > "$H/crowd.log" 2>&1 || { tail -3 "$H/crowd.log"; exit 1; }

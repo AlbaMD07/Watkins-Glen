@@ -217,31 +217,31 @@
  },
  "91e0d11666ba4f15": {
   "specialistObjectiveMaxSpeed": "204",
-  "specialistObjectiveAverageCornerSpeed": "121"
+  "specialistObjectiveAverageCornerSpeed": "124"
  },
  "ed5bc1972af1f076": {
   "specialistObjectiveMaxSpeed": "202",
-  "specialistObjectiveAverageCornerSpeed": "118"
+  "specialistObjectiveAverageCornerSpeed": "121"
  },
  "e1ca7240ea1ade8e": {
-  "Harder": "42",
-  "Intermediate": "42",
-  "Medium": "21",
-  "Softer": "21",
-  "Wet": "50"
+  "Harder": "50",
+  "Intermediate": "50",
+  "Medium": "25",
+  "Softer": "25",
+  "Wet": "59"
  },
  "070c098aeb9a8c43": {
-  "Harder": "28",
-  "Intermediate": "48",
-  "Medium": "21",
-  "Softer": "18",
-  "Wet": "34"
+  "Harder": "33",
+  "Intermediate": "56",
+  "Medium": "25",
+  "Softer": "22",
+  "Wet": "40"
  },
  "2d566ae4329c1cb5": {
-  "Harder": "26",
-  "Intermediate": "34",
-  "Medium": "26",
-  "Softer": "26",
-  "Wet": "34"
+  "Harder": "31",
+  "Intermediate": "41",
+  "Medium": "31",
+  "Softer": "31",
+  "Wet": "41"
  }
 }

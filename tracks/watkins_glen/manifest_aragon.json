@@ -1,15 +1,15 @@
 {
- "_doc": "Road America's activation values for the package manifest (tools/wglen/career/aragon_values.py; applied by tools/wglen/career/apply_manifest.py). Managed paths replace the build's (KMT's) values; names (kuwaitpkg.naming / make_swofty.py) and the pit speed limit are left alone.",
- "track_name": "Road America",
- "author_name": "Road America F1 mod (private; scenery by LilSki, personal use)",
+ "_doc": "Watkins Glen's activation values for the package manifest (tools/wglen/career/aragon_values.py; applied by tools/wglen/career/apply_manifest.py). Managed paths replace the build's (KMT's) values; names (kuwaitpkg.naming / make_swofty.py) and the pit speed limit are left alone.",
+ "track_name": "Watkins Glen",
+ "author_name": "Watkins Glen F1 mod (private; scenery by LilSki, personal use)",
  "track_overrides": [
   {
    "path": "length_metres",
-   "value": "6515"
+   "value": "5472"
   },
   {
    "path": "numberOfCorners",
-   "value": "14"
+   "value": "11"
   },
   {
    "path": "direction",
@@ -17,11 +17,11 @@
   },
   {
    "path": "latitude",
-   "value": "43.79800"
+   "value": "42.34000"
   },
   {
    "path": "longitude",
-   "value": "-87.98900"
+   "value": "-76.94300"
   },
   {
    "path": "nationality",
@@ -33,19 +33,19 @@
   },
   {
    "path": "PoleOnRight",
-   "value": "False"
+   "value": "True"
   },
   {
    "path": "fuel_burn_per_lap",
-   "value": "2.11"
+   "value": "1.63"
   },
   {
    "path": "Daylight_0.start",
-   "value": "05,15"
+   "value": "05,30"
   },
   {
    "path": "Daylight_0.end",
-   "value": "20,30"
+   "value": "20,45"
   },
   {
    "path": "CareerHubFirstVisit_0.timeofday",
@@ -57,15 +57,15 @@
   },
   {
    "path": "Weather_0.clear",
-   "value": "0.45"
+   "value": "0.40"
   },
   {
    "path": "Weather_0.cloudy",
-   "value": "0.30"
+   "value": "0.32"
   },
   {
    "path": "Weather_0.overcast",
-   "value": "0.12"
+   "value": "0.14"
   },
   {
    "path": "Weather_0.light_rain",
@@ -73,19 +73,19 @@
   },
   {
    "path": "Weather_0.heavy_rain",
-   "value": "0.03"
+   "value": "0.04"
   },
   {
    "path": "Weather_0.temperature_min",
-   "value": "15"
+   "value": "13"
   },
   {
    "path": "Weather_0.temperature_max",
-   "value": "28"
+   "value": "27"
   },
   {
    "path": "barometricReferencePressure",
-   "value": "0.970"
+   "value": "0.944"
   }
  ],
  "overrides": [
@@ -94,126 +94,126 @@
     "f1"
    ],
    "path": "TrackGeneralData_0.number_of_laps",
-   "value": "46, 46, 46"
+   "value": "55, 55, 55"
   },
   {
    "datasets": [
     "f1"
    ],
    "path": "TrackGeneralData_0.fuel_burn_per_lap",
-   "value": "2.11"
+   "value": "1.63"
   },
   {
    "datasets": [
     "f1"
    ],
    "path": "TrackFuelSettings_0.Qualifying.full",
-   "value": "7.5"
+   "value": "5.8"
   },
   {
    "datasets": [
     "f1"
    ],
    "path": "TrackFuelSettings_0.Qualifying.one_shot",
-   "value": "7.5"
+   "value": "5.8"
   },
   {
    "datasets": [
     "f1"
    ],
    "path": "TrackFuelSettings_0.Qualifying.short",
-   "value": "7.5"
+   "value": "5.8"
   },
   {
    "datasets": [
     "f1"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_2",
-   "value": "6.0"
+   "value": "4.6"
   },
   {
    "datasets": [
     "f1"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_3",
-   "value": "11.8"
+   "value": "9.1"
   },
   {
    "datasets": [
     "f1"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_5",
-   "value": "16.0"
+   "value": "12.4"
   },
   {
    "datasets": [
     "f1"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_9",
-   "value": "34.9"
+   "value": "27.1"
   },
   {
    "datasets": [
     "f1"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_10",
-   "value": "35.0"
+   "value": "27.2"
   },
   {
    "datasets": [
     "f1"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_15",
-   "value": "35.0"
+   "value": "27.2"
   },
   {
    "datasets": [
     "f1"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_20",
-   "value": "35.0"
+   "value": "27.2"
   },
   {
    "datasets": [
     "f1"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_25",
-   "value": "27.9"
+   "value": "25.3"
   },
   {
    "datasets": [
     "f1"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_35",
-   "value": "40.4"
+   "value": "36.9"
   },
   {
    "datasets": [
     "f1"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
-   "value": "52.8"
+   "value": "49.9"
   },
   {
    "datasets": [
     "f1"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_100",
-   "value": "102.3"
+   "value": "94.8"
   },
   {
    "datasets": [
     "f1"
    ],
    "path": "TrackPitData_0.pitStopTime_Dry",
-   "value": "30"
+   "value": "22"
   },
   {
    "datasets": [
     "f1"
    ],
    "path": "TrackPitData_0.pitStopTime_Wet",
-   "value": "35"
+   "value": "27"
   },
   {
    "datasets": [
@@ -276,119 +276,119 @@
     "f2"
    ],
    "path": "TrackGeneralData_0.number_of_laps",
-   "value": "27, 19, 19"
+   "value": "32, 22, 22"
   },
   {
    "datasets": [
     "f2"
    ],
    "path": "TrackGeneralData_0.fuel_burn_per_lap",
-   "value": "3.11"
+   "value": "2.41"
   },
   {
    "datasets": [
     "f2"
    ],
    "path": "TrackFuelSettings_0.Qualifying.full",
-   "value": "9.2"
+   "value": "7.1"
   },
   {
    "datasets": [
     "f2"
    ],
    "path": "TrackFuelSettings_0.Qualifying.one_shot",
-   "value": "3.5"
+   "value": "2.7"
   },
   {
    "datasets": [
     "f2"
    ],
    "path": "TrackFuelSettings_0.Qualifying.short",
-   "value": "9.2"
+   "value": "7.1"
   },
   {
    "datasets": [
     "f2"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_2",
-   "value": "8.1"
+   "value": "6.3"
   },
   {
    "datasets": [
     "f2"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_3",
-   "value": "12.7"
+   "value": "9.8"
   },
   {
    "datasets": [
     "f2"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_5",
-   "value": "19.6"
+   "value": "15.2"
   },
   {
    "datasets": [
     "f2"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_9",
-   "value": "28.8"
+   "value": "22.3"
   },
   {
    "datasets": [
     "f2"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_10",
-   "value": "28.8"
+   "value": "22.3"
   },
   {
    "datasets": [
     "f2"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_15",
-   "value": "28.8"
+   "value": "22.3"
   },
   {
    "datasets": [
     "f2"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_20",
-   "value": "28.8"
+   "value": "22.3"
   },
   {
    "datasets": [
     "f2"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_25",
-   "value": "25.2"
+   "value": "22.3"
   },
   {
    "datasets": [
     "f2"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
-   "value": "46.4"
+   "value": "41.1"
   },
   {
    "datasets": [
     "f2"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_100",
-   "value": "87.5"
+   "value": "80.4"
   },
   {
    "datasets": [
     "f2"
    ],
    "path": "TrackPitData_0.pitStopTime_Dry",
-   "value": "42"
+   "value": "34"
   },
   {
    "datasets": [
     "f2"
    ],
    "path": "TrackPitData_0.pitStopTime_Wet",
-   "value": "47"
+   "value": "39"
   },
   {
    "datasets": [
@@ -451,112 +451,112 @@
     "sprint_f1_2023"
    ],
    "path": "TrackGeneralData_0.number_of_laps",
-   "value": "16, 46, 46"
+   "value": "19, 55, 55"
   },
   {
    "datasets": [
     "sprint_f1_2023"
    ],
    "path": "TrackGeneralData_0.fuel_burn_per_lap",
-   "value": "2.10"
+   "value": "1.63"
   },
   {
    "datasets": [
     "sprint_f1_2023"
    ],
    "path": "TrackFuelSettings_0.Qualifying.full",
-   "value": "8.3"
+   "value": "6.4"
   },
   {
    "datasets": [
     "sprint_f1_2023"
    ],
    "path": "TrackFuelSettings_0.Qualifying.one_shot",
-   "value": "8.3"
+   "value": "6.4"
   },
   {
    "datasets": [
     "sprint_f1_2023"
    ],
    "path": "TrackFuelSettings_0.Qualifying.short",
-   "value": "8.3"
+   "value": "6.4"
   },
   {
    "datasets": [
     "sprint_f1_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_2",
-   "value": "6.0"
+   "value": "4.6"
   },
   {
    "datasets": [
     "sprint_f1_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_3",
-   "value": "9.4"
+   "value": "7.3"
   },
   {
    "datasets": [
     "sprint_f1_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_5",
-   "value": "13.7"
+   "value": "10.6"
   },
   {
    "datasets": [
     "sprint_f1_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_9",
-   "value": "13.7"
+   "value": "10.6"
   },
   {
    "datasets": [
     "sprint_f1_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_10",
-   "value": "35.0"
+   "value": "27.2"
   },
   {
    "datasets": [
     "sprint_f1_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_15",
-   "value": "35.0"
+   "value": "27.2"
   },
   {
    "datasets": [
     "sprint_f1_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_20",
-   "value": "35.0"
+   "value": "27.2"
   },
   {
    "datasets": [
     "sprint_f1_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_25",
-   "value": "11.0"
+   "value": "10.6"
   },
   {
    "datasets": [
     "sprint_f1_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_35",
-   "value": "15.3"
+   "value": "13.8"
   },
   {
    "datasets": [
     "sprint_f1_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
-   "value": "19.4"
+   "value": "18.8"
   },
   {
    "datasets": [
     "sprint_f1_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_100",
-   "value": "36.3"
+   "value": "33.4"
   },
   {
    "datasets": [
@@ -619,112 +619,112 @@
     "sprint_f1_2024"
    ],
    "path": "TrackGeneralData_0.number_of_laps",
-   "value": "16, 46, 46"
+   "value": "19, 55, 55"
   },
   {
    "datasets": [
     "sprint_f1_2024"
    ],
    "path": "TrackGeneralData_0.fuel_burn_per_lap",
-   "value": "2.11"
+   "value": "1.63"
   },
   {
    "datasets": [
     "sprint_f1_2024"
    ],
    "path": "TrackFuelSettings_0.Qualifying.full",
-   "value": "7.5"
+   "value": "5.8"
   },
   {
    "datasets": [
     "sprint_f1_2024"
    ],
    "path": "TrackFuelSettings_0.Qualifying.one_shot",
-   "value": "7.5"
+   "value": "5.8"
   },
   {
    "datasets": [
     "sprint_f1_2024"
    ],
    "path": "TrackFuelSettings_0.Qualifying.short",
-   "value": "7.5"
+   "value": "5.8"
   },
   {
    "datasets": [
     "sprint_f1_2024"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_2",
-   "value": "6.0"
+   "value": "4.6"
   },
   {
    "datasets": [
     "sprint_f1_2024"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_3",
-   "value": "11.8"
+   "value": "9.1"
   },
   {
    "datasets": [
     "sprint_f1_2024"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_5",
-   "value": "16.0"
+   "value": "12.4"
   },
   {
    "datasets": [
     "sprint_f1_2024"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_9",
-   "value": "16.0"
+   "value": "12.4"
   },
   {
    "datasets": [
     "sprint_f1_2024"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_10",
-   "value": "35.0"
+   "value": "27.2"
   },
   {
    "datasets": [
     "sprint_f1_2024"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_15",
-   "value": "35.0"
+   "value": "27.2"
   },
   {
    "datasets": [
     "sprint_f1_2024"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_20",
-   "value": "35.0"
+   "value": "27.2"
   },
   {
    "datasets": [
     "sprint_f1_2024"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_25",
-   "value": "12.8"
+   "value": "12.4"
   },
   {
    "datasets": [
     "sprint_f1_2024"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_35",
-   "value": "17.3"
+   "value": "15.6"
   },
   {
    "datasets": [
     "sprint_f1_2024"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
-   "value": "21.2"
+   "value": "20.5"
   },
   {
    "datasets": [
     "sprint_f1_2024"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_100",
-   "value": "38.3"
+   "value": "35.3"
   },
   {
    "datasets": [
@@ -787,112 +787,112 @@
     "f2_2023"
    ],
    "path": "TrackGeneralData_0.number_of_laps",
-   "value": "19, 27,0"
+   "value": "22, 32,0"
   },
   {
    "datasets": [
     "f2_2023"
    ],
    "path": "TrackGeneralData_0.fuel_burn_per_lap",
-   "value": "2.90"
+   "value": "2.25"
   },
   {
    "datasets": [
     "f2_2023"
    ],
    "path": "TrackFuelSettings_0.Qualifying.full",
-   "value": "10.3"
+   "value": "8.0"
   },
   {
    "datasets": [
     "f2_2023"
    ],
    "path": "TrackFuelSettings_0.Qualifying.one_shot",
-   "value": "10.3"
+   "value": "8.0"
   },
   {
    "datasets": [
     "f2_2023"
    ],
    "path": "TrackFuelSettings_0.Qualifying.short",
-   "value": "10.3"
+   "value": "8.0"
   },
   {
    "datasets": [
     "f2_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_2",
-   "value": "8.1"
+   "value": "6.3"
   },
   {
    "datasets": [
     "f2_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_3",
-   "value": "15.4"
+   "value": "12.0"
   },
   {
    "datasets": [
     "f2_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_5",
-   "value": "21.3"
+   "value": "16.5"
   },
   {
    "datasets": [
     "f2_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_9",
-   "value": "24.2"
+   "value": "18.8"
   },
   {
    "datasets": [
     "f2_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_10",
-   "value": "21.9"
+   "value": "17.0"
   },
   {
    "datasets": [
     "f2_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_15",
-   "value": "21.9"
+   "value": "17.0"
   },
   {
    "datasets": [
     "f2_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_20",
-   "value": "21.9"
+   "value": "17.0"
   },
   {
    "datasets": [
     "f2_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_25",
-   "value": "20.2"
+   "value": "18.8"
   },
   {
    "datasets": [
     "f2_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_35",
-   "value": "23.3"
+   "value": "20.6"
   },
   {
    "datasets": [
     "f2_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
-   "value": "34.7"
+   "value": "29.6"
   },
   {
    "datasets": [
     "f2_2023"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_100",
-   "value": "60.7"
+   "value": "54.5"
   },
   {
    "datasets": [
@@ -955,1120 +955,1120 @@
     "sprint_f1_2025"
    ],
    "path": "TrackGeneralData_0.number_of_laps",
-   "value": "16, 46, 46"
+   "value": "19, 55, 55"
   },
   {
    "datasets": [
     "sprint_f1_2025"
    ],
    "path": "TrackGeneralData_0.fuel_burn_per_lap",
-   "value": "2.11"
+   "value": "1.63"
   },
   {
    "datasets": [
     "sprint_f1_2025"
    ],
    "path": "TrackFuelSettings_0.Qualifying.full",
-   "value": "7.5"
+   "value": "5.8"
   },
   {
    "datasets": [
     "sprint_f1_2025"
    ],
    "path": "TrackFuelSettings_0.Qualifying.one_shot",
-   "value": "7.5"
+   "value": "5.8"
   },
   {
    "datasets": [
     "sprint_f1_2025"
    ],
    "path": "TrackFuelSettings_0.Qualifying.short",
-   "value": "7.5"
+   "value": "5.8"
   },
   {
    "datasets": [
     "sprint_f1_2025"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_2",
-   "value": "6.0"
+   "value": "4.6"
   },
   {
    "datasets": [
     "sprint_f1_2025"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_3",
-   "value": "11.8"
+   "value": "9.1"
   },
   {
    "datasets": [
     "sprint_f1_2025"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_5",
-   "value": "16.0"
+   "value": "12.4"
   },
   {
    "datasets": [
     "sprint_f1_2025"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_9",
-   "value": "16.0"
+   "value": "12.4"
   },
   {
    "datasets": [
     "sprint_f1_2025"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_10",
-   "value": "35.0"
+   "value": "27.2"
   },
   {
    "datasets": [
     "sprint_f1_2025"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_15",
-   "value": "35.0"
+   "value": "27.2"
   },
   {
    "datasets": [
     "sprint_f1_2025"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_20",
-   "value": "35.0"
+   "value": "27.2"
   },
   {
    "datasets": [
     "sprint_f1_2025"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_25",
-   "value": "12.8"
+   "value": "12.4"
   },
   {
    "datasets": [
     "sprint_f1_2025"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_35",
-   "value": "17.3"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2025"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
-   "value": "21.2"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2025"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_100",
-   "value": "38.3"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2025"
-   ],
-   "path": "Session Start Times_0.p1_start_time",
-   "value": "13,30"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2025"
-   ],
-   "path": "Session Start Times_0.p2_start_time",
-   "value": "0,0"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2025"
-   ],
-   "path": "Session Start Times_0.p3_start_time",
-   "value": "0, 0"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2025"
-   ],
-   "path": "Session Start Times_0.q_start_time",
-   "value": "16,30"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2025"
-   ],
-   "path": "Session Start Times_0.race_start_time",
-   "value": "16,00"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2025"
-   ],
-   "path": "Session Start Times_0.race2_start_time",
-   "value": "14,00"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2025"
-   ],
-   "path": "Session Start Times_0.race3_start_time",
-   "value": "0,0"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2025"
-   ],
-   "path": "Session Start Times_0.ss_start_time",
-   "value": "12,30"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "TrackGeneralData_0.number_of_laps",
-   "value": "19, 27,0"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "TrackGeneralData_0.fuel_burn_per_lap",
-   "value": "2.90"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "TrackFuelSettings_0.Qualifying.full",
-   "value": "14.5"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "TrackFuelSettings_0.Qualifying.one_shot",
-   "value": "14.5"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "TrackFuelSettings_0.Qualifying.short",
-   "value": "14.5"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_2",
-   "value": "8.1"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_3",
-   "value": "15.4"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_5",
-   "value": "21.3"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_9",
-   "value": "24.2"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_10",
-   "value": "21.9"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_15",
-   "value": "21.9"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_20",
-   "value": "21.9"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_25",
-   "value": "20.2"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_35",
-   "value": "23.3"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
-   "value": "34.7"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_100",
-   "value": "60.7"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "Session Start Times_0.p1_start_time",
-   "value": "11,00"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "Session Start Times_0.p2_start_time",
-   "value": "11,00"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "Session Start Times_0.p3_start_time",
-   "value": "11,00"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "Session Start Times_0.q_start_time",
-   "value": "18,30"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "Session Start Times_0.race_start_time",
-   "value": "14,15"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "Session Start Times_0.race2_start_time",
-   "value": "10,35"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "Session Start Times_0.race3_start_time",
-   "value": "12,0"
-  },
-  {
-   "datasets": [
-    "f2_2024"
-   ],
-   "path": "Session Start Times_0.ss_start_time",
-   "value": "0,0"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "TrackGeneralData_0.number_of_laps",
-   "value": "16, 46, 46"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "TrackGeneralData_0.fuel_burn_per_lap",
-   "value": "2.10"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "TrackFuelSettings_0.Qualifying.full",
-   "value": "8.3"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "TrackFuelSettings_0.Qualifying.one_shot",
-   "value": "8.3"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "TrackFuelSettings_0.Qualifying.short",
-   "value": "8.3"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_2",
-   "value": "6.0"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_3",
-   "value": "9.4"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_5",
-   "value": "13.7"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_9",
-   "value": "13.7"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_10",
-   "value": "35.0"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_15",
-   "value": "35.0"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_20",
-   "value": "35.0"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_25",
-   "value": "11.0"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_35",
-   "value": "15.3"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
-   "value": "19.4"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_100",
-   "value": "36.3"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "Session Start Times_0.p1_start_time",
-   "value": "13,30"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "Session Start Times_0.p2_start_time",
-   "value": "0,0"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "Session Start Times_0.p3_start_time",
-   "value": "0, 0"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "Session Start Times_0.q_start_time",
-   "value": "16,30"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "Session Start Times_0.race_start_time",
-   "value": "16,00"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "Session Start Times_0.race2_start_time",
-   "value": "14,00"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "Session Start Times_0.race3_start_time",
-   "value": "0,0"
-  },
-  {
-   "datasets": [
-    "sprint_multiclass"
-   ],
-   "path": "Session Start Times_0.ss_start_time",
-   "value": "12,30"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "TrackGeneralData_0.number_of_laps",
-   "value": "19, 27,0"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "TrackGeneralData_0.fuel_burn_per_lap",
-   "value": "2.90"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "TrackFuelSettings_0.Qualifying.full",
-   "value": "10.3"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "TrackFuelSettings_0.Qualifying.one_shot",
-   "value": "10.3"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "TrackFuelSettings_0.Qualifying.short",
-   "value": "10.3"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_2",
-   "value": "8.1"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_3",
-   "value": "15.4"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_5",
-   "value": "21.3"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_9",
-   "value": "24.2"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_10",
-   "value": "21.9"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_15",
-   "value": "21.9"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_20",
-   "value": "21.9"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_25",
-   "value": "20.2"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_35",
-   "value": "23.3"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
-   "value": "34.7"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_100",
-   "value": "60.7"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "Session Start Times_0.p1_start_time",
-   "value": "11,00"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "Session Start Times_0.p2_start_time",
-   "value": "11,00"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "Session Start Times_0.p3_start_time",
-   "value": "11,00"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "Session Start Times_0.q_start_time",
-   "value": "18,30"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "Session Start Times_0.race_start_time",
-   "value": "14,15"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "Session Start Times_0.race2_start_time",
-   "value": "10,35"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "Session Start Times_0.race3_start_time",
-   "value": "12,0"
-  },
-  {
-   "datasets": [
-    "f2_2025_sprint"
-   ],
-   "path": "Session Start Times_0.ss_start_time",
-   "value": "0,0"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "TrackGeneralData_0.number_of_laps",
-   "value": "19, 27,0"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "TrackGeneralData_0.fuel_burn_per_lap",
-   "value": "2.90"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "TrackFuelSettings_0.Qualifying.full",
-   "value": "10.3"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "TrackFuelSettings_0.Qualifying.one_shot",
-   "value": "10.3"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "TrackFuelSettings_0.Qualifying.short",
-   "value": "10.3"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_2",
-   "value": "8.1"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_3",
-   "value": "15.4"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_5",
-   "value": "21.3"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_9",
-   "value": "24.2"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_10",
-   "value": "21.9"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_15",
-   "value": "21.9"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_20",
-   "value": "21.9"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_25",
-   "value": "20.2"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_35",
-   "value": "23.3"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
-   "value": "34.7"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_100",
-   "value": "60.7"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "Session Start Times_0.p1_start_time",
-   "value": "11,00"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "Session Start Times_0.p2_start_time",
-   "value": "11,00"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "Session Start Times_0.p3_start_time",
-   "value": "11,00"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "Session Start Times_0.q_start_time",
-   "value": "18,30"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "Session Start Times_0.race_start_time",
-   "value": "14,15"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "Session Start Times_0.race2_start_time",
-   "value": "10,35"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "Session Start Times_0.race3_start_time",
-   "value": "12,0"
-  },
-  {
-   "datasets": [
-    "f2_2025"
-   ],
-   "path": "Session Start Times_0.ss_start_time",
-   "value": "0,0"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "TrackGeneralData_0.number_of_laps",
-   "value": "46, 46, 46"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "TrackGeneralData_0.fuel_burn_per_lap",
-   "value": "1.52"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.Qualifying.full",
-   "value": "5.4"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.Qualifying.one_shot",
-   "value": "5.4"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.Qualifying.short",
-   "value": "5.4"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_2",
-   "value": "7.3"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_3",
-   "value": "8.8"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_5",
-   "value": "11.9"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_9",
-   "value": "18.0"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_10",
-   "value": "19.5"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_15",
-   "value": "27.1"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_20",
-   "value": "34.7"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_25",
-   "value": "20.5"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_35",
-   "value": "29.5"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
-   "value": "39.6"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_100",
-   "value": "75.6"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "Session Start Times_0.p1_start_time",
-   "value": "12,30"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "Session Start Times_0.p2_start_time",
-   "value": "16,30"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "Session Start Times_0.p3_start_time",
-   "value": "12,0"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "Session Start Times_0.q_start_time",
-   "value": "16,0"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "Session Start Times_0.race_start_time",
-   "value": "16,0"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "Session Start Times_0.race2_start_time",
-   "value": "12,0"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "Session Start Times_0.race3_start_time",
-   "value": "12,0"
-  },
-  {
-   "datasets": [
-    "f1_2026"
-   ],
-   "path": "Session Start Times_0.ss_start_time",
-   "value": "0,0"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2026"
-   ],
-   "path": "TrackGeneralData_0.number_of_laps",
-   "value": "16, 46, 46"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2026"
-   ],
-   "path": "TrackGeneralData_0.fuel_burn_per_lap",
-   "value": "1.52"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.Qualifying.full",
-   "value": "5.4"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.Qualifying.one_shot",
-   "value": "5.4"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.Qualifying.short",
-   "value": "5.4"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_2",
-   "value": "7.3"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_3",
-   "value": "8.8"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_5",
-   "value": "11.9"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_9",
-   "value": "18.0"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_10",
-   "value": "19.5"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_15",
-   "value": "27.1"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_20",
-   "value": "34.7"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_25",
-   "value": "9.5"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_35",
-   "value": "12.7"
-  },
-  {
-   "datasets": [
-    "sprint_f1_2026"
-   ],
-   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
    "value": "15.6"
   },
   {
    "datasets": [
+    "sprint_f1_2025"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
+   "value": "20.5"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2025"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_100",
+   "value": "35.3"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2025"
+   ],
+   "path": "Session Start Times_0.p1_start_time",
+   "value": "13,30"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2025"
+   ],
+   "path": "Session Start Times_0.p2_start_time",
+   "value": "0,0"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2025"
+   ],
+   "path": "Session Start Times_0.p3_start_time",
+   "value": "0, 0"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2025"
+   ],
+   "path": "Session Start Times_0.q_start_time",
+   "value": "16,30"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2025"
+   ],
+   "path": "Session Start Times_0.race_start_time",
+   "value": "16,00"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2025"
+   ],
+   "path": "Session Start Times_0.race2_start_time",
+   "value": "14,00"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2025"
+   ],
+   "path": "Session Start Times_0.race3_start_time",
+   "value": "0,0"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2025"
+   ],
+   "path": "Session Start Times_0.ss_start_time",
+   "value": "12,30"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "TrackGeneralData_0.number_of_laps",
+   "value": "22, 32,0"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "TrackGeneralData_0.fuel_burn_per_lap",
+   "value": "2.25"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "TrackFuelSettings_0.Qualifying.full",
+   "value": "11.3"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "TrackFuelSettings_0.Qualifying.one_shot",
+   "value": "11.3"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "TrackFuelSettings_0.Qualifying.short",
+   "value": "11.3"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_2",
+   "value": "6.3"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_3",
+   "value": "12.0"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_5",
+   "value": "16.5"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_9",
+   "value": "18.8"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_10",
+   "value": "17.0"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_15",
+   "value": "17.0"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_20",
+   "value": "17.0"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_25",
+   "value": "18.8"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_35",
+   "value": "20.6"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
+   "value": "29.6"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_100",
+   "value": "54.5"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "Session Start Times_0.p1_start_time",
+   "value": "11,00"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "Session Start Times_0.p2_start_time",
+   "value": "11,00"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "Session Start Times_0.p3_start_time",
+   "value": "11,00"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "Session Start Times_0.q_start_time",
+   "value": "18,30"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "Session Start Times_0.race_start_time",
+   "value": "14,15"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "Session Start Times_0.race2_start_time",
+   "value": "10,35"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "Session Start Times_0.race3_start_time",
+   "value": "12,0"
+  },
+  {
+   "datasets": [
+    "f2_2024"
+   ],
+   "path": "Session Start Times_0.ss_start_time",
+   "value": "0,0"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "TrackGeneralData_0.number_of_laps",
+   "value": "19, 55, 55"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "TrackGeneralData_0.fuel_burn_per_lap",
+   "value": "1.63"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "TrackFuelSettings_0.Qualifying.full",
+   "value": "6.4"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "TrackFuelSettings_0.Qualifying.one_shot",
+   "value": "6.4"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "TrackFuelSettings_0.Qualifying.short",
+   "value": "6.4"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_2",
+   "value": "4.6"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_3",
+   "value": "7.3"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_5",
+   "value": "10.6"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_9",
+   "value": "10.6"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_10",
+   "value": "27.2"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_15",
+   "value": "27.2"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_20",
+   "value": "27.2"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_25",
+   "value": "10.6"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_35",
+   "value": "13.8"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
+   "value": "18.8"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_100",
+   "value": "33.4"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "Session Start Times_0.p1_start_time",
+   "value": "13,30"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "Session Start Times_0.p2_start_time",
+   "value": "0,0"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "Session Start Times_0.p3_start_time",
+   "value": "0, 0"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "Session Start Times_0.q_start_time",
+   "value": "16,30"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "Session Start Times_0.race_start_time",
+   "value": "16,00"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "Session Start Times_0.race2_start_time",
+   "value": "14,00"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "Session Start Times_0.race3_start_time",
+   "value": "0,0"
+  },
+  {
+   "datasets": [
+    "sprint_multiclass"
+   ],
+   "path": "Session Start Times_0.ss_start_time",
+   "value": "12,30"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "TrackGeneralData_0.number_of_laps",
+   "value": "22, 32,0"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "TrackGeneralData_0.fuel_burn_per_lap",
+   "value": "2.25"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "TrackFuelSettings_0.Qualifying.full",
+   "value": "8.0"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "TrackFuelSettings_0.Qualifying.one_shot",
+   "value": "8.0"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "TrackFuelSettings_0.Qualifying.short",
+   "value": "8.0"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_2",
+   "value": "6.3"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_3",
+   "value": "12.0"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_5",
+   "value": "16.5"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_9",
+   "value": "18.8"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_10",
+   "value": "17.0"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_15",
+   "value": "17.0"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_20",
+   "value": "17.0"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_25",
+   "value": "18.8"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_35",
+   "value": "20.6"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
+   "value": "29.6"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_100",
+   "value": "54.5"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "Session Start Times_0.p1_start_time",
+   "value": "11,00"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "Session Start Times_0.p2_start_time",
+   "value": "11,00"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "Session Start Times_0.p3_start_time",
+   "value": "11,00"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "Session Start Times_0.q_start_time",
+   "value": "18,30"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "Session Start Times_0.race_start_time",
+   "value": "14,15"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "Session Start Times_0.race2_start_time",
+   "value": "10,35"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "Session Start Times_0.race3_start_time",
+   "value": "12,0"
+  },
+  {
+   "datasets": [
+    "f2_2025_sprint"
+   ],
+   "path": "Session Start Times_0.ss_start_time",
+   "value": "0,0"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "TrackGeneralData_0.number_of_laps",
+   "value": "22, 32,0"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "TrackGeneralData_0.fuel_burn_per_lap",
+   "value": "2.25"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "TrackFuelSettings_0.Qualifying.full",
+   "value": "8.0"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "TrackFuelSettings_0.Qualifying.one_shot",
+   "value": "8.0"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "TrackFuelSettings_0.Qualifying.short",
+   "value": "8.0"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_2",
+   "value": "6.3"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_3",
+   "value": "12.0"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_5",
+   "value": "16.5"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_9",
+   "value": "18.8"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_10",
+   "value": "17.0"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_15",
+   "value": "17.0"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_20",
+   "value": "17.0"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_25",
+   "value": "18.8"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_35",
+   "value": "20.6"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
+   "value": "29.6"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_100",
+   "value": "54.5"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "Session Start Times_0.p1_start_time",
+   "value": "11,00"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "Session Start Times_0.p2_start_time",
+   "value": "11,00"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "Session Start Times_0.p3_start_time",
+   "value": "11,00"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "Session Start Times_0.q_start_time",
+   "value": "18,30"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "Session Start Times_0.race_start_time",
+   "value": "14,15"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "Session Start Times_0.race2_start_time",
+   "value": "10,35"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "Session Start Times_0.race3_start_time",
+   "value": "12,0"
+  },
+  {
+   "datasets": [
+    "f2_2025"
+   ],
+   "path": "Session Start Times_0.ss_start_time",
+   "value": "0,0"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "TrackGeneralData_0.number_of_laps",
+   "value": "55, 55, 55"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "TrackGeneralData_0.fuel_burn_per_lap",
+   "value": "1.18"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.Qualifying.full",
+   "value": "4.2"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.Qualifying.one_shot",
+   "value": "4.2"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.Qualifying.short",
+   "value": "4.2"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_2",
+   "value": "5.6"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_3",
+   "value": "6.8"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_5",
+   "value": "9.2"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_9",
+   "value": "13.9"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_10",
+   "value": "15.1"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_15",
+   "value": "21.0"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_20",
+   "value": "26.9"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_25",
+   "value": "18.5"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_35",
+   "value": "26.9"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
+   "value": "37.3"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_100",
+   "value": "70.1"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "Session Start Times_0.p1_start_time",
+   "value": "12,30"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "Session Start Times_0.p2_start_time",
+   "value": "16,30"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "Session Start Times_0.p3_start_time",
+   "value": "12,0"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "Session Start Times_0.q_start_time",
+   "value": "16,0"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "Session Start Times_0.race_start_time",
+   "value": "16,0"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "Session Start Times_0.race2_start_time",
+   "value": "12,0"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "Session Start Times_0.race3_start_time",
+   "value": "12,0"
+  },
+  {
+   "datasets": [
+    "f1_2026"
+   ],
+   "path": "Session Start Times_0.ss_start_time",
+   "value": "0,0"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2026"
+   ],
+   "path": "TrackGeneralData_0.number_of_laps",
+   "value": "19, 55, 55"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2026"
+   ],
+   "path": "TrackGeneralData_0.fuel_burn_per_lap",
+   "value": "1.18"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.Qualifying.full",
+   "value": "4.2"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.Qualifying.one_shot",
+   "value": "4.2"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.Qualifying.short",
+   "value": "4.2"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_2",
+   "value": "5.6"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_3",
+   "value": "6.8"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_5",
+   "value": "9.2"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_9",
+   "value": "13.9"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_10",
+   "value": "15.1"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_15",
+   "value": "21.0"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_20",
+   "value": "26.9"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_25",
+   "value": "9.2"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_35",
+   "value": "11.5"
+  },
+  {
+   "datasets": [
+    "sprint_f1_2026"
+   ],
+   "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
+   "value": "15.1"
+  },
+  {
+   "datasets": [
     "sprint_f1_2026"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_100",
-   "value": "27.9"
+   "value": "25.7"
   },
   {
    "datasets": [
@@ -2131,112 +2131,112 @@
     "f2_2026_sprint"
    ],
    "path": "TrackGeneralData_0.number_of_laps",
-   "value": "19, 27,0"
+   "value": "22, 32,0"
   },
   {
    "datasets": [
     "f2_2026_sprint"
    ],
    "path": "TrackGeneralData_0.fuel_burn_per_lap",
-   "value": "2.90"
+   "value": "2.25"
   },
   {
    "datasets": [
     "f2_2026_sprint"
    ],
    "path": "TrackFuelSettings_0.Qualifying.full",
-   "value": "10.3"
+   "value": "8.0"
   },
   {
    "datasets": [
     "f2_2026_sprint"
    ],
    "path": "TrackFuelSettings_0.Qualifying.one_shot",
-   "value": "10.3"
+   "value": "8.0"
   },
   {
    "datasets": [
     "f2_2026_sprint"
    ],
    "path": "TrackFuelSettings_0.Qualifying.short",
-   "value": "10.3"
+   "value": "8.0"
   },
   {
    "datasets": [
     "f2_2026_sprint"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_2",
-   "value": "8.1"
+   "value": "6.3"
   },
   {
    "datasets": [
     "f2_2026_sprint"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_3",
-   "value": "15.4"
+   "value": "12.0"
   },
   {
    "datasets": [
     "f2_2026_sprint"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_5",
-   "value": "21.3"
+   "value": "16.5"
   },
   {
    "datasets": [
     "f2_2026_sprint"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_9",
-   "value": "24.2"
+   "value": "18.8"
   },
   {
    "datasets": [
     "f2_2026_sprint"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_10",
-   "value": "21.9"
+   "value": "17.0"
   },
   {
    "datasets": [
     "f2_2026_sprint"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_15",
-   "value": "21.9"
+   "value": "17.0"
   },
   {
    "datasets": [
     "f2_2026_sprint"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_20",
-   "value": "21.9"
+   "value": "17.0"
   },
   {
    "datasets": [
     "f2_2026_sprint"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_25",
-   "value": "20.2"
+   "value": "18.8"
   },
   {
    "datasets": [
     "f2_2026_sprint"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_35",
-   "value": "23.3"
+   "value": "20.6"
   },
   {
    "datasets": [
     "f2_2026_sprint"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
-   "value": "34.7"
+   "value": "29.6"
   },
   {
    "datasets": [
     "f2_2026_sprint"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_100",
-   "value": "60.7"
+   "value": "54.5"
   },
   {
    "datasets": [
@@ -2299,112 +2299,112 @@
     "f2_2026"
    ],
    "path": "TrackGeneralData_0.number_of_laps",
-   "value": "19, 27,0"
+   "value": "22, 32,0"
   },
   {
    "datasets": [
     "f2_2026"
    ],
    "path": "TrackGeneralData_0.fuel_burn_per_lap",
-   "value": "2.90"
+   "value": "2.25"
   },
   {
    "datasets": [
     "f2_2026"
    ],
    "path": "TrackFuelSettings_0.Qualifying.full",
-   "value": "10.3"
+   "value": "8.0"
   },
   {
    "datasets": [
     "f2_2026"
    ],
    "path": "TrackFuelSettings_0.Qualifying.one_shot",
-   "value": "10.3"
+   "value": "8.0"
   },
   {
    "datasets": [
     "f2_2026"
    ],
    "path": "TrackFuelSettings_0.Qualifying.short",
-   "value": "10.3"
+   "value": "8.0"
   },
   {
    "datasets": [
     "f2_2026"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_2",
-   "value": "8.1"
+   "value": "6.3"
   },
   {
    "datasets": [
     "f2_2026"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_3",
-   "value": "15.4"
+   "value": "12.0"
   },
   {
    "datasets": [
     "f2_2026"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_5",
-   "value": "21.3"
+   "value": "16.5"
   },
   {
    "datasets": [
     "f2_2026"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_9",
-   "value": "24.2"
+   "value": "18.8"
   },
   {
    "datasets": [
     "f2_2026"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_10",
-   "value": "21.9"
+   "value": "17.0"
   },
   {
    "datasets": [
     "f2_2026"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_15",
-   "value": "21.9"
+   "value": "17.0"
   },
   {
    "datasets": [
     "f2_2026"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.laps_20",
-   "value": "21.9"
+   "value": "17.0"
   },
   {
    "datasets": [
     "f2_2026"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_25",
-   "value": "20.2"
+   "value": "18.8"
   },
   {
    "datasets": [
     "f2_2026"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_35",
-   "value": "23.3"
+   "value": "20.6"
   },
   {
    "datasets": [
     "f2_2026"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_50",
-   "value": "34.7"
+   "value": "29.6"
   },
   {
    "datasets": [
     "f2_2026"
    ],
    "path": "TrackFuelSettings_0.RaceFuelSettings_0.percent_100",
-   "value": "60.7"
+   "value": "54.5"
   },
   {
    "datasets": [

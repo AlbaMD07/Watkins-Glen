@@ -207,6 +207,14 @@ EDITS: dict[str, list[tuple[str, str, object]]] = {
         # extra ones join every list speedtrees is in (off-track, soft, grounded): else they would go unmeasured (KMT H102)
         ('"spectator_fences", "speedtrees",\n', '"spectator_fences", "speedtrees", "speedtrees_b", "speedtrees_c", "speedtrees_d",\n', 2),
         ('SOFT_LAYERS = ("speedtrees", "skyline_trees")', 'SOFT_LAYERS = ("speedtrees", "speedtrees_b", "speedtrees_c", "speedtrees_d", "skyline_trees")', 1),
+        # Watkins Glen (lesson 23): a step a car cannot reach (a wall or barrier on the line from the centreline to it,
+        # away from the pit lane, which is driven behind its wall:
+        # the same test as scene.drivable) is not judged.  LilSki's Esses Bridge: the ground behind its parapet
+        # (01WALL.006, 5.3 m from the centre) falls 6 m to the underpass, 63 'steps' of -0.31 m from 7 m out
+        ('        if abs(dy) > STEP_M:\n            pit = bool(cx.near_pit(g["pts"][k][None], PIT_CLEAR_M)[0])\n',
+         '        if abs(dy) > STEP_M:\n            pit = bool(cx.near_pit(g["pts"][k][None], PIT_CLEAR_M)[0])\n'
+         '            if not pit and cx.walled(np.asarray(cx.cl["C"][int(i1)], float), np.asarray(g["pts"][k], float)):\n'
+         '                continue          # behind a wall, off the pit lane: no car reaches it (lesson 23)\n', 1),
     ],
     "kuwaitpkg.soundzones": [       # 0.30 (step 3): Aragón's trees are Fenryr's (in the terrain), not an EA speedtrees layer:
         # the ambient background counts his (tools/wglen/trees_xz.py -> ARAGON_TREES), as KMT counted its EA trees

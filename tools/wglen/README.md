@@ -51,8 +51,10 @@ The rest (`markupfix`, `pit_merge`, `pit_space`, `prune_aragon`, `refill.py`) me
 | `career/aragon_values.py`, `manifest_aragon.py`, `make_swofty.py`, `deliver.py`, `pace/*` | Watkins Glen's names, 55 laps, 11 corners, weather (Finger Lakes summer), daylight, ERS (1.42 MJ/km of the AI lap), overtake point at T11 |
 | `brakeboards` corners | T1, the Inner Loop, T6, the Toe, the Heel |
 
-`tracks/watkins_glen/manifest_aragon.json` and `career.json` are `aragon_values.py`'s outputs: they are written again from
-the built package (fuel ratio, specialist, pit loss) before the first zip; until then they are Road America's.
+`tracks/watkins_glen/manifest_aragon.json`, `career.json` and `values.json` are `aragon_values.py`'s outputs, written
+from W1's package: fuel ratio 0.8933 (`kuwaitpkg.fuel`, work/data/fuel_ratio.json), specialist objectives 204 / 124 and
+202 / 121 mph (`career/specialist_estimate.py`), pit loss 15.6 s (`career/pitloss_estimate.py`). Run again when the line
+or the pit lane changes.
 
 The vendor venv needs, beyond KMT's own requirements, `etcpak` (route4's UI textures) and `texture2ddecoder` (colourfix,
 rebrand, route4): `vendor/kuwait-f1-mod/.venv/bin/python -m pip install etcpak texture2ddecoder` (lesson 21).
