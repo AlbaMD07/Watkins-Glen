@@ -53,3 +53,6 @@ The rest (`markupfix`, `pit_merge`, `pit_space`, `prune_aragon`, `refill.py`) me
 
 `tracks/watkins_glen/manifest_aragon.json` and `career.json` are `aragon_values.py`'s outputs: they are written again from
 the built package (fuel ratio, specialist, pit loss) before the first zip; until then they are Road America's.
+
+The vendor venv needs, beyond KMT's own requirements, `etcpak` (route4's UI textures) and `texture2ddecoder` (colourfix,
+rebrand, route4): `vendor/kuwait-f1-mod/.venv/bin/python -m pip install etcpak texture2ddecoder` (lesson 21).
