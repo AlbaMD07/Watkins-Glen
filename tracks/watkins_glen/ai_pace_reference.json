@@ -1,0 +1,13 @@
+{
+ "_doc": "Watkins Glen's AI pace reference (constitution gate; Dubai lesson 47): the 2026 McLaren's dry, grip-1, ERS-1 records of build w1 (EA's level: the level step's model-lap ratio after it, 1.0025 / 0.9976, is the stock tracks' median, 1.0025 / 0.9976; top speeds 297 / 312 / 328 km/h against EA's 297 / 312 / 332; braking by difficulty within 1.9 % of EA's after the second pass, lesson 22). Change only with a written reason in 'history'.",
+ "mclaren_2026_top_lap_s": 71.437,
+ "mclaren_2026_median_lap_s": 84.099,
+ "tolerance_pct": 0.3,
+ "history": [
+  {
+   "build": "w1",
+   "date": "2026-12-06",
+   "reason": "first reference: the level step put McLaren at the stock tracks' model-lap ratio (work/a1/h_w1/pace/build.log 'level', 'ratio_after'); 96 records; no record at the scale limit"
+  }
+ ]
+}
