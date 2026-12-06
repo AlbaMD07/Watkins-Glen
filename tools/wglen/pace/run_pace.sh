@@ -68,23 +68,42 @@ log "4 EA's braking by difficulty, neighbours"
 $P/brkcurve.py "$WK/r0/package/watkins.erp" "$WK/brkcurve_r0.json" > "$WK/brkcurve_r0.txt"; tail -1 "$WK/brkcurve_r0.txt"
 $P/similar.py "$WK/r0/package/watkins.erp" "$WK/similar.json" > "$WK/similar.txt"; tail -1 "$WK/similar.txt"
 
-log "5 the build (team balance, level, tops, re-time from the timing line, EA's braking)"
-ROUND=build $P/ar_build.py > "$WK/build.log" 2>&1
+# Watkins Glen (lesson 22): the r0 scale leaves the build a few % gentler than EA's (the build's own shaping); a
+# second pass corrects the scale by EA's / the build's per step, ERS mode and load, and the pass mark is a gate
+BRK=brkcurve_r0.json
+for bpass in 1 2; do
+    log "5 the build (team balance, level, tops, re-time from the timing line, EA's braking)"
+    ROUND=build BRK_FILE="$BRK" $P/ar_build.py > "$WK/build.log" 2>&1
 
-log "6 race build (zones, overtake points, pit, sound, tyres, packages)"
-[ -f "$WK/stockdb.json" ] || $PY ../audit/community/sepang/dbdump.py "$WK/stockdb.json" > /dev/null
-[ -f "$WK/pkgratio.json" ] || $PY ../audit/community/sepang/pkgratio.py "$WK/stockdb.json" "$WK/pkgratio.json" > /dev/null
-for f in stockdb.json pkgratio.json; do                     # seeded for the next build and make_swofty (work/pace)
-    [ -z "$PACE_SEED" ] || { mkdir -p "$PACE_SEED"; [ -f "$PACE_SEED/$f" ] || cp "$WK/$f" "$PACE_SEED/"; }
+    log "6 race build (zones, overtake points, pit, sound, tyres, packages)"
+    [ -f "$WK/stockdb.json" ] || $PY ../audit/community/sepang/dbdump.py "$WK/stockdb.json" > /dev/null
+    [ -f "$WK/pkgratio.json" ] || $PY ../audit/community/sepang/pkgratio.py "$WK/stockdb.json" "$WK/pkgratio.json" > /dev/null
+    for f in stockdb.json pkgratio.json; do                     # seeded for the next build and make_swofty (work/pace)
+        [ -z "$PACE_SEED" ] || { mkdir -p "$PACE_SEED"; [ -f "$PACE_SEED/$f" ] || cp "$WK/$f" "$PACE_SEED/"; }
+    done
+    $P/ar_race.py > "$WK/race.log" 2>&1
+    $P/ar_ers.py "$WK/race/package/watkins.erp" "$WK/race_build.json" > "$WK/ers.log"; tail -1 "$WK/ers.log"
+
+    log "7 pass marks"
+    $P/brkcurve.py "$WK/race/package/watkins.erp" "$WK/brkcurve_build.json" > "$WK/brkcurve_build.txt"; tail -1 "$WK/brkcurve_build.txt"
+    $P/origin_check.py "aragon=$WK/race/package/watkins.erp" > "$WK/origin_build.txt"; grep -i aragon "$WK/origin_build.txt"
+    $PY "$R/tools/wglen/kmt_run.py" kuwaitpkg.lint --pkg "$WK/race/package" --gamedata "$GAMEDATA" \
+        --out "$WK/lint_race" --only ai.pace,ai.gates > "$WK/lint_race.log" 2>&1 || true
+    grep -E "^\| ai\." "$WK/lint_race/LINT.md"
+    grep -q "^| ai.pace | \*\*FAIL" "$WK/lint_race/LINT.md" && { echo "ai.pace FAIL"; exit 1; }
+    W5=$(tail -1 "$WK/brkcurve_build.txt" | grep -oE "[0-9.]+%" | head -1 | tr -d %)
+    awk -v w="$W5" 'BEGIN{exit !(w <= 5.0)}' && break
+    [ "$bpass" = 2 ] && { echo "EA braking by difficulty: worst $W5% after two passes (pass mark 5%)"; exit 1; }
+    $PY - "$WK" <<'PYEOF'
+import json, sys
+from pathlib import Path
+wk = Path(sys.argv[1])
+r0 = json.loads((wk / "brkcurve_r0.json").read_text()); b = json.loads((wk / "brkcurve_build.json").read_text())
+# ours' = r0 x build / EA: ar_build then scales by EA / ours' = (EA / r0) x (EA / build)
+out = {k: [ea, ours * b[k][1] / ea] if (ours and b.get(k) and b[k][1]) else [ea, ours] for k, (ea, ours) in r0.items()}
+(wk / "brkcurve_r1.json").write_text(json.dumps(out, indent=1))
+PYEOF
+    BRK=brkcurve_r1.json
+    log "braking: worst $W5%, second pass with the corrected scale (brkcurve_r1.json)"
 done
-$P/ar_race.py > "$WK/race.log" 2>&1
-$P/ar_ers.py "$WK/race/package/watkins.erp" "$WK/race_build.json" > "$WK/ers.log"; tail -1 "$WK/ers.log"
-
-log "7 pass marks"
-$P/brkcurve.py "$WK/race/package/watkins.erp" "$WK/brkcurve_build.json" > "$WK/brkcurve_build.txt"; tail -1 "$WK/brkcurve_build.txt"
-$P/origin_check.py "aragon=$WK/race/package/watkins.erp" > "$WK/origin_build.txt"; grep -i aragon "$WK/origin_build.txt"
-$PY "$R/tools/wglen/kmt_run.py" kuwaitpkg.lint --pkg "$WK/race/package" --gamedata "$GAMEDATA" \
-    --out "$WK/lint_race" --only ai.pace,ai.gates > "$WK/lint_race.log" 2>&1 || true
-grep -E "^\| ai\." "$WK/lint_race/LINT.md"
-grep -q "^| ai.pace | \*\*FAIL" "$WK/lint_race/LINT.md" && { echo "ai.pace FAIL"; exit 1; }
 log "done: $WK/race/package (ERS settings: $WK/ers.json)"
