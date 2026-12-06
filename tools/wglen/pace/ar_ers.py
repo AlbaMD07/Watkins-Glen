@@ -1,7 +1,7 @@
 """ERS on Aragón's built records (Sochi's soc_ers.py + ers_cap.py in one): EA's net-zero rule on the final lap
 (ersaudit's model, McLaren 2026 profile read from the timing line), grid over deploy / derate / harvest torque: net
 about 0 MJ a lap and ~1.27 MJ deployed per km (the stock median), harvest cap = what the lap harvests.  That rule
-cap is the QUALIFYING cap; the RACE cap is 1.42 MJ/km x 6.439 km = 9.14 MJ (the user's margin, Singapore's).
+cap is the QUALIFYING cap; the RACE cap is 1.42 MJ/km x 5.470 km = 7.77 MJ (the user's margin, Singapore's).
 Settings start from the donor's (Bahrain's 2026 TrackSettings: deploy 0.8, derate 0.1, cap 7.4 MJ, torque 0.9).
 
     python ar_ers.py <watkins.erp> [<race_build.json with ers_override>]   -> $PACE_WORK/ers.json"""
@@ -33,7 +33,7 @@ rows.sort()
 for x in rows[:6]:
     print(x)
 _, dep, der, tq, cap, net, use, dpk = rows[0]
-race = int(round(C.ERS_RACE_MJ_PER_KM * C.LAP_KM * 100) / 100 * 1e6)          # 9.14 MJ (Road America)
+race = int(round(C.ERS_RACE_MJ_PER_KM * C.LAP_KM * 100) / 100 * 1e6)          # 7.77 MJ (Watkins Glen)
 ers = {"MediumDeployFactor": dep, "MediumDerateFactor": der, "HarvestTorqueFactor": tq, "HarvestLimitMGUK": race,
        "HotLapDeployFactor": dep, "HotLapDerateFactor": der, "HarvestLimitQualifyingMGUK": int(cap * 1e6)}
 if len(sys.argv) > 2:

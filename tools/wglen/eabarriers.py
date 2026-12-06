@@ -48,7 +48,7 @@ T = f"eaid://environment_package/tracks/{CODE}/wep/"
 LAYER = "barriers_static"
 IMPACT, DEBRIS, PITWALL, TYRES = ("core_barr_impact_a_main_01", "core_barr_debris_b_main_01",
                                   "core_barr_pitwall_b_main_02", "core_barr_physical_tyres_a_main_01")
-TYRE_MATS = {"TIRES", "TIRES.ORANGE", "WALLTIRES", "TIREWALL"}   # Road America: LilSki's tyre walls (lilski_watkins_glen.kn5)
+TYRE_MATS = {"TIRES", "TIRES.ORANGE", "WALLTIRES", "TIREWALL"}   # LilSki's tyre walls (lilski_watkins_glen.kn5: TIRES, TIREWALL at Watkins Glen)
 
 
 def proto(layer_file, model, template="RenderModel"):

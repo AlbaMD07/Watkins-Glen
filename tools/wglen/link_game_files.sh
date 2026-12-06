@@ -14,14 +14,19 @@ ln -sfn "$R/third_party_private/db/gamedatabases.2025.bin" "$G/batch1/game_packa
 #    stocklayers: garage probe 01 from batch3, 02-10 from batch6/**/probes/ (a real folder: ** skips symlinked ones)
 B6="$G/batch6/2025_asset_groups/environment_package/tracks/bahrain/probes"; rm -rf "${G:?}/batch6"; mkdir -p "$B6"
 for k in 02 03 04 05 06 07 08 09 10; do ln -sfn "$GAME/environment_package/tracks/bahrain/probes/probes_garage_$k.erp" "$B6/probes_garage_$k.erp"; done
-# 3. Autopolis 1.1.5 as route4's 25 MiB parts, and the inputs made from the private sources
-( cd "$R/third_party_private" && mkdir -p autopolis_parts && cd autopolis_parts \
-  && { [ -e autopolis.erp.part001 ] || split -b 26214400 -d -a 3 --numeric-suffixes=1 ../autopolis/autopolis.erp autopolis.erp.part; } \
-  && for f in manifest.json ui swofty.json; do ln -sfn ../autopolis/$f $f; done )
-ln -sfn "$R/third_party_private/autopolis_parts" "$G/autopolis"
-PYTHONPATH="$PYP" "$R/vendor/kuwait-f1-mod/.venv/bin/python" "$R/tools/wglen/make_refs.py" "$R"
-ln -sfn "$R/work/kmt_out/autopolis_listing.txt" "$K/research/game_decode/erp_listings/autopolis.txt"
-ln -sfn "$R/work/kmt_out/autopolis_ui_textures.json" "$R/third_party_private/autopolis_parts/ui_textures.json"
+# 3. Autopolis 1.1.5 as route4's 25 MiB parts, and the inputs made from the private sources.  Watkins Glen: skipped
+#    (with a notice) until the user's autopolis.erp is in third_party_private/autopolis/; only the assembly needs it
+if [ -f "$R/third_party_private/autopolis/autopolis.erp" ]; then
+    ( cd "$R/third_party_private" && mkdir -p autopolis_parts && cd autopolis_parts \
+      && { [ -e autopolis.erp.part001 ] || split -b 26214400 -d -a 3 --numeric-suffixes=1 ../autopolis/autopolis.erp autopolis.erp.part; } \
+      && for f in manifest.json ui swofty.json; do ln -sfn ../autopolis/$f $f; done )
+    ln -sfn "$R/third_party_private/autopolis_parts" "$G/autopolis"
+    PYTHONPATH="$PYP" "$R/vendor/kuwait-f1-mod/.venv/bin/python" "$R/tools/wglen/make_refs.py" "$R"
+    ln -sfn "$R/work/kmt_out/autopolis_listing.txt" "$K/research/game_decode/erp_listings/autopolis.txt"
+    ln -sfn "$R/work/kmt_out/autopolis_ui_textures.json" "$R/third_party_private/autopolis_parts/ui_textures.json"
+else
+    echo "link_game_files: no third_party_private/autopolis/autopolis.erp: route4 (the assembly) cannot run yet" >&2
+fi
 # 4. Bahrain fragments KMT reads from game_files/decoded/
 [ -e "$G/decoded/ai/mclaren__mclaren.vp_times.bin" ] && [ -e "$G/decoded/pkg/bahrain_f1_26_myteam__bahrain-objects_garages_f1_26_myteam.layer.temp0.bin" ] || PYTHONPATH="$PYP" "$R/vendor/kuwait-f1-mod/.venv/bin/python" "$R/tools/wglen/decode_donor.py" \
     "$GAME/environment_package/tracks/bahrain" "$G/decoded"

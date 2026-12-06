@@ -21,7 +21,7 @@ $PY tools/wglen/scenery/identity_alignment.py "$OUT/walls/alignment.json"
 # 2. the barriers: trackgen's first-barrier walls go where his stand within 8 m behind them (0.24; was 3: 292 -> 185 rays of ours in front of his; 12-20 m let cars through openings in his barrier line, trackspace.reach FAIL) (and wherever they stand
 #    behind his, within 20 m); kept where his leave a way off our ground; all of them as ribbons on the reachable
 #    area's edge; trackgen's pit wall stays as it is
-# Road America: ribbon pieces of 8 m, not 6 (lesson 14: 6 m built 1,000 cells, then 1,018 once refill.py's crack fill was
+# Road America: ribbon pieces of 8 m, not 6 (RA lesson 14: 6 m built 1,000 cells, then 1,018 once refill.py's crack fill was
 # added; 8 m 995, 10 m 992; the wall's line is the same, only its foot follows the ground every 8 m)
 RA_WALL_SEG_M="${RA_WALL_SEG_M:-8}" $PY tools/wglen/scenery/hybrid_walls.py --trackgen "$COBJ" --ac "$OUT/walls/ac_walls.obj" --gamedata "$GD" --trn "$TRN0" \
     --out "$OUT/walls/hybrid_collision.obj" --report "$OUT/walls/hybrid.json" --near 20 --behind 8 --ribbons-all \

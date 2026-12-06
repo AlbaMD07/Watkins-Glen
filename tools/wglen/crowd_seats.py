@@ -1,4 +1,11 @@
-"""Road America: EA's crowd in LilSki's bleachers (RoadAM_bleachers).  Aragón's text follows.
+"""Watkins Glen (lesson 16): EA's crowd where LilSki's crowd cards are (people.kn5: people_sit / people_stand cut-out
+cards, one per person; Dubai's eacrowd.py rule): each card is one member at its feet + HIP_M, raised by the scenery
+import's own lift there (his vertices matched to the drawn terrain's, which carries every lift: Dubai lesson 40),
+facing the nearest point of the track.  His stands share one atlas material (TSO2) with fences and buildings, so
+Road America's seat-material lattice cannot find them.  The cards leave the import (people.kn5 is not imported).
+Road America's text follows (its seat lattice, SEAT_SOURCE = "material").
+
+Road America: EA's crowd in LilSki's bleachers (RoadAM_bleachers).  Aragón's text follows.
 
 EA's crowd in Fenryr's stands (step 3, "are the stands full and alive?"; Dubai lessons 41, 68; the audit's 679 people
 against Bahrain's 34,538).
@@ -33,6 +40,11 @@ from kuwaitpkg.assemble import pkg_bytes_fresh
 from kuwaitpkg.pkgfmt import Pkg, get_path
 from kuwaitpkg.stockbundle import _POOL, Pool, bundle
 
+SEAT_SOURCE = "cards"          # Watkins Glen: his crowd cards; "material": Road America's seat lattice
+CARD_FILE, CARD_MATS = "people.kn5", ("people_sit", "people_stand")
+HIS_FILES = ("lilski_watkins_glen.kn5", "land.kn5")   # his stands and his ground (spectator banks): their vertices give
+                                                       # the import's lift under the cards
+LIFT_R_M, DEDUP_M = 6.0, 0.3
 SEAT_KEYS = ("bleachers",)      # Road America: LilSki's RoadAM_bleachers (aluminium bleachers; Aragón: seats, grandstandhill)
 SEAT_M, ROW_M, EDGE_M = 0.55, 0.85, 0.3
 HIP_M, OCCUPANCY = 0.92, 0.9
@@ -100,22 +112,124 @@ def seats_on(tread: np.ndarray, track: cKDTree, C: np.ndarray):
     return np.array(out).reshape(-1, 3), np.full(len(out), yaw)
 
 
+def card_feet() -> np.ndarray:
+    """His crowd cards' feet (n, 3) in game space (= his frame): each card's lowest edge's centre; crossed pairs
+    (two quads per person) within DEDUP_M are one person."""
+    from acformats import kn5
+    from scipy.cluster.hierarchy import fcluster, linkage
+    root = Path(__file__).resolve().parents[2] / "third_party_private" / "wg_ac"
+    k = kn5.read(str(root / CARD_FILE), load_textures=False)
+    T = np.concatenate([(n.verts["pos"].astype(float) @ M[:3, :3] + M[3, :3])[n.indices.reshape(-1, 3)]
+                        for n, M in k.world_meshes() if n.verts is not None and k.materials[n.material].name in CARD_MATS])
+    _, inv = np.unique(np.round(T.reshape(-1, 3), 3), axis=0, return_inverse=True)
+    f = inv.ravel().reshape(-1, 3)
+    N = int(f.max()) + 1
+    A = coo_matrix((np.ones(2 * len(f)), (np.r_[f[:, 0], f[:, 1]], np.r_[f[:, 1], f[:, 2]])), shape=(N, N))
+    _, lab = connected_components(A, directed=False)
+    tl = lab[f[:, 0]]
+    order = np.argsort(tl)
+    tl, T = tl[order], T[order]
+    feet = []
+    for Q in np.split(T, np.flatnonzero(np.diff(tl)) + 1):
+        Q = Q.reshape(-1, 3)
+        y0 = Q[:, 1].min()
+        low = Q[Q[:, 1] < y0 + 0.05]
+        feet.append([low[:, 0].mean(), y0, low[:, 2].mean()])
+    F = np.array(feet)
+    # crossed pairs: one person (cluster on a 3 m grid of cells, so linkage stays small)
+    out = []
+    cell = np.floor(F[:, [0, 2]] / 3.0).astype(int)
+    _, ci = np.unique(cell, axis=0, return_inverse=True)
+    for c in np.unique(ci):
+        G = F[ci.ravel() == c]
+        if len(G) == 1:
+            out.append(G[0]); continue
+        lb = fcluster(linkage(G[:, [0, 2]], "single"), t=DEDUP_M, criterion="distance")
+        out += [G[lb == q].mean(0) for q in np.unique(lb)]
+    return np.array(out)
+
+
+def import_lift(erp: Erp, feet: np.ndarray) -> tuple[np.ndarray, dict]:
+    """The scenery import's vertical lift at each foot: his stands' and ground's vertices (HIS_FILES) matched by (x, z) to the drawn
+    terrain's (the import moves his geometry vertically only), the median dy of the matches within LIFT_R_M."""
+    from acformats import kn5
+    sys.path.insert(0, str(Path(TS.__file__).resolve().parents[2] / "terraingen"))
+    from terraingen.verify import mesh_from_erp
+    root = Path(__file__).resolve().parents[2] / "third_party_private" / "wg_ac"
+    H = []
+    for f in HIS_FILES:
+        k = kn5.read(str(root / f), load_textures=False)
+        H += [n.verts["pos"].astype(float) @ M[:3, :3] + M[3, :3] for n, M in k.world_meshes() if n.verts is not None]
+    H = np.concatenate(H)
+    ftree = cKDTree(feet[:, [0, 2]])
+    near = ftree.query(H[:, [0, 2]], distance_upper_bound=LIFT_R_M)[0] < LIFT_R_M
+    H = H[near]
+    his = {}
+    for v in H:
+        his.setdefault((round(v[0], 2), round(v[2], 2)), []).append(v[1])
+    mx, my = [], []
+    for r in erp.resources:
+        if not r.name.endswith("terrain.idf?context=render"):
+            continue
+        m = mesh_from_erp(erp, r.name.split(".idf")[0])
+        for kk in range(len(m.res.materials)):
+            if not m.res.material_streams[kk]:
+                continue
+            V = m.stream_group(kk)["position"][:, :3].astype(float)
+            V = V[ftree.query(V[:, [0, 2]], distance_upper_bound=LIFT_R_M)[0] < LIFT_R_M]
+            for v in V:
+                ys = his.get((round(v[0], 2), round(v[2], 2)))
+                if ys:
+                    dy = v[1] - np.array(ys)
+                    j = int(np.abs(dy).argmin())
+                    mx.append([v[0], v[2]]); my.append(dy[j])
+    if not mx:
+        raise SystemExit("no vertex of his stands found in the drawn terrain")
+    mx, my = np.array(mx), np.array(my)
+    tr = cKDTree(mx)
+    lift = np.zeros(len(feet))
+    nmatch = np.zeros(len(feet), int)
+    for i, q in enumerate(feet[:, [0, 2]]):
+        idx = tr.query_ball_point(q, LIFT_R_M)
+        if idx:
+            lift[i] = float(np.median(my[idx])); nmatch[i] = len(idx)
+    return lift, {"matched_vertices": int(len(mx)), "feet_without_match": int((nmatch == 0).sum()),
+                  "lift_m_p5_p50_p95": [round(float(np.percentile(lift, q)), 2) for q in (5, 50, 95)]}
+
+
+def card_members(erp: Erp, C: np.ndarray, track: cKDTree):
+    F = card_feet()
+    lift, rep = import_lift(erp, F)
+    P = F.copy()
+    P[:, 1] += lift + HIP_M
+    _, i = track.query(P[:, [0, 2]])
+    d = C[i][:, [0, 2]] - P[:, [0, 2]]
+    yaw = np.arctan2(d[:, 0], d[:, 1])                    # members face local +z: towards the track
+    rep["cards"] = int(len(F))
+    return P, yaw, rep
+
+
 def main(pkg, gd, out):
     pkg, gd, out = Path(pkg), Path(gd), Path(out)
     cl = list(csv.DictReader(open(gd / "centerline.csv")))
     C = np.array([[float(r["x"]), float(r["z"]), -float(r["y"])] for r in cl])
     track = cKDTree(C[:, [0, 2]])
     e = Erp.read(pkg / f"{CODE}.erp")
-    T = seat_triangles(e)
-    pts, yaws, ntr = [], [], 0
-    for tr in treads(T):
-        p, y = seats_on(tr, track, C)
-        if len(p):
-            pts.append(p); yaws.append(y); ntr += 1
-    P, yaw = np.concatenate(pts), np.concatenate(yaws)
     rng = np.random.default_rng(7)
-    keep = rng.random(len(P)) < OCCUPANCY
-    P, yaw = P[keep], yaw[keep]
+    if SEAT_SOURCE == "cards":
+        P, yaw, crep = card_members(e, C, track)
+        T, ntr = np.zeros((0, 3, 3)), 0
+    else:
+        crep = {}
+        T = seat_triangles(e)
+        pts, yaws, ntr = [], [], 0
+        for tr in treads(T):
+            p, y = seats_on(tr, track, C)
+            if len(p):
+                pts.append(p); yaws.append(y); ntr += 1
+        P, yaw = np.concatenate(pts), np.concatenate(yaws)
+        keep = rng.random(len(P)) < OCCUPANCY
+        P, yaw = P[keep], yaw[keep]
     xz = P[:, [0, 2]]
     if _POOL[0] is None:
         _POOL[0] = Pool()
@@ -163,7 +277,7 @@ def main(pkg, gd, out):
     ids = [get_path(z, "id").as_int() for z in crowd.zones]
     assert len(ids) == len(set(ids)), "duplicate crowd zone ids"
     assert max(len(m) for m in groups) <= ZONE_MAX
-    rep = {"seat_triangles": int(len(T)), "treads": ntr, "people": int(len(P)), "zones": len(groups),
+    rep = {"source": SEAT_SOURCE, **crep, "seat_triangles": int(len(T)), "treads": ntr, "people": int(len(P)), "zones": len(groups),
            "max_members": int(max(len(m) for m in groups)), "zone_ids": [zid - len(groups), zid - 1],
            "all_people": int(sum(len(get_path(z, "members").items) for z in crowd.zones)), "stock": st}
     (out.parent / "crowd_seats.json").write_text(json.dumps(rep, indent=1))

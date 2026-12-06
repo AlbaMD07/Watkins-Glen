@@ -34,8 +34,9 @@ AC.LIBRARY = LIBRARY
 TEAM_LAPS = Path(os.environ.get("TEAM_LAPS", LIBRARY.parent / "KMT_team_laps.csv.gz"))
 from egoformats.track import CODE  # noqa: E402,F401   watkins (TRACK_JSON)
 
-LAP_KM = 6.439                       # Road America: the AI lap measured (6,438.8 m; official 6.515 km): the ERS caps
-                                     # per km on the distance the cars drive (CLAUDE.md: 9.14 MJ race cap)
+LAP_KM = 5.470                       # Watkins Glen: the lap measured (5,470.1 m; official 5.472 km): the ERS caps per km
+                                     # on the distance the cars drive (1.42 x 5.470 = 7.77 MJ race cap); checked
+                                     # against the AI route's length when the line is built (pace notes)
 ERS_RACE_MJ_PER_KM = 1.42            # the user's margin (Singapore's)
 
 

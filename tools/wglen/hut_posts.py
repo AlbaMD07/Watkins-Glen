@@ -1,4 +1,5 @@
-"""Flag marshals at Fenryr's marshal huts (0.54), EA's post kit without its huts: run inside kuwaitpkg.trackside.
+"""Flag marshals at the author's marshal posts (Aragón 0.54; Watkins Glen: EA's whole post, its hut included, at each of
+LilSki's flag stations, lesson 15): run inside kuwaitpkg.trackside.  Aragón's text follows.
 
 The audit of 0.53 (docs/reviews/ARAGON_AUDIT_053.md): 9 marshal posts against Bahrain's 32.  trackside's search
 for open ground behind a wall finds 9; the rest of its slots meet Fenryr's hills and ground in its occupancy map.
@@ -19,44 +20,42 @@ from pathlib import Path
 
 import numpy as np
 
-HUT_MATERIAL = "ac_objects_roadam_objects6"   # Road America: LilSki's huts (as the terrain names his RoadAM_objects6) share it with his signs, so the huts
-HUT_NODES = "Marshal_hut"            # are found by node name in objects.kn5 and their triangles taken from the terrain
+# Watkins Glen (lesson 15): LilSki's flag stations (lilski_watkins_glen.kn5 flagstationLEFT / flagstationRIGHT: a
+# platform of TSO1 with a catch-fence wrap, ~5 x 6 m) leave the import with his barriers (EA_BARRIERS: they are part of
+# his fence line), so EA's whole post stands at each, Bahrain's hut included (WITH_HUT); nothing of his is left to keep
+# clear of (HUT_KEEP_M unused).
+HUT_NODES = ("flagstationLEFT", "flagstationRIGHT")
+HUT_FILE = "lilski_watkins_glen.kn5"
+HUT_PART = "TSO1"                    # the station's platform (its wrap and fence are TSO10 / catchfence)
+WITH_HUT = True
 AC_DIR = Path(__file__).resolve().parents[2] / "third_party_private" / "wg_ac"
 HUT_CLEAR_M = 30.0
 OUT_MAX_M = 4.0
-HUT_KEEP_M = 2.2                    # his hut is 2.3 m square (half diagonal 1.6 m): every piece and marshal clear of it
+HUT_KEEP_M = 2.2
 ANCHOR = "bah_dressing_marshal_hut_c"
 ZID0 = 3200000
 TERRAIN = Path(__file__).resolve().parents[2] / "work" / "a1" / "terrain" / "watkins_terrain.erp"
 
 
-def huts(terrain_erp: Path) -> np.ndarray:
-    """His hut centres (n, 3): his hut material's triangles, clustered 3 m apart."""
-    import sys
+def huts(terrain_erp: Path | None = None) -> np.ndarray:
+    """His flag stations (n, 3) in game space: the centre of each platform's footprint, at its lowest point (his
+    ground), clustered 3 m apart (a station is several meshes).  Read from his model: the import no longer has them."""
     from scipy.cluster.hierarchy import fcluster, linkage
-    from egoformats.erp import Erp
-    from kuwaitpkg.trackside import ROOT
-    sys.path.insert(0, str(ROOT / "tools" / "terraingen"))
-    from terraingen.verify import mesh_from_erp
-    e = Erp.read(terrain_erp)
-    name = next(r.name for r in e.resources if r.name.endswith("_terrain.idf?context=render") and "outer" not in r.name)
-    m = mesh_from_erp(e, name.split(".idf")[0])
-    i = next(k for k in range(len(m.res.materials)) if m.res.material_short(k) == HUT_MATERIAL)
-    c = m.stream_group(i)["position"][:, :3][m.material_triangles(i)].astype(float).mean(1)
     from acformats import kn5
-    from scipy.spatial import cKDTree
-    k5 = kn5.read(str(AC_DIR / "objects.kn5"), load_textures=False)
-    hx = []
+    k5 = kn5.read(str(AC_DIR / HUT_FILE), load_textures=False)
+    pts = []
     for n, M in k5.world_meshes():
-        if n.verts is not None and n.name.startswith(HUT_NODES):
-            v = (np.c_[n.verts["pos"].astype(float), np.ones(len(n.verts))] @ M)[:, :3]
-            hx.append(v.mean(0)[[0, 2]])
-    hx = np.array(hx)
-    lab = fcluster(linkage(hx, "single"), t=3.0, criterion="distance")
-    hx = np.array([hx[lab == k].mean(0) for k in np.unique(lab)])
-    d, j = cKDTree(hx).query(c[:, [0, 2]])
-    c, j = c[d < 3.0], j[d < 3.0]                       # his hut's triangles, as the terrain stood them
-    return np.array([c[j == k].mean(0) for k in np.unique(j)])
+        if n.verts is None or not n.name.startswith(HUT_NODES) or k5.materials[n.material].name != HUT_PART:
+            continue
+        v = (np.c_[n.verts["pos"].astype(float), np.ones(len(n.verts))] @ M)[:, :3]
+        pts.append(np.r_[(v[:, [0, 2]].min(0) + v[:, [0, 2]].max(0)) / 2, v[:, 1].min()])
+    P = np.array(pts)
+    lab = fcluster(linkage(P[:, :2], "single"), t=3.0, criterion="distance")
+    out = []
+    for k in np.unique(lab):
+        q = P[lab == k]
+        out.append([q[:, 0].mean(), q[:, 2].min(), q[:, 1].mean()])      # (x, y, z)
+    return np.array(out)
 
 
 def kit(T, P):
@@ -79,6 +78,8 @@ def kit(T, P):
                     continue
                 if lay == "dressing":
                     anchor = (M @ np.linalg.inv(Fb))[3, :3]
+                    if WITH_HUT:
+                        members.append((lay, j, it))           # Watkins Glen: EA's hut stands where his station was
                 else:
                     members.append((lay, j, it))
         out[side] = (Fb, members, anchor)
@@ -86,7 +87,10 @@ def kit(T, P):
 
 
 def clear_of_huts(H, mats, crowd, Fb, Fn) -> bool:
-    """Every piece's point, and every marshal of the crowd zones, HUT_KEEP_M from his huts' centres."""
+    """Every piece's point, and every marshal of the crowd zones, HUT_KEEP_M from his huts' centres (Watkins Glen:
+    his stations are gone, EA's hut stands on the place: nothing to keep clear of)."""
+    if WITH_HUT:
+        return True
     pts = []
     dR = np.linalg.inv(Fb[:3, :3]) @ Fn[:3, :3]
     for lay, j, it, M in mats:

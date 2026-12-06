@@ -1,9 +1,9 @@
 {
- "_doc": "Road America A1 assemble (KMT's assemble_test1.json with Road America's inputs; from Aragón's). Absolute paths under the Road-America repo; game files are the user's (private), linked by tools/wglen/link_game_files.sh; run with root = vendor/kuwait-f1-mod.",
+ "_doc": "Watkins Glen A1 assemble (KMT's assemble_test1.json with Watkins Glen's inputs; from Road America's, from Aragón's). Absolute paths under the Watkins-Glen repo; game files are the user's (private), linked by tools/wglen/link_game_files.sh; run with root = vendor/kuwait-f1-mod.",
  "track_code": "watkins",
  "donor_code": "bahrain",
- "gamedata": "/home/user/Road-America/work/wg_v1/gamedata",
- "package_config": "/home/user/Road-America/tracks/watkins_glen/package.json",
+ "gamedata": "/home/user/Watkins-Glen/work/wg_v1/gamedata",
+ "package_config": "/home/user/Watkins-Glen/tracks/watkins_glen/package.json",
  "database": "game_files/batch1/game_package/gamedatabases/gamedatabases.2025.bin",
  "donor": {
   "common_erp": "game_files/batch2/2025_asset_groups/environment_package/tracks/bahrain/wep/bahrain_common.erp",
@@ -104,7 +104,7 @@
  },
  "layer_patches": {
   "lights": {
-   "world_light_map": "/home/user/Road-America/work/a1/lighting/world_light_map.json"
+   "world_light_map": "/home/user/Watkins-Glen/work/a1/lighting/world_light_map.json"
   },
   "safety_car": {
    "after_last_pit_box_m": 60.0,
@@ -119,18 +119,18 @@
   }
  },
  "ours": {
-  "terrain": "/home/user/Road-America/work/a1/terrain/watkins_terrain.erp",
-  "world_light_map": "/home/user/Road-America/work/a1/lighting/watkins_world_light_map.erp",
-  "light_list": "/home/user/Road-America/work/a1/lighting/watkins_light_list.bake.erp",
-  "ddgi": "/home/user/Road-America/work/a1/lighting/config.ddgi.erp"
+  "terrain": "/home/user/Watkins-Glen/work/a1/terrain/watkins_terrain.erp",
+  "world_light_map": "/home/user/Watkins-Glen/work/a1/lighting/watkins_world_light_map.erp",
+  "light_list": "/home/user/Watkins-Glen/work/a1/lighting/watkins_light_list.bake.erp",
+  "ddgi": "/home/user/Watkins-Glen/work/a1/lighting/config.ddgi.erp"
  },
  "collision": {
-  "auto_dir": "/home/user/Road-America/work/a1/collision",
+  "auto_dir": "/home/user/Watkins-Glen/work/a1/collision",
   "placeholder": "donor TRN~ (Bahrain's layout: WRONG for our track, load test only)",
   "check_tolerance_m": 1.5
  },
  "bakes": {
-  "default_dir": "/home/user/Road-America/work/a1/bakes",
+  "default_dir": "/home/user/Watkins-Glen/work/a1/bakes",
   "generator": "tools/lighting/bakes_gen.py",
   "regenerate": true,
   "static_templates": [

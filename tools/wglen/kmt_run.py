@@ -1,4 +1,4 @@
-"""Run a KMT kuwaitpkg module for Road America (Aragón's hooks, adapted), with the edits Aragón's inputs need.
+"""Run a KMT kuwaitpkg module for Watkins Glen (Aragón's hooks, adapted), with the edits Aragón's inputs need.
 
     . tools/wglen/env.sh && cd vendor/kuwait-f1-mod/tools/package && $PY <repo>/tools/wglen/kmt_run.py <module> [args...]
 
@@ -9,9 +9,9 @@ run stops instead of silently doing something else.
 
 Edits:
   * every module: the archive name "kuwaitc.erp" is the build code's (watkins.erp).  15 modules hard-code it.
-  * route9 merges corner complexes by KMT's own corner numbers and asserts KMT's 20 corners.  Road America's 16
-    trackgen corners: T1 (pit-entry wiggle), T10, T11 (Kettle Bottoms kinks) and T16 (a kink before the line) drop,
-    nothing merges: 12 corner lines (Bahrain 11, Autopolis 14).
+  * route9 merges corner complexes by KMT's own corner numbers and asserts KMT's 20 corners.  Watkins Glen's 18
+    trackgen corners: the Inner Loop (T5-T8) merges into one, T10, T17, T18 (kinks) drop: 12 corner lines (Bahrain 11,
+    Autopolis 14).
   * tsreach caps each volume at the half-way line to parts of the lap more than FAR_M (80 m) along it.  At
     Aragón's T13 hairpin (legs 32.7-40 m apart, 167 deg, R 11 m) the sections round the apex are within 80 m of
     both legs, so their volumes fanned over the other leg's ground (tools/wglen/ts_territory.py: 51 points).
@@ -22,21 +22,21 @@ Edits:
     471 m2 FAIL); WALL_MARGIN_M = $ARAGON_TS_WALL_MARGIN_M (default 5: 226 m2 WARN; the extra only reaches ground
     behind a wall).
   * camtrack.cameras anchors the TV cameras on Bahrain's 9 corner-start lines, matched in lap order to 9 corner
-    complexes (trackgen labels).  Road America's: T2 (official T1), T3, T4 (T5), T5 (T6), T6-T7 (T7-T8), T8 (the
-    Carousel), T9 (the Kink), T12 (Canada Corner), T14-T15 (Bill Mitchell Bend, T14).
+    complexes (trackgen labels).  Watkins Glen's: T1 (the 90), T2-T3, T4, T5-T8 (the Inner Loop), T9 (the Outer
+    Loop, official T5), T11 (T6), T12 (the Toe, T7), T13-T14 (the Heel and T9), T15-T16 (T10-T11).
   * groundseat.drawn_ground takes the first resource named *_terrain.idf?context=render; in Aragón's archive
     that is the outer terrain (the ring beyond the track), so nothing found the road (stocklayers: "no ground
     under the x-mode marking").  It skips "outer", as lint's own mesh loader does.
   * trackside: marshal posts only behind a wall (require_wall, as KMT's stands2 rebuilt them): the T13
     hairpin's inside has no barrier, and 3 posts stood on drivable run-off there (lint scene.drivable).
-  * sceneaudit / f1garages: Aragón mirrored Bahrain's pit set (its pit lane is on the driver's left); Road America
+  * sceneaudit / f1garages: Aragón mirrored Bahrain's pit set (its pit lane is on the driver's left); Watkins Glen
     runs clockwise with its pit lane on the driver's right, as Bahrain: no flip, nothing to accept (lesson 7).
   * flags: route3.flag() draws Kuwait's flag into the menu pictures and stocklayers paints it on the race-intro
     waver; both draw the United States flag instead (tools/wglen/us_flags.py), and the intro flag's own
-    resources are named for Road America (context=watkins, *_usa_*), not Kuwait.
+    resources are named for Watkins Glen (context=watkins, *_usa_*), not Kuwait.
   * route7, route10, route11 lay the track-acclimatisation programme (taprogram) on trackgen's 16 corners; they
-    read the official corner table instead (14 turns, tracks/watkins_glen/corners_official.csv), so it matches the
-    manifest's numberOfCorners 14.  gamedata/corners.csv stays trackgen's (route9 and camtrack number by it).
+    read the official corner table instead (11 turns, tracks/watkins_glen/corners_official.csv), so it matches the
+    manifest's numberOfCorners 11.  gamedata/corners.csv stays trackgen's (route9 and camtrack number by it).
   * colourfix paints the kerbs (red / yellow 1 m blocks) and the edge band from track.json as KMT's; it also
     turns the pit lane into Kuwait's light concrete, which Aragón's isn't: that step is skipped.  Its names
     follow Aragón's package (tracks/watkins/: assemble renamed Bahrain's terrain textures there).
@@ -58,11 +58,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CODE = json.loads(Path(os.environ.get("TRACK_JSON") or ROOT / "tracks/watkins_glen/build.json").read_text())["code"]
 
-# Road America (trackgen corners.csv, 1-based): T1 (s 360, an 8.5 deg pit-entry wiggle on the main straight), T10 and
-# T11 (Kettle Bottoms kinks: 18 / 9 deg, R 350 / 295 m, flat) and T16 (22 deg kink before the line) lose their lines;
-# nothing merges (the closest pair, T13-T14, is 137 m apart).  16 -> 12 corner lines (Bahrain 11, Autopolis 14)
-ARAGON_MERGE: list = []
-ARAGON_DROP = [1, 10, 11, 16]
+# Watkins Glen (trackgen corners.csv, 1-based; lesson 14): the Inner Loop (T5-T8, s 1,893-2,132: one braking zone, four
+# direction changes 15-23 m apart) is one complex (T5's start and brake line, T8's end); T10 (4 deg kink after the
+# Outer Loop), T17 and T18 (8 / 17 deg kinks at the pit entry) lose their lines.  18 -> 12 corner lines (Bahrain 11,
+# Autopolis 14)
+ARAGON_MERGE: list = [(5, 8)]
+ARAGON_DROP = [6, 7, 10, 17, 18]
 
 
 def _autopolis_size() -> int:
@@ -81,7 +82,7 @@ EDITS: dict[str, list[tuple[str, str, object]]] = {
         ("MERGE = [(3, 4), (5, 6), (8, 9), (10, 11), (13, 14), (15, 16)]", f"MERGE = {ARAGON_MERGE}", 1),
         ("DROP = [19]", f"DROP = {ARAGON_DROP}", 1),
         ("    assert len(track_cs) == 20 and len(track_bl) == 20, (len(track_cs), len(track_bl))\n",
-         "    assert len(track_cs) == len(track_bl) == 16, (len(track_cs), len(track_bl))  # Aragon\n", 1),
+         "    assert len(track_cs) == len(track_bl) == 18, (len(track_cs), len(track_bl))  # Watkins Glen\n", 1),
     ],
     "kuwaitpkg.tsreach": [
         ("FAR_M = 80.0 ", f"FAR_M = {float(os.environ.get('ARAGON_TS_FAR_M', '40'))} ", 1),
@@ -90,14 +91,14 @@ EDITS: dict[str, list[tuple[str, str, object]]] = {
     ],
     "camtrack.trackinfo": [
         ('    xmin, xmax = x0 + ii.min(), x0 + ii.max() + 1\n    zmin, zmax = z0 + jj.min(), z0 + jj.max() + 1\n    sub = h[ii.min():ii.max() + 1, jj.min():jj.max() + 1]\n',
-         "    # Road America (lesson 17): the tile grid's origin is the one (4 m steps) whose 128 m tiles the data touch fewest;\n    # the heights are the same, only where the tile edges fall moves (6.4 km of track needed 70 tiles from the data's\n    # corner; EA's Bahrain ships 64 and 87 crashed the game on loading, KMT test S1L_T)\n    _bi, _bj = (ii - ii.min()) // 4, (jj - jj.min()) // 4          # 4 m blocks: a block lies in one tile at every shift\n    _blk = np.unique(_bi.astype(np.int64) * 100000 + _bj)\n    _bi, _bj = _blk // 100000, _blk % 100000\n    _best = None\n    for _dx in range(0, TILE, 4):\n        _ti = (_bi * 4 + _dx) // TILE\n        for _dz in range(0, TILE, 4):\n            _n = len(np.unique(_ti * 100000 + (_bj * 4 + _dz) // TILE))\n            if _best is None or _n < _best[0]:\n                _best = (_n, _dx, _dz)\n    _, _dx, _dz = _best\n    h = np.pad(h, ((_dx, 0), (_dz, 0)), constant_values=np.nan)\n    ok = np.isfinite(h)\n    ii, jj = np.nonzero(ok)\n    x0, z0 = x0 - _dx, z0 - _dz\n    i0, j0 = ii.min() - _dx, jj.min() - _dz\n    xmin, xmax = x0 + i0, x0 + ii.max() + 1\n    zmin, zmax = z0 + j0, z0 + jj.max() + 1\n    sub = h[i0:ii.max() + 1, j0:jj.max() + 1]\n", 1),
+         "    # Road America (RA lesson 17): the tile grid's origin is the one (4 m steps) whose 128 m tiles the data touch fewest;\n    # the heights are the same, only where the tile edges fall moves (6.4 km of track needed 70 tiles from the data's\n    # corner; EA's Bahrain ships 64 and 87 crashed the game on loading, KMT test S1L_T)\n    _bi, _bj = (ii - ii.min()) // 4, (jj - jj.min()) // 4          # 4 m blocks: a block lies in one tile at every shift\n    _blk = np.unique(_bi.astype(np.int64) * 100000 + _bj)\n    _bi, _bj = _blk // 100000, _blk % 100000\n    _best = None\n    for _dx in range(0, TILE, 4):\n        _ti = (_bi * 4 + _dx) // TILE\n        for _dz in range(0, TILE, 4):\n            _n = len(np.unique(_ti * 100000 + (_bj * 4 + _dz) // TILE))\n            if _best is None or _n < _best[0]:\n                _best = (_n, _dx, _dz)\n    _, _dx, _dz = _best\n    h = np.pad(h, ((_dx, 0), (_dz, 0)), constant_values=np.nan)\n    ok = np.isfinite(h)\n    ii, jj = np.nonzero(ok)\n    x0, z0 = x0 - _dx, z0 - _dz\n    i0, j0 = ii.min() - _dx, jj.min() - _dz\n    xmin, xmax = x0 + i0, x0 + ii.max() + 1\n    zmin, zmax = z0 + j0, z0 + jj.max() + 1\n    sub = h[i0:ii.max() + 1, j0:jj.max() + 1]\n", 1),
     ],
     "camtrack.cameras": [
         ('KUWAIT_COMPLEXES = [["T1"], ["T2"], ["T3", "T4", "T5"], ["T6"], ["T7"], ["T10", "T11"], ["T12", "T13"],\n'
          '                    ["T17", "T18"], ["T20"]]',
-         'KUWAIT_COMPLEXES = [["T2"], ["T3"], ["T4"], ["T5"], ["T6", "T7"], ["T8"], ["T9"],\n'
-         '                    ["T12"], ["T14", "T15"]]   # Road America (trackgen labels)', 1),
-        # Road America's official T1, T3, T5, T6, T7-T8, the Carousel, the Kink, Canada Corner, Bill Mitchell Bend-T14
+         'KUWAIT_COMPLEXES = [["T1"], ["T2", "T3"], ["T4"], ["T5", "T6", "T7", "T8"], ["T9"],\n'
+         '                    ["T11"], ["T12"], ["T13", "T14"], ["T15", "T16"]]   # Watkins Glen (trackgen labels)', 1),
+        # Watkins Glen's official T1, T2-T3, T4, the Inner Loop, the Outer Loop (T5), T6, the Toe (T7), the Heel-T9, T10-T11
     ],
     "kuwaitpkg.groundseat": [
         ('if r.name.endswith("_terrain.idf?context=render")).split(".idf")[0]',

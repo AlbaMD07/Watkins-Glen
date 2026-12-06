@@ -38,8 +38,8 @@ T = f"eaid://environment_package/tracks/{CODE}/wep/"
 LAYER = "speedtrees"
 SRC = "bahrain_common__bahrain-speedtrees.layer.temp0.bin"
 BROADLEAF_M, TREE_SINK_M = 9.0, 0.15
-TREE_FILE = "trees.kn5"                                   # Road America: LilSki's trees (crossed cards, ksTree)
-TREE_MATERIALS = ("TREE1", "TREE2", "TREE3", "BUSH")      # TREEWALL (out to 5 km) leaves the import (build_scenery.sh)
+TREE_FILE = "trees.kn5"                                   # Watkins Glen: LilSki's trees (crossed cards, ksTree)
+TREE_MATERIALS = ("TREE1", "TREE2", "TREE3", "TREE4", "TREE5")   # Watkins Glen; TREELINE (his edge cards) leaves the import (build_scenery.sh)
 GROUND_KEYS = ("grass", "sand", "rock", "apron", "gravel", "dirt", "soil", "grandstandhill", "concrete_ext", "terrain")
 EDGE_CLEAR_M = 6.0
 # R2 (the user, 6 Dec: "all 27,482 trees if possible without affecting the track quality"): every card, none thinned

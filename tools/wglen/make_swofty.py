@@ -1,11 +1,11 @@
-"""Road America as a Swofty Launcher addon (Aragón's tool, adapted), under its own code `watkins_glen`.
+"""Watkins Glen as a Swofty Launcher addon (Aragón's tool, adapted), under its own code `watkins_glen`.
 
     python tools/wglen/make_swofty.py <package dir (manifest.json, <code>.erp, ui/)> <out dir> <version> [--db-sets]
 
 The shape is the one Dubai lesson 70 found loads (Kyalami's): x.y.z version, id `track.<name>`, minimal swofty.json,
-ops in assets/track.json, the package under track/.  "Road America - <v>_PRIVATE.swoftyaddon" holds:
+ops in assets/track.json, the package under track/.  "Watkins Glen - <v>_PRIVATE.swoftyaddon" holds:
   track.add   the package; watkins_glen has no row in the database, so Swofty builds its rows at activation from
-              the copy slot (Bahrain) and the manifest (track_overrides / overrides: every Road America value,
+              the copy slot (Bahrain) and the manifest (track_overrides / overrides: every Watkins Glen value,
               tools/wglen/career/aragon_values.py), as Delhi's `delhi` (D1-D3)
   lang.set    the track's own names and stats (Swofty can add text)
 
@@ -155,10 +155,10 @@ def main(argv) -> int:
     # read it strictly as numbers: "0.g17" and "0.26" are not), an id of the form track.<name>, the basic fields
     # only, every step on a row that exists (opcheck).  The private notice lives in the README.
     sv = swofty_version(version)
-    common = {"schema_version": 1, "version": sv, "author": "Road America F1 mod (private; scenery by LilSki)",
+    common = {"schema_version": 1, "version": sv, "author": "Watkins Glen F1 mod (private; scenery by LilSki)",
               "compat": {"game": "f1_25"}}
-    sw = dict(common, id="track.watkins_glen", name="Road America", operations={"assets": ["assets/track.json"]})
-    made = [out / f"Road America - {sv}_PRIVATE.swoftyaddon"]
+    sw = dict(common, id="track.watkins_glen", name="Watkins Glen", operations={"assets": ["assets/track.json"]})
+    made = [out / f"Watkins Glen - {sv}_PRIVATE.swoftyaddon"]
     write_addon(made[0], sw, track_ops(src, "--db-sets" in argv), pkg, manifest(src, version))
     for p in made:
         print(f"{p.name}: {p.stat().st_size / 2**20:.1f} MiB")

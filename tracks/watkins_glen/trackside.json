@@ -1,5 +1,5 @@
 {
- "_doc": "Road America R1: marshal posts and straight-mode boards from Bahrain stock (behind a wall only, kmt_run's trackside hook) and EA's flag marshals at LilSki's marshal huts (tools/wglen/hut_posts.py); no stock grandstands or spectator areas (LilSki's bleachers are the stands; EA's crowd sits in them, crowd_seats.py). Spacing 205 m: Aragón's (KMT's 215 m put a post on drivable run-off there); lint scene.drivable judges Road America's.",
+ "_doc": "Watkins Glen W1: marshal posts and straight-mode boards from Bahrain stock (behind a wall only, kmt_run's trackside hook) and EA's whole marshal post at each of LilSki's 19 flag stations (tools/wglen/hut_posts.py, lesson 15); no stock grandstands or spectator areas (LilSki's bleachers are the stands; EA's crowd stands at his crowd cards, crowd_seats.py, lesson 16). Spacing 205 m: Aragón's (KMT's 215 m put a post on drivable run-off there); lint scene.drivable judges Watkins Glen's.",
  "grandstands": [],
  "marshal_spacing_m": 205.0,
  "spectator_areas": []

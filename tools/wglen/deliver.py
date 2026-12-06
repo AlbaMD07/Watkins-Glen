@@ -5,8 +5,8 @@
 The user (15 Nov 2026, 0.27): "Swofty is enough so no need for ego zip" - the EGO zip is made only with --ego.
 
 Writes into <out dir>:
-  Road_America_<build>_PRIVATE.zip                  EGO GameDatabases Editor package, manifest.json at the zip root
-  Road America - <version>_PRIVATE.swoftyaddon      the same package as a Swofty addon (tools/wglen/make_swofty.py)
+  Watkins_Glen_<build>_PRIVATE.zip                  EGO GameDatabases Editor package, manifest.json at the zip root
+  Watkins Glen - <version>_PRIVATE.swoftyaddon      the same package as a Swofty addon (tools/wglen/make_swofty.py)
   either one as .partN when over 400 MiB, and DELIVERY.json: names, sizes, sha256 of the whole file and of
   each part, and the Windows commands to join and check it.
 Private (LilSki's art: the user's own use only; EA data): never committed, never published.
@@ -72,9 +72,9 @@ def main(argv) -> int:
     if miss:
         raise SystemExit(f"{len(miss)} unresolved references, e.g. {miss[:3]}: not delivered")
     out.mkdir(parents=True, exist_ok=True)
-    for old in list(out.glob("Road_America_*.zip*")) + list(out.glob("Road America - *.swoftyaddon*")):
+    for old in list(out.glob("Watkins_Glen_*.zip*")) + list(out.glob("Watkins Glen - *.swoftyaddon*")):
         old.unlink()                                            # no stale part beside the new ones
-    ego = out / f"Road_America_{build}_PRIVATE.zip"
+    ego = out / f"Watkins_Glen_{build}_PRIVATE.zip"
     if want_ego:
         with zipfile.ZipFile(ego, "w", zipfile.ZIP_STORED, allowZip64=True) as z:
             for f in sorted(pkg.rglob("*")):
@@ -86,7 +86,7 @@ def main(argv) -> int:
     env = dict(os.environ, TRACK_JSON=str(HERE.parents[1] / "tracks/watkins_glen/track.json"))   # the ship code's config
     subprocess.run([sys.executable, str(HERE / "make_swofty.py"), str(pkg), str(out), version] + [a for a in flags if a == "--db-sets"],
                    check=True, env=env)
-    sw = next(out.glob("Road America - *_PRIVATE.swoftyaddon"))    # make_swofty's name (its x.y.z version)
+    sw = next(out.glob("Watkins Glen - *_PRIVATE.swoftyaddon"))    # make_swofty's name (its x.y.z version)
     rep = {"build": build, "version": version, "files": []}
     for p in ((ego, sw) if want_ego else (sw,)):
         whole = sha256(p)

@@ -65,7 +65,7 @@ export ARAGON_GRIP_POLY="$R/work/inputs_v1/runoff_ra.geojson"   # the collision'
 export ARAGON_GRIP_PKG="$(ls -d "$R"/work/a1/h/*/package 2>/dev/null | tail -1)"   # the last good build's track space: build_collision's step probe
 # 0.37: with work/a1/h dangling (its build deleted) this was empty and build_collision ran one pass, no step
 # exclusion: 46 steps, lint FAIL.  Never delete the build work/a1/h points at; and stop here if it is gone
-# Road America's first build (FIRST_BUILD=1) has no earlier package: build_collision runs one pass, lint judges the steps
+# the first build (FIRST_BUILD=1) has no earlier package: build_collision runs one pass, lint judges the steps
 [ -n "$ARAGON_GRIP_PKG" ] || [ "${FIRST_BUILD:-0}" = 1 ] || { echo "no last good build under work/a1/h (build_collision's step probe)" >&2; exit 1; }
 
 log "ground onto LilSki's (trackgen's off-road ground, barriers and signs moved by his ground - ours; tools/wglen/visual/ground_ac.py)"
@@ -125,8 +125,8 @@ export ARAGON_AO="$W/lighting/ao_terrain.npz"
 $PY tools/wglen/daylight_lightmap.py "$GD" "$W/lighting/lights_none.json" watkins "$W/lighting" > /dev/null
 ( cd vendor/kuwait-f1-mod/tools/lighting && $PY world_lightmap.py ddgi --gamedata "$GD" \
     --lights "$W/lighting/lights_none.json" --code watkins --out "$W/lighting" > /dev/null )
-# the baked light list (emissive lights for the night pass): Road America has no floodlights, so only the daylight
-# file's one 1,000 lm georeference lamp over the start line (assemble needs the resource; lesson 15)
+# the baked light list (emissive lights for the night pass): Watkins Glen has no floodlights, so only the daylight
+# file's one 1,000 lm georeference lamp over the start line (assemble needs the resource; RA lesson 15)
 ( cd vendor/kuwait-f1-mod/tools/egoformats && $PY -m egoformats.lightlist "$W/lighting/lights_none.json" \
     "$W/lighting/watkins_light_list.bake.erp" > /dev/null )
 
@@ -144,7 +144,7 @@ O="$R/work/kmt_out"
 # the Bahrain controls (A -> G -> G4 -> G5) feed nothing but route6's checks against G5 (per-team AI types and names)
 # and hold no Aragon content: built again only when KMT's code, our hooks or the game files change (LESSONS §23)
 # vendor/kuwait-f1-mod is an export, not a git checkout: `git rev-parse` failed and, under set -e, ended the subshell
-# before anything was hashed, so the key was always sha256("") = e3b0c442... (lesson 16).  KMT's sources are hashed instead
+# before anything was hashed, so the key was always sha256("") = e3b0c442... (RA lesson 16).  KMT's sources are hashed instead
 CKEY=$( (cd "$R/vendor/kuwait-f1-mod" && find tools/package tools/egoformats -name '*.py' -not -path '*/tests/*' | sort | xargs cat;
          cat "$R/tools/wglen/kmt_run.py"; ls -lL "$R/vendor/kuwait-f1-mod/game_files" 2>/dev/null || true) \
         | sha256sum | cut -c1-20)
@@ -188,8 +188,8 @@ $K kuwaitpkg.full --base "$H/garages/package" --out "$H/full" --no-scenery --cam
     > "$H/full.log" 2>&1
 
 log "race scenes, trackside, stock layers, camera and scene fixes"
-# Road America: racescenes lays the podium group in the pit lane's frame (12.5 m off the lane, before the first box);
-# functional.py then moves it rigidly onto LilSki's Victory Circle stage (lesson 11)
+# racescenes lays the podium group in the pit lane's frame (12.5 m off the lane, before the first box);
+# functional.py then moves it rigidly into LilSki's Victory Lane (lesson 13)
 PODIUM_S=$($PY -c "import csv; b=[float(r['s_pit']) for r in csv.DictReader(open('$GD/pit_boxes.csv'))]; print(round(min(b) - 64.9, 1))")
 $K kuwaitpkg.racescenes --base "$H/full/package" --gamedata "$GD" --collision "$TRN" --pit-wall-csv "$W/pit_wall_follow.csv" \
     --podium-s "$PODIUM_S" --podium-face 12.5 --out "$H/racescenes" --tag "$TAG" > "$H/racescenes.log" 2>&1
@@ -276,9 +276,9 @@ $K kuwaitpkg.dressing --base "$prev" --gamedata "$GD" --collision "$TRN" --terra
 next_stage "$H/dress/package"
 $K ea_trees "$prev" "$GD" "$R/third_party_private/wg_ac" "$H/trees/package" > "$H/trees.log" 2>&1 || { tail -3 "$H/trees.log"; exit 1; }
 next_stage "$H/trees/package"
-log "EA's knock-over brake boards, 150 / 100 / 50 m before the heavy stops: official T1, T5, T8, T12 (Canada), T14 (trackgen T2, T4, T7, T12, T15; LilSki has none)"
+log "EA's knock-over brake boards, 150 / 100 / 50 m before the heavy stops: official T1 (265 -> 107 km/h), the Inner Loop (294 -> 111), T6 (230 -> 124), the Toe T7 (226 -> 106), the Heel T8 (253 -> 100) (trackgen T1, T5, T11, T12, T13; LilSki's own markers are dropped)"
 $K kuwaitpkg.brakeboards --base "$prev" --gamedata "$GD" --collision "$TRN" --out "$H/boards" --tag "$TAG" \
-    --corners T2:pzero,T4:dhl,T7:louis_vuitton,T12:gulf_air,T15:dhl > "$H/boards.log" 2>&1 || { tail -3 "$H/boards.log"; exit 1; }
+    --corners T1:pzero,T5:dhl,T11:gulf_air,T12:louis_vuitton,T13:dhl > "$H/boards.log" 2>&1 || { tail -3 "$H/boards.log"; exit 1; }
 next_stage "$H/boards/package"
 # trees on his slopes: a footprint corner stood up to 6 m over the falling ground (0.32: lint scene.seating 82 / 12);
 # Dubai's seat_fix (never edited) moves each tree by lint's own gap, nothing else (Dubai lesson 71)

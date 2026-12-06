@@ -1,4 +1,4 @@
-"""Road America: LilSki's tree positions (trees.kn5 TREE1-3 cards, his bushes aside).  Aragón's text: Fenryr's tree
+"""Watkins Glen: LilSki's tree positions (trees.kn5 TREE1-5 cards; TREELINE, his edge cards, aside).  Aragón's text: Fenryr's tree
 positions (aragon.kn5 trees_a / trees_b / trees_c cards: one per connected card) as game (x, z), for
 KMT's soundzones (its ambient background is `trees_birds` where 3+ trees stand within 60 m; KMT read its EA speedtrees
 layer, which Aragón doesn't have: its trees are his, in the terrain).  Step 3 (0.30).
@@ -18,7 +18,7 @@ def main(fn, out):
     k = kn5.read(str(Path(fn) / "trees.kn5"), load_textures=False)
     T = []
     for n, M in k.world_meshes():
-        if n.verts is not None and k.materials[n.material].name in ("TREE1", "TREE2", "TREE3"):
+        if n.verts is not None and k.materials[n.material].name in ("TREE1", "TREE2", "TREE3", "TREE4", "TREE5"):
             P = np.c_[n.verts["pos"].astype(float), np.ones(len(n.verts))] @ M
             T.append(P[n.indices.reshape(-1, 3), :3])
     T = np.concatenate(T)

@@ -53,7 +53,7 @@ def ai_points(p: Path):
 
 EDGE_Z_SIGN = -1.0
 LAYOUT = "boot"          # LilSki's modern Grand Prix course with the Inner Loop (the user, 6 Dec 2026)
-OFFICIAL_M = 5430        # LilSki's ui_track.json (boot); docs/reviews/WG_SOURCE.md
+OFFICIAL_M = 5472        # IMSA's 3.4 mi for the course with the Inner Loop (lesson 4; LilSki's ui_track.json says 5,430)
 
 
 def edges(p: Path):

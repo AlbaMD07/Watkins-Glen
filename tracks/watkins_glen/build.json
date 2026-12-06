@@ -1,7 +1,7 @@
 {
  "code": "watkins",
- "name": "Road America",
- "short_name": "Road America",
+ "name": "Watkins Glen",
+ "short_name": "Watkins Glen",
  "donor": {
   "code": "bahrain"
  },
@@ -9,36 +9,36 @@
   "nationality": "usa",
   "nationality_key": "lng_nationality_usa",
   "strings": {
-   "title": "Road America",
+   "title": "Watkins Glen",
    "country_name": "United States",
-   "circuit": "Road America",
-   "city_name": "Elkhart Lake",
-   "city_name_short": "Elkhart Lake",
-   "gp_long_name": "Road America Grand Prix",
-   "gp_long_name_multiline": "Road America Grand Prix",
-   "gp_long_name_multiline_previous": "Road America Grand Prix",
-   "gp_short_name": "Road America",
-   "acronym_name": "RAM"
+   "circuit": "Watkins Glen International",
+   "city_name": "Watkins Glen",
+   "city_name_short": "Watkins Glen",
+   "gp_long_name": "Watkins Glen Grand Prix",
+   "gp_long_name_multiline": "Watkins Glen Grand Prix",
+   "gp_long_name_multiline_previous": "Watkins Glen Grand Prix",
+   "gp_short_name": "Watkins Glen",
+   "acronym_name": "WGI"
   },
   "stats": {
-   "num_laps": "46",
-   "corners": "14",
-   "circuit_length": "6.515 km",
+   "num_laps": "55",
+   "corners": "11",
+   "circuit_length": "5.472 km",
    "lap_record": "-",
    "lap_record_holder": "-"
   }
  },
  "colours": {
-  "_note": "Kerbs sampled from LilSki's curbs.dds (6 Dec): red / yellow plates, a colour change every 2.4 m (UV 0.070/m, 12 plates per 14.2 m tile). His weathered median red (140,65,57), yellow (167,132,66); ours the same hues, brighter (never desaturate). kerb_blocks per 1 m of colourfix's 4 m repeat: 2 m red, 2 m yellow. He has no painted edge band (edge_band and kerb_green unused: colourfix's edge-band step is skipped).",
+  "_note": "Kerbs sampled from LilSki's curbs.dds (6 Dec): each strip red over orange-yellow, a colour change every 4.6 m (V 0.109/m, half of a 9.1 m tile). His weathered median red (140,48,48), yellow (145,100,57); ours the same hues at the same or higher saturation, brighter (never desaturate). colourfix's kerb texture repeats every 4 m, so kerb_blocks (per 1 m) give 2 m red, 2 m yellow, as Road America (his 4.6 m cannot be drawn in a 4 m repeat). He has no painted edge band (edge_band and kerb_green unused: colourfix's edge-band step is skipped).",
   "kerb_red": [
-   230,
-   95,
-   85
+   232,
+   78,
+   72
   ],
   "kerb_yellow": [
-   240,
-   200,
-   40
+   245,
+   170,
+   80
   ],
   "kerb_green": [
    40,
