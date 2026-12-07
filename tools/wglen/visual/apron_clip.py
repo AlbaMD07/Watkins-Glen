@@ -24,7 +24,11 @@ from acformats import kn5
 HIS = {"GRASS", "LAND1", "LAND2", "asphaltlight", "concrete", "SANDTRAP"}   # Watkins Glen: LilSki's land.kn5 ground
 SEAL_M = 0.0           # 0.42: was 0.3 (closed the hairlines between his triangles): it also clipped our ground under real gaps in his mesh, holes to the backstop; ours shows there now (his colour since 0.38)
 MIN_PIECE_M2 = 0.5     # apron slivers smaller than this go
-BACKSTOP_M = 1.5       # 0.34: what the clip removes stays, this far down (the user's 0.32 / 0.33 photos: see-through
+BACKSTOP_M = 0.25      # Watkins Glen 1.0.2 (lesson 29): was 1.5.  Where the top ground has a gap (his verge's saw-tooth by
+                       # the kerbs: 15 m2 per 100 m at s 2,260-2,360) the eye fell 1.5 m to the backstop in shadow: the black
+                       # wedges of the 1.0.1 drive.  Now the filler is his green (ground_tint.py), 0.25 m down reads as ground.
+                       # This build already ships 0.05 m layer separations (ARAGON_HIS_OVER_APRON_SINK_M).
+                       # 0.34: what the clip removes stays, this far down (the user's 0.32 / 0.33 photos: see-through
                        # ground by the kerbs and on a bank, from 0.29c on: until then an opaque apron lay under all of
                        # his ground; every plan-view check found ground over every point, so the game fails to draw
                        # something there: whatever it is, the backstop shows ground behind it, not the fences)

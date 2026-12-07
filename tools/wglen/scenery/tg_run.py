@@ -409,10 +409,19 @@ if os.environ.get("WG_DROP_BARRIER_NODES") == "1":
     DROP_NODES = DROP_NODES + DROP_NODES_BARRIERS
 
 
+# Watkins Glen 1.0.2 (lesson 28): his two pedestrian underpasses, the Esses footbridge tunnel (s ~1,090) and the one at
+# the Boot (VISLAND.002, s ~4,545), are tunnel shells under his road: their tops sit at road level and their floors 6 m
+# below it.  Our ground is solid there (no tunnel cut), so the import's residual lift (acprops: our ground minus his,
+# up to 2.5 m) raised them through our bank and road: grey lumps by the road and sheets across the asphalt in the 1.0.1
+# drive (262 m2 over the road, up to 2.5 m above it).  A tunnel cannot stand in solid ground: both leave the import by
+# exact node name (his land.kn5 has VISLAND.0xx nodes of its own: no prefix match).
+DROP_EXACT = {"Esses Bridge", "VISLAND.002"}
+
+
 def _drop_nodes(k) -> int:
     n = 0
     for node, _ in k.world_meshes():
-        if node.verts is not None and node.name.startswith(DROP_NODES) and len(node.indices):
+        if node.verts is not None and (node.name.startswith(DROP_NODES) or node.name in DROP_EXACT) and len(node.indices):
             node.indices = node.indices[:0]
             n += 1
     return n
@@ -466,6 +475,7 @@ def install():
         _install_one_ground()
     if APRON_MEET:
         _install_apron_meet()
+    _install_roof()
 
 
 # --ac-keepout (terraingen.keepout.Keepout) drops every imported triangle with a corner over our road or
@@ -505,7 +515,7 @@ def _install_keepout():
     from egoformats.trn import TrackCollision, WALL_MATERIALS
     from egoformats.trnquery import Ground
     from terraingen.objload import load_obj
-    AP.ACPROPS_SALT = AP.ACPROPS_SALT * 100000 + KEEPOUT_SALT + 10**12 * int(round((HIS_OVER_APRON_SINK_M + 1) * 100)) + 10**16 * OPAQUE_SALT  # 0.29b: the apron sink re-imports; 0.33: opaque textures
+    AP.ACPROPS_SALT = AP.ACPROPS_SALT * 100000 + KEEPOUT_SALT + 10**19 * len(DROP_EXACT) + 10**12 * int(round((HIS_OVER_APRON_SINK_M + 1) * 100)) + 10**16 * OPAQUE_SALT  # 0.29b: the apron sink re-imports; 0.33: opaque textures
     obj = Path(os.environ["ARAGON_OBJ"])
     trn = Path(os.environ["ARAGON_TRN"])
     Base = KO.Keepout
@@ -604,6 +614,100 @@ def _install_keepout():
             return ok
 
     KO.Keepout = AragonKeepout
+
+
+# Watkins Glen 1.0.2 (lesson 30): a roof over EA's garage row.  LilSki's paddock behind the pit boxes is open ground
+# (fences, Victory Lane, motorhomes): no building stands where EA's twelve garage modules go, so nothing covers them.
+# Their ceilings (3.55 m over the box frame) face down only: from above, from the TV cameras and the hill behind, the
+# row read as twelve open black boxes (the user's 1.0.1 look, D).  One continuous flat roof over the row, flush on the
+# modules (top 3.92 m: the highest module part is 3.87 m), x +-7.5 m per garage (EA's 15 m pitch, joints averaged),
+# z -14.8 to -2.95 m (the modules' depth), a 0.45 m fascia on every outer edge; KMT's plain roof grey (H74 RESTYLE,
+# 198/201/204).  Added after the import in the final game frame (no lift field: it is not his), from the same garage
+# frames f1garages places the modules with (WG_ROOF_BOXES: garage_boxes.json).
+ROOF_BOXES = os.environ.get("WG_ROOF_BOXES", "")
+ROOF_X, ROOF_Z, ROOF_TOP, ROOF_FASCIA = 7.5, (-14.8, -2.95), 3.92, 0.45
+ROOF_RGB = (198, 201, 204)
+
+
+def roof_mesh(frames):
+    """(P, F, N) of the roof: frames = the garages' 4x4 row-vector transforms (x along the row, y up, z to the lane)."""
+    Ms = [np.asarray(f, float).reshape(4, 4) for f in frames]
+    org = np.array([M[3, :3] for M in Ms])
+    ax = Ms[0][0, :3]
+    order = np.argsort(org @ ax)                       # along the row's own x
+    Ms = [Ms[i] for i in order]
+    w = lambda M, x, y, z: np.array([x, y, z, 1.0]) @ M      # noqa: E731
+    cols = []                                          # x stations along the row: (front, back) at top height
+    for i, M in enumerate(Ms):
+        for x in (-ROOF_X, ROOF_X):
+            if (x < 0 and i > 0) or (x > 0 and i < len(Ms) - 1):
+                continue
+            cols.append((w(M, x, ROOF_TOP, ROOF_Z[1])[:3], w(M, x, ROOF_TOP, ROOF_Z[0])[:3]))
+        if i < len(Ms) - 1:                            # the joint: mean of the two garages' corners
+            N_ = Ms[i + 1]
+            cols.append(((w(M, ROOF_X, ROOF_TOP, ROOF_Z[1]) + w(N_, -ROOF_X, ROOF_TOP, ROOF_Z[1]))[:3] / 2,
+                         (w(M, ROOF_X, ROOF_TOP, ROOF_Z[0]) + w(N_, -ROOF_X, ROOF_TOP, ROOF_Z[0]))[:3] / 2))
+    front = np.array([c[0] for c in cols]); back = np.array([c[1] for c in cols])
+    up = np.array([0.0, 1.0, 0.0]); dn = up * ROOF_FASCIA
+    P, F, N = [], [], []
+
+    def quad(a, b, c, d, n):                           # a b c d counter-clockwise seen from n
+        base = len(P)
+        P.extend([a, b, c, d]); N.extend([n] * 4)
+        tri = [(base, base + 1, base + 2), (base, base + 2, base + 3)]
+        e1, e2 = np.asarray(b) - a, np.asarray(c) - a
+        if np.dot(np.cross(e1, e2), n) < 0:            # the game's winding: front faces counter-clockwise from n
+            tri = [(t[0], t[2], t[1]) for t in tri]
+        F.extend(tri)
+    for i in range(len(cols) - 1):
+        f0, f1, b0, b1 = front[i], front[i + 1], back[i], back[i + 1]
+        quad(f0, f1, b1, b0, up)                                     # the roof
+        nf = np.cross(up, f1 - f0); nf /= np.linalg.norm(nf)
+        if np.dot(nf, f0 - b0) < 0:
+            nf = -nf
+        quad(f0 - dn, f1 - dn, f1, f0, nf)                           # front fascia (towards the lane)
+        quad(b0 - dn, b1 - dn, b1, b0, -nf)                          # back fascia
+    for f0, b0, other in ((front[0], back[0], front[1]), (front[-1], back[-1], front[-2])):
+        ne = np.cross(up, b0 - f0); ne /= np.linalg.norm(ne)
+        if np.dot(ne, f0 - other) < 0:
+            ne = -ne
+        quad(f0 - dn, b0 - dn, b0, f0, ne)                           # the two ends
+    return np.array(P), np.array(F, int), np.array(N)
+
+
+def _install_roof():
+    import terraingen.acprops as AP
+    if not ROOF_BOXES or getattr(AP.build_props, "_wg_roof", False):
+        return
+    raw = AP.build_props
+    AP.ACPROPS_SALT = AP.ACPROPS_SALT * 7 + 30 + int(ROOF_TOP * 100) + 1000 * int(ROOF_FASCIA * 100)
+
+    def build_props(*a, **kw):
+        out = raw(*a, **kw)
+        frames = [b["frame"] for b in json.loads(open(ROOF_BOXES).read())]
+        if not frames:
+            return out
+        from egoformats.texture import SurfaceHeader, texture_resources
+        P, F, N = roof_mesh(frames)
+        UV = np.column_stack([P[:, 0], P[:, 2]]) * 0.25
+        ref = next(s for s in out.surfaces.values() if s.colour is not None and s.uv1 is not None)
+        sname = "ac_wg_garage_roof"
+        wx, wz = P[:, 0] * AP.WORLD_UV + 0.5, P[:, 2] * AP.WORLD_UV + 0.5
+        out.surfaces[sname] = AP.Surface(sname, P, F, np.column_stack([N, np.full(len(P), ref.normal[0, 3])]),
+                                         AP.tangents(P, F, UV, N), np.tile(ref.colour[0], (len(P), 1)),
+                                         np.column_stack([UV, wx, wz]), np.column_stack([wx, wz, wx, wz]),
+                                         sources=["wg:garage_roof"])
+        ptex = AP.TEX + "wg_garage_roof_dh.tif"
+        fmt, w, h, mips, chain = AP.plain_texture(ROOF_RGB, "plain")
+        out.resources += texture_resources(ptex, SurfaceHeader(fmt, w, h, mips), chain)
+        nn, sn = AP.TEX + "ac_neutral_n.tif", AP.TEX + "ac_neutral_s.tif"
+        out.materials[sname] = (AP.DONOR, {"me_baseMapUScale": 1.0, "me_baseMapVScale": 1.0}, {},
+                                {"me_baseAlbedoMap": ptex, "me_baseNormalMap": nn, "me_baseSurfaceMap": sn})
+        out.report.setdefault("restyled", {})[sname] = {"triangles": int(len(F)), "rgb": list(ROOF_RGB), "garages": len(frames)}
+        print(f"[tg_run] garage roof: {len(frames)} garages, {len(F)} triangles, top {ROOF_TOP} m", file=sys.stderr)
+        return out
+    build_props._wg_roof = True
+    AP.build_props = build_props
 
 
 def main():

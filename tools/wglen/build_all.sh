@@ -108,7 +108,7 @@ log "terrain (with LilSki's AC scenery, cut where the garages stand: private bui
 # 0.29b: one ground. Over our apron his ground was kept but sunk 0.2 m, and the apron's 31 m triangles meet his hills
 # only at their corners: the two poked through each other in blobs (the ragged pale/brown patchwork).  Now his is drawn
 # 0.15 m over ours there: his ground wherever he has one, ours only where he has none.
-EA_BARRIERS=1 EA_DRESS=1 ARAGON_HIS_OVER_APRON_SINK_M=0.05 SC_CUT="$W/terrain_cut_boxes.json" SC_OBJ="$R/work/wg_v1_drawn/Watkins Glen_visual.obj" SC_GD="$GD" SC_TRN="$TRN0" \
+WG_ROOF_BOXES="$W/garage_boxes.json" EA_BARRIERS=1 EA_DRESS=1 ARAGON_HIS_OVER_APRON_SINK_M=0.05 SC_CUT="$W/terrain_cut_boxes.json" SC_OBJ="$R/work/wg_v1_drawn/Watkins Glen_visual.obj" SC_GD="$GD" SC_TRN="$TRN0" \
     sh tools/wglen/scenery/build_scenery.sh "$W/terrain" drape > "$W/terrain_stage.log" 2>&1
 
 log "barriers (LilSki's walls into the collision: private build; fails over 1,000 cells)"
@@ -237,6 +237,10 @@ next_stage "$H/sound/package"
 log "colours: kerbs red / yellow from track.json (LilSki's curbs.dds, brighter)"
 $K kuwaitpkg.colourfix --base "$prev" --out "$H/colourfix" --tag "$TAG" > "$H/colourfix.log" 2>&1
 next_stage "$H/colourfix/package"
+
+log "one green ground: his verge tinted to his grass, our filler in his green (lesson 29; tools/wglen/visual/ground_tint.py)"
+$K visual.ground_tint "$prev" "$H/groundtint/package" > "$H/groundtint.log" 2>&1 || { tail -3 "$H/groundtint.log"; exit 1; }
+next_stage "$H/groundtint/package"
 
 log "minimap (clean band; straight-mode rulers on the x-mode textures only)"
 $K kuwaitpkg.minimapfix --base "$prev" --out "$H/minimap" --tag "$TAG" > "$H/minimap.log" 2>&1
