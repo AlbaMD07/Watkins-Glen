@@ -3,4 +3,5 @@
 | Build | Question | File | sha256 | State |
 |---|---|---|---|---|
 | w2 | does it load and drive as a stock track? (`w2/NOTES.md`) | `Watkins Glen - 1.0.0_PRIVATE.swoftyaddon` | `ff908577d446c4a5abe8ab1f50221a1f2cafea3406696be02d547fd8b0f0f9f9` | delivered 6 Dec 2026; **crashed on loading** (track-info tile 0 not at (0, 0); lesson 27) |
-| w3 | does it load now? (`w3/NOTES.md`: W2 + track-info tile 0 at (0, 0)) | `Watkins Glen - 1.0.1_PRIVATE.swoftyaddon` | `fe2f3d4667f818974386ed55e3e2deb587f73d7a5d4ab379c595c24ad8e55228` | delivered 6 Dec 2026; to test in game |
+| w3 | does it load now? (`w3/NOTES.md`: W2 + track-info tile 0 at (0, 0)) | `Watkins Glen - 1.0.1_PRIVATE.swoftyaddon` | `fe2f3d4667f818974386ed55e3e2deb587f73d7a5d4ab379c595c24ad8e55228` | delivered 6 Dec 2026; **works** (the user: "Works perfectly!"); visuals not finished (objects on the tarmac, patchwork ground, open garages) |
+| w4 | do the visuals look finished? (`w4/NOTES.md`: W3 without the two underpass shells, one green ground, a roof over the garages) | `Watkins Glen - 1.0.2_PRIVATE.swoftyaddon` | `97e6ac04d6c8d9ce49ad1916868a9f82a1f2a94f106c82fa40288c8231b54f32` | delivered 7 Dec 2026; to test in game |
