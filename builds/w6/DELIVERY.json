@@ -1,0 +1,27 @@
+{
+ "build": "w6",
+ "version": "1.0.3",
+ "files": [
+  {
+   "file": "Watkins Glen - 1.0.3_PRIVATE.swoftyaddon",
+   "bytes": 462723084,
+   "sha256": "b9344a110e054c5172f5d02b7ca5d28b33a0f90861789935d0b209d1dd236aab",
+   "parts": [
+    {
+     "file": "Watkins Glen - 1.0.3_PRIVATE.swoftyaddon.part0",
+     "bytes": 419430400,
+     "sha256": "56cd66a223a902186d43e493d71287073d74e23cb06d5591bfab38bbe2928548"
+    },
+    {
+     "file": "Watkins Glen - 1.0.3_PRIVATE.swoftyaddon.part1",
+     "bytes": 43292684,
+     "sha256": "661a94e26830e311b0ed40f1a0c2eed30ff272cd52f63db7ab57bd7ddac7f2c8"
+    }
+   ],
+   "windows": [
+    "copy /b \"Watkins Glen - 1.0.3_PRIVATE.swoftyaddon.part0\" + \"Watkins Glen - 1.0.3_PRIVATE.swoftyaddon.part1\" \"Watkins Glen - 1.0.3_PRIVATE.swoftyaddon\"",
+    "certutil -hashfile \"Watkins Glen - 1.0.3_PRIVATE.swoftyaddon\" SHA256"
+   ]
+  }
+ ]
+}
