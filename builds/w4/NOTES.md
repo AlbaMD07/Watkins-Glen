@@ -1,4 +1,8 @@
-# W4 / Swofty 1.0.2: the visuals to a public-release standard (7 Dec 2026)
+# W4: the visuals to a public-release standard (7 Dec 2026): built, not delivered
+
+**Not delivered.** Its after-renders showed two 4.4 m arches at the Boot underpass (his edge strip, raised over the
+tunnel: lesson 33). W5 is W4 with that fixed and ships as 1.0.2 (`builds/w5/NOTES.md`). The hashes below are W4's own
+zip, deleted unshipped.
 
 **The question:** do the four things the user saw on 1.0.1 look finished now: the objects on the tarmac, the tunnel
 portal at the Boot, the ground patchwork and the open garage boxes? Asked (the user, 1.0.1): "A: ground patchwork,
