@@ -62,11 +62,14 @@ rm -rf "${R:?}/work/wg_v1_drawn"
 ( cd vendor/kuwait-f1-mod/tools/package && $K trackgen.cli build --centerline "$R/work/inputs_v1/centerline.csv" \
     --config "$R/work/inputs_v1/watkinsglen_drawn.yaml" --out "$R/work/wg_v1_drawn" > "$W/trackgen_drawn.log" 2>&1 )
 export ARAGON_GRIP_POLY="$R/work/inputs_v1/runoff_ra.geojson"   # the collision's grip follows the drawing (build_collision.py)
-export ARAGON_GRIP_PKG="$(ls -d "$R"/work/a1/h/*/package 2>/dev/null | tail -1)"   # the last good build's track space: build_collision's step probe
-# 0.37: with work/a1/h dangling (its build deleted) this was empty and build_collision ran one pass, no step
-# exclusion: 46 steps, lint FAIL.  Never delete the build work/a1/h points at; and stop here if it is gone
-# the first build (FIRST_BUILD=1) has no earlier package: build_collision runs one pass, lint judges the steps
-[ -n "$ARAGON_GRIP_PKG" ] || [ "${FIRST_BUILD:-0}" = 1 ] || { echo "no last good build under work/a1/h (build_collision's step probe)" >&2; exit 1; }
+# Watkins Glen (lesson 31): no ARAGON_GRIP_PKG.  Aragón's grip-step passes (build_collision.py, 0.29c: probe the last
+# build's track space, keep the old grip near each step, rebuild, up to 4 times) do not converge here: W4's first full
+# build with W3's package found 97, 198, 202, 202 steps and relabelled the bank into the Esses underpass trench
+# (s 1,090-1,098 R, 12-18 m out) from grass to run-off asphalt: lint collision.steps FAIL (150, 21 over 0.25 m).  W1
+# (FIRST_BUILD=1: no earlier package) built its collision in the single pass, the one W1-W3 shipped and the user drove
+# (91 steps, none over 0.25 m off the pit lane).  The single pass, rerun for W4: every surface's triangle count as W1's
+# shipped collision but grass / pit tarmac (the assembly's own later edits), the trench grass again (builds/w4/NOTES.md).
+unset ARAGON_GRIP_PKG
 
 log "ground onto LilSki's (trackgen's off-road ground, barriers and signs moved by his ground - ours; tools/wglen/visual/ground_ac.py)"
 $PY tools/wglen/visual/ground_ac.py "$R/work/wg_v1" "$R/third_party_private/wg_ac" "$W/ground_ac.json" > "$W/ground_ac.log" 2>&1
