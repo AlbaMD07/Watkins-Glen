@@ -416,6 +416,48 @@ if os.environ.get("WG_DROP_BARRIER_NODES") == "1":
 # drive (262 m2 over the road, up to 2.5 m above it).  A tunnel cannot stand in solid ground: both leave the import by
 # exact node name (his land.kn5 has VISLAND.0xx nodes of its own: no prefix match).
 DROP_EXACT = {"Esses Bridge", "VISLAND.002"}
+TUNNEL_FILE = "lilski_watkins_glen.kn5"   # where both live
+
+
+# 1.0.2 (lesson 33): his ground that bridged a dropped tunnel goes with it.  His light-asphalt edge strip (land.kn5
+# VISLAND_SUB1, one node round the lap) crossed VISLAND.002's roof at road level; over the tunnel his ground below is the
+# trench floor, so the residual lift raised the strip into 4.4 m arches either side of the road (80 triangles, s 4,530-
+# 4,560, both sides; nothing at the Esses).  Every HIS_GROUND triangle whose centroid lies in a dropped tunnel's plan
+# footprint (the node's convex hull in x, z) is cut: a clean crosswise break, our green ground under it.
+_TUNNELS = {}
+
+
+def _tunnel_footprints(raw_read):
+    if "p" not in _TUNNELS:
+        from pathlib import Path
+        from shapely.geometry import MultiPoint
+        fn = Path(os.environ.get("ARAGON_FN", Path(__file__).resolve().parents[3] / "third_party_private/wg_ac"))
+        k = raw_read(str(fn / TUNNEL_FILE), load_textures=False)
+        polys = []
+        for node, M in k.world_meshes():
+            if node.verts is not None and node.name in DROP_EXACT:
+                p = node.verts["pos"].astype(np.float64)
+                p = (np.c_[p, np.ones(len(p))] @ np.asarray(M, dtype=np.float64).reshape(4, 4))[:, :3]
+                polys.append(MultiPoint(p[:, [0, 2]]).convex_hull)
+        _TUNNELS["p"] = polys
+    return _TUNNELS["p"]
+
+
+def _cut_over_tunnels(k, raw_read) -> int:
+    import shapely
+    polys, n = _tunnel_footprints(raw_read), 0
+    for node, _ in k.world_meshes():
+        if node.verts is None or not len(node.indices) or k.materials[node.material].name not in HIS_GROUND:
+            continue
+        f = node.indices.reshape(-1, 3)
+        c = node.verts["pos"].astype(np.float64)[f].mean(1)
+        over = np.zeros(len(f), bool)
+        for poly in polys:
+            over |= shapely.contains_xy(poly, c[:, 0], c[:, 2])
+        if over.any():
+            node.indices = f[~over].reshape(-1).astype(node.indices.dtype)
+            n += int(over.sum())
+    return n
 
 
 def _drop_nodes(k) -> int:
@@ -453,6 +495,9 @@ def install():
                 if g["kept"] or g["cut"]:
                     print(f"[tg_run] {HIS_GROUND_FILE}: his ground kept {g['kept']} triangles ({g['over_apron_vertices']} "
                           f"vertices over our apron), {g['cut']} cut where ours is drawn", file=sys.stderr)
+                t = _cut_over_tunnels(k, raw_read)
+                print(f"[tg_run] {HIS_GROUND_FILE}: {t} triangles of his ground over the dropped tunnels cut (lesson 33)",
+                      file=sys.stderr)
             if BOARD_GAP_M > 0:
                 bs = {"moved_components": 0}
                 for _ in range(BOARD_PASSES):          # a moved piece can carry its backing along: repeat
@@ -515,7 +560,7 @@ def _install_keepout():
     from egoformats.trn import TrackCollision, WALL_MATERIALS
     from egoformats.trnquery import Ground
     from terraingen.objload import load_obj
-    AP.ACPROPS_SALT = AP.ACPROPS_SALT * 100000 + KEEPOUT_SALT + 10**19 * len(DROP_EXACT) + 10**12 * int(round((HIS_OVER_APRON_SINK_M + 1) * 100)) + 10**16 * OPAQUE_SALT  # 0.29b: the apron sink re-imports; 0.33: opaque textures
+    AP.ACPROPS_SALT = AP.ACPROPS_SALT * 100000 + KEEPOUT_SALT + 10**19 * len(DROP_EXACT) + 10**21 * 33 + 10**12 * int(round((HIS_OVER_APRON_SINK_M + 1) * 100)) + 10**16 * OPAQUE_SALT  # 0.29b: the apron sink re-imports; 0.33: opaque textures
     obj = Path(os.environ["ARAGON_OBJ"])
     trn = Path(os.environ["ARAGON_TRN"])
     Base = KO.Keepout
