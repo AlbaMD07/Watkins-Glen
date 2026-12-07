@@ -15,7 +15,7 @@ multipliers (EA: albedo x tint, KMT build.py), computed from the textures' own l
     1.29, Bahrain's grass layer 3). Its four layers take EA's desert sand albedo instead (core_desert_sand_a_02, 205/192/
     157: the texture the apron was drawn in up to Aragón 0.37), tinted (0.380, 0.538, 0.361): every tint under 1, the
     grass normal and surface maps kept (EA's grass bumps).
-Materials only: no mesh, texture or collision change.  The constants are checked by `--check` against the textures.
+Materials, plus the sand texture EA ships with Bahrain (lesson 34): no mesh or collision change.  The constants are checked by `--check` against the textures.
 
     python ground_tint.py <package dir> <out package dir>       (kmt_run: CODE)
 """
@@ -59,13 +59,22 @@ def main(pkg, out):
     missing = {VERGE, *FILLERS} - set(done)
     if missing:
         raise SystemExit(f"ground_tint: no material {sorted(missing)} in {pkg / f'{CODE}.erp'}")
+    # lesson 34: EA's track packages carry their own copies of the core textures their materials name (Bahrain's
+    # bahrain_common.erp holds core_desert_sand_a_02_{dh,n,s}); a material naming a texture the package lacks drew no
+    # terrain at all in game (1.0.2). Bring every resource the changed materials reference from Bahrain's archives.
+    from kuwaitpkg.stockbundle import bundle
+    mats = [r for r in res if r.type == "GfxMaterialRes" and r.name.rsplit("/", 1)[-1].removesuffix(".material") in done]
+    res, brep = bundle(res, mats)
+    names = {r.name for r in res}
+    if SAND not in names or SAND + ".image" not in names:
+        raise SystemExit(f"ground_tint: {SAND} not carried after the bundle")
     if out.exists():
         shutil.rmtree(out)
     shutil.copytree(pkg, out, ignore=shutil.ignore_patterns("*.erp"))
     o = Erp(e.version)
     o.resources = res
     o.write(out / f"{CODE}.erp")
-    print(json.dumps({"materials": done, "verge_tint": VERGE_TINT, "filler_tint": FILLER_TINT, "filler_albedo": SAND}))
+    print(json.dumps({"materials": done, "verge_tint": VERGE_TINT, "filler_tint": FILLER_TINT, "filler_albedo": SAND, "bundle": brep}))
 
 
 if __name__ == "__main__":

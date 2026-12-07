@@ -1,0 +1,4 @@
+{
+ "_why": "Lesson 35. A brake line with no braking apex near it is seated on the tightest gate within NEAR_GATES of where route9 put it. T10 (line 100) is a fast left the solved line takes 278 -> 263 km/h (a 15 km/h drop, under reline's 25 km/h apex rule), so its line stayed on gate 347 (R 999 m, 150 m before the corner) and the race AI took T10 as nearly straight: in the user's race of 7 Dec (1.0.3) it arrived at 255-260 km/h, ran wide at the exit (14 laps four wheels off at s ~4,890) and its recovery braked it to 20-31 km/h 25 times. Here the line is seated on the corner's own tightest gate, searched from its route9 gate to ahead_gates after it.",
+ "lines": {"100": {"ahead_gates": 16, "corner": "T10"}}
+}

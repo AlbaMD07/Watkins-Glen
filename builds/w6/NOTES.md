@@ -25,8 +25,9 @@ The hash must read `b9344a11…6aab` (checked here on the joined parts). Remove 
 
 KMT's terrain verifier (tiles, ranges, index bounds, strides, geometry inside tile bounds): 0 errors, as 1.0.1; no NaN
 in any vertex stream or tile bound; the roof material is his asphalt's with its own albedo, every texture it names in
-the package, its texture BC7 (format 70, as EA's trees) with a full mip chain. The one thing no EA file does: the
-filler materials' four layers all named one albedo path (EA's 23 layered terrain materials: never).
+the package, its texture BC7 (format 70, as EA's trees) with a full mip chain. What it missed: the filler materials
+named EA's sand albedo, a texture the package did not carry (lesson 34, corrected: the shared path was not the cause).
+**Result (the user, 7 Dec): 1.0.3 draws the ground.**
 
 ## 3. Expected in game
 

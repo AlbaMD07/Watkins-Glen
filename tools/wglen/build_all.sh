@@ -327,10 +327,18 @@ $K fom_gate "$prev/watkins.erp" > "$H/gate_fom.log" 2>&1 || G_FAIL="$G_FAIL fom"
 $K pkg_audit "$prev" --bahrain "$B/bahrain_common.erp" --b2 "$R/vendor/kuwait-f1-mod/game_files/decoded/b2pkg" \
     --json "$H/pkg_audit.json" > "$H/gate_pkg.log" 2>&1 || G_FAIL="$G_FAIL pkg_audit"
 $K trackinfo_gate "$prev/watkins.erp" > "$H/gate_trackinfo.log" 2>&1 || G_FAIL="$G_FAIL trackinfo"   # lesson 27
+$K visual.tex_gate "$prev" > "$H/gate_tex.log" 2>&1 || G_FAIL="$G_FAIL tex"   # lesson 34: 1.0.2 named a texture it lacked
+$PY - "$H/pace/reline_info.json" "$R/tracks/watkins_glen/brake_seat.json" > "$H/gate_brakeseat.log" 2>&1 <<'PY' || G_FAIL="$G_FAIL brake_seat"
+import json, sys                                    # lesson 35: every forced brake line seated on a real corner
+L = json.load(open(sys.argv[1]))["brakes"]["lines"]
+for b in json.load(open(sys.argv[2]))["lines"]:
+    v = L[b]; print(f"brake line {b}: gate {v['gate']}, R {v['radius_m']} m, forced {v.get('forced')}")
+    assert "forced" in v and v["radius_m"] < 200, f"brake line {b} not on a corner"
+PY
 $K origin_test "watkinsglen=$prev/watkins.erp" > "$H/gate_origin.log" 2>&1
 $PY -c "import re,sys; m=re.search(r'a line\+route: median +([-+0-9]+)', open('$H/gate_origin.log').read()); sys.exit(0 if m and abs(int(m.group(1))) <= 10 else 1)" \
     || G_FAIL="$G_FAIL origin"
-cat "$H/gate_pace.log" "$H/gate_fom.log" "$H/gate_trackinfo.log"; tail -1 "$H/gate_pkg.log"; tail -1 "$H/gate_origin.log"
+cat "$H/gate_pace.log" "$H/gate_fom.log" "$H/gate_trackinfo.log" "$H/gate_tex.log" "$H/gate_brakeseat.log"; tail -1 "$H/gate_pkg.log"; tail -1 "$H/gate_origin.log"
 if [ -n "$G_FAIL" ]; then log "GATES FAILED:$G_FAIL (no zip)"; exit 1; fi
 log "gates PASS (markup gate ran at its step)"
 KEEP="$(dirname "$prev")/"                       # the final stage's folder (prev is <stage>/package)

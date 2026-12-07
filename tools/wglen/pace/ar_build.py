@@ -143,6 +143,13 @@ def seat_brakes(doc, line):
             cand = [ring(pos[b], d) for d in range(-RL.NEAR_GATES, RL.NEAR_GATES + 1)]
             ok = [c for c in cand if all(gap(c, o) >= RL.MIN_GAP_GATES for o in others)]
             taken[b] = min(ok, key=lambda c: R[c]) if ok else pos[b]
+    forced = {}
+    for b, f in FORCE_SEAT.items():                                    # lesson 35: a fast corner with no braking apex
+        others = [taken[o] for o in taken if o != b]
+        cand = [ring(pos[b], d) for d in range(-RL.NEAR_GATES, int(f["ahead_gates"]) + 1)]
+        ok = [c for c in cand if all(gap(c, o) >= RL.MIN_GAP_GATES for o in others)]
+        forced[b] = {"from_gate": gates[taken[b]], "from_radius_m": round(float(R[taken[b]]), 1)}
+        taken[b] = min(ok, key=lambda c: R[c])
     order = [taken[b] for b in sorted(taken)]
     k0 = int(np.argmin(order))
     rot = order[k0:] + order[:k0]
@@ -156,8 +163,11 @@ def seat_brakes(doc, line):
     return doc, {"braking_corners": len(apex), "assignment": "order-preserving, least total move (ar_build._assign)",
                  "lines": {b: {"gate": gates[taken[b]], "radius_m": round(float(R[taken[b]]), 1),
                                "line_kph": int(vg[taken[b]]), "apex": taken[b] in apex,
-                               "moved_gates": int(gap(taken[b], pos[b]))} for b in sorted(taken)}, "corners": crep}
+                               "moved_gates": int(gap(taken[b], pos[b])), **({"forced": forced[b]} if b in forced else {})}
+                     for b in sorted(taken)}, "corners": crep}
 RL.seat_brakes = seat_brakes
+_FS = C.ROOT / "tracks/watkins_glen/brake_seat.json"
+FORCE_SEAT = {int(b): v for b, v in json.loads(_FS.read_text())["lines"].items()} if _FS.exists() else {}
 
 
 # ---- 4. the grade (KMT's Istanbul round 2, Sochi)
