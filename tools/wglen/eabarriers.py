@@ -49,6 +49,10 @@ T = f"eaid://environment_package/tracks/{CODE}/wep/"
 LAYER = "barriers_static"
 IMPACT, DEBRIS, PITWALL, TYRES = ("core_barr_impact_a_main_01", "core_barr_debris_b_main_01",
                                   "core_barr_pitwall_b_main_02", "core_barr_physical_tyres_a_main_01")
+# WG lesson 42: EA ends every run with its end pieces, measured on Bahrain's barriers_static (108 impact runs, 70 debris
+# runs): (model, offset along the piece's own x from the first main's origin / from the last main's origin), same rotation.
+CAPS = {IMPACT: (("core_barr_impact_a_left_02", -1.741), ("core_barr_impact_a_right_02", 4.0)),
+        DEBRIS: (("core_barr_debris_b_left_01", -3.974), ("core_barr_debris_b_right_01", 3.949))}
 TYRE_MATS = {"TIRES", "TIRES.ORANGE", "WALLTIRES", "TIREWALL"}   # LilSki's tyre walls (lilski_watkins_glen.kn5: TIRES, TIREWALL at Watkins Glen)
 
 
@@ -253,6 +257,9 @@ def main(pkg, gd, trn, obj, fn, out):
               DEBRIS: proto("bahrain_common__bahrain-barriers_static.layer.temp0.bin", DEBRIS),
               PITWALL: proto("bahrain_common__bahrain-barriers_static.layer.temp0.bin", PITWALL),
               TYRES: proto("bahrain_common__bahrain-barriers_dynamic.layer.temp0.bin", TYRES)}
+    for left, right in CAPS.values():
+        for m, _ in (left, right):
+            protos[m] = proto("bahrain_common__bahrain-barriers_static.layer.temp0.bin", m)
     items, rep = [], {"lines": 0, "tyre_lines": 0, "length_m": 0, "pieces": {}}
 
     def add(model, Ms, tag):
@@ -260,18 +267,36 @@ def main(pkg, gd, trn, obj, fn, out):
             items.append(TS.place(protos[model], LAYER, f"ea_{tag}_{len(items):05d}", M))
             rep["pieces"][model] = rep["pieces"].get(model, 0) + 1
 
-    for side, line in wall_lines(obj, C, N, WL, WR, S):
+    lines = wall_lines(obj, C, N, WL, WR, S)
+    ENDS = cKDTree(np.array([l[e] for _, l in lines for e in (0, -1)]))
+
+    def capped(model, line, Ms, tag):
+        """The run's pieces and EA's end piece at each open end (an end within GAP_M + 1 of another run's is a joint)."""
+        add(model, Ms, tag)
+        if model not in CAPS or not Ms:
+            return
+        for end, M in ((line[0], Ms[0]), (line[-1], Ms[-1])):
+            if len(ENDS.query_ball_point(end, GAP_M + 1.0)) > 1:
+                continue
+            o, X = M[3, :3], M[0, :3]
+            near_origin = np.linalg.norm(o[[0, 2]] - end) < np.linalg.norm((o + X * SEG_M)[[0, 2]] - end)
+            cap, off = CAPS[model][0] if near_origin else CAPS[model][1]
+            Mc = M.copy()
+            Mc[3, :3] = o + X * off
+            add(cap, [Mc], tag + "_end")
+
+    for side, line in lines:
         rep["lines"] += 1
         rep["length_m"] += int(np.linalg.norm(np.diff(line, axis=0), axis=1).sum())
         d, _ = TT.query(line)
         if (d < 2.5).mean() > 0.5:
             rep["tyre_lines"] += 1
             add(TYRES, frames(line, front, ground), "tyres")
-            add(IMPACT, frames(line, front, ground, back=TYRE_BACK_M), "impact")
+            capped(IMPACT, line, frames(line, front, ground, back=TYRE_BACK_M), "impact")
         else:
-            add(IMPACT, frames(line, front, ground), "impact")
+            capped(IMPACT, line, frames(line, front, ground), "impact")
             if np.mean([edge_dist(p) < FENCE_M for p in line]) > 0.5:
-                add(DEBRIS, frames(line, front, ground, back=DEBRIS_BACK_M), "debris")
+                capped(DEBRIS, line, frames(line, front, ground, back=DEBRIS_BACK_M), "debris")
     lane_rows = list(csv.DictReader(open(gd / "pit_lane.csv")))
     lane = np.array([[float(r["x"]), -float(r["y"])] for r in lane_rows])
     pl = pit_line(obj, lane)
