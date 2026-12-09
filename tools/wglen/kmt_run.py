@@ -206,6 +206,18 @@ EDITS: dict[str, list[tuple[str, str, object]]] = {
          "                                 s1=a + float(ins[\"to_exit_frac\"]) * (x - a)))\n"
          "                if ov.get(\"mirror_outside\", kc.get(\"mirror_outside\")):\n"
          "                    segs.append(dict(base, role=\"outside_mirror\", side=-sin, s0=segs[-1][\"s0\"], s1=segs[-1][\"s1\"], profile=kc.get(\"mirror_profile\", base[\"profile\"])))\n", 1),
+        # 1.0.6 (lesson 37; the user: the pit exit "like driving down stairs"): past the garages the pit surface, its
+        # collision, lines and wall take the lane's own heights (tools/wglen/pit_height.py), not the nearest road point's
+        ("                z = self.ground_z(p2, drop=0.01, slope=0.005, cap=0.5) + lift\n",
+         "                z = __import__('pit_height').fix(self, p2, self.ground_z(p2, drop=0.01, slope=0.005, cap=0.5)) + lift\n", 1),
+        ("        zf = lambda xy: self.ground_z(xy, drop=0.01, slope=0.005, cap=0.5)\n",
+         "        zf = lambda xy: __import__('pit_height').fix(self, xy, self.ground_z(xy, drop=0.01, slope=0.005, cap=0.5))\n", 1),
+        ("                z = self.ground_z(p2, drop=0.0, slope=0.0)\n",
+         "                z = __import__('pit_height').fix(self, p2, self.ground_z(p2, drop=0.0, slope=0.0))\n", 1),
+    ],
+    "trackgen.gamedata": [          # lesson 37: the game's pit line on the same heights
+        ("        zc = builder.ground_z(c, drop=0.01, slope=0.005, cap=0.5)\n",
+         "        zc = __import__('pit_height').fix(builder, c, builder.ground_z(c, drop=0.01, slope=0.005, cap=0.5))\n", 1),
     ],
     "kuwaitpkg.dressing": [         # 0.32 (step 4b): Aragón's trees are EA's at Fenryr's tree positions (ea_trees.py), not
         ("TREE_TARGET = 600", "TREE_TARGET = 0", 1),   # dressing's palms and mesquite scattered on open ground
