@@ -40,3 +40,30 @@ complex (+8 to +38 km/h at the maxima) and 6-13 km/h slower at the ends of the l
 - The AI difficulty used (not in the session packet as decoded).
 - A recording at the same difficulty on a stock track the user calls right (Abu Dhabi, Austria or Melbourne: the
   energy neighbours), to measure whether this AI/user ratio and the LICO differ from stock before any change.
+
+## At difficulty 60 against the user's other tracks (the user, 9 Dec: "I raced AI diff 60 ... see my preference in KMT and MotorLand")
+
+| race at 60 | AI best / user best | user's win |
+|---|---|---|
+| stock Bahrain (29 Oct; Dubai 127: 1.027) | 1.026 | 9.6 s |
+| MotorLand (Dubai 127) | 1.026 | |
+| KMT, its last builds (0.91.5-0.92, 18 Nov) | 1.019-1.022 | 10.7-12.6 s |
+| **Watkins Glen 1.0.5** | **1.014** | 6.2 s (from P7) |
+
+One race's ratio has sd 0.0053 (KMT AI_BENCH): 1.014 is 2.3 sd under Bahrain/MotorLand, 1.1-1.5 sd under KMT. And the
+user's best lap (lap 2) ran 13 % in overtake mode before the battery emptied, which flatters it: the true gap is if
+anything smaller. So the AI is nearer the user here than on the tracks they call right, by ~1-1.2 %.
+
+But the AI's own plan is not fast by EA's yardstick (Dubai `ai_difficulty`, records / physics lap on the track's own
+line): top step 1.129, at EA's slow end (28 tracks p10-p90 1.101-1.130; Bahrain 1.104, Abu Dhabi 1.113).
+
+Where the user gains, best lap against the fastest AI (Dubai `race_phases`): braking -0.46 s, mid-corner -0.61, exits
++0.10, straights -0.23 (Bahrain: braking -2.81; MotorLand: braking -1.26, mid-corner -0.7). The user's usual margin is
+won under braking, and Watkins Glen has few heavy stops. And the user's tyres ran cold (Dubai `setup_analysis`):
+surface 66-68 C front, 75 C rear (Bahrain ~90; track 36 C, air 24 C), on rear wing 22 / front 50: the long
+full-throttle stretches cool them, while the AI's tyres are not simulated. Both are the track's character, not the
+AI's level.
+
+So a slower AI here would be a preference beyond EA's range (records above every EA track's level), as KMT's 12-15 s
+target was a preference above stock. Lever, if wanted: the records' corner speeds (Dubai 122, `ai_corner_slow.py`;
+Dubai 127: the records' shape moves the race AI), ~1.2 % of the lap, one change, confirmed by a race at 60 on laps 2-5.
