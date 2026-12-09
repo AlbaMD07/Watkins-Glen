@@ -6,7 +6,7 @@
 R="$(cd "$(dirname "$0")/../../.." && pwd)"
 cd "$R" && . tools/wglen/env.sh
 export TRACK_JSON="${TRACK_JSON_AUDIT:-$R/tracks/watkins_glen/track.json}"
-D="${DUBAI:-$R/../dubai-autodrome}"
+D="${DUBAI:-$R/../Dubai-Autodrome}"   # the checkout's real name (RA, fleet scorecard 9 Dec; lesson 45)
 K="$R/vendor/kuwait-f1-mod/tools"
 export PYTHONPATH="$PYTHONPATH:$R/tools/wglen/audit:$R/tools/wglen/dubai:$D/tools/dubai:$K/camtrack:$K/audit/community/audit:$K/telemetry:$R/tools/wglen"
 cd "$K/package" && exec "$PY" "$R/tools/wglen/kmt_run.py" "$@"
