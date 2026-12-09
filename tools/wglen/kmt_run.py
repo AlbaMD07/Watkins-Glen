@@ -214,6 +214,10 @@ EDITS: dict[str, list[tuple[str, str, object]]] = {
          "        zf = lambda xy: __import__('pit_height').fix(self, xy, self.ground_z(xy, drop=0.01, slope=0.005, cap=0.5))\n", 1),
         ("                z = self.ground_z(p2, drop=0.0, slope=0.0)\n",
          "                z = __import__('pit_height').fix(self, p2, self.ground_z(p2, drop=0.0, slope=0.0))\n", 1),
+        # lesson 43: the run-off zones and the terrain apron beside the lane follow it (the paddock's edge stood 1.1 m
+        # over the apron), clear of the race road's edge (pit_height.fix_off)
+        ("        zf = lambda xy: self.ground_z(xy)\n",
+         "        zf = lambda xy: __import__('pit_height').fix_off(self, xy, self.ground_z(xy))\n", 2),
     ],
     "trackgen.gamedata": [          # lesson 37: the game's pit line on the same heights
         ("        zc = builder.ground_z(c, drop=0.01, slope=0.005, cap=0.5)\n",

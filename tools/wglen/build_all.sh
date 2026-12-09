@@ -241,7 +241,7 @@ log "colours: kerbs red / yellow from track.json (LilSki's curbs.dds, brighter)"
 $K kuwaitpkg.colourfix --base "$prev" --out "$H/colourfix" --tag "$TAG" > "$H/colourfix.log" 2>&1
 next_stage "$H/colourfix/package"
 
-log "one green ground: his verge tinted to his grass, our filler in his green (lesson 29; tools/wglen/visual/ground_tint.py)"
+log "EA's grass: his land and our filler on core_grass_a_04 at EA's tint, world-mapped (lesson 38; tools/wglen/visual/ground_tint.py)"
 $K visual.ground_tint "$prev" "$H/groundtint/package" > "$H/groundtint.log" 2>&1 || { tail -3 "$H/groundtint.log"; exit 1; }
 next_stage "$H/groundtint/package"
 

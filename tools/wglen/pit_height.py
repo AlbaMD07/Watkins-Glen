@@ -71,3 +71,23 @@ def fix(b, xy, base):
     k = w[i] * (1.0 - _smoothstep((d - REACH_M) / FADE_M))
     base = np.asarray(base, float)
     return base + k * (zn[i] - base)
+
+
+KEEP_M, KEEP_FADE_M = 2.0, 4.0   # lesson 43: ground this close to the race road's edge keeps its height
+
+
+def fix_off(b, xy, base):
+    """`fix` for the ground beside the lane (trackgen's run-off zones and terrain apron, lesson 43): the same heights,
+    so the ground meets the moved lane and paddock, but none of it within KEEP_M of the race road's edge (fading in
+    over KEEP_FADE_M), so the road, kerbs and their run-off keep the heights they were drawn to meet."""
+    if getattr(b, "pit", None) is None:
+        return base
+    xy = np.asarray(xy, float).reshape(-1, 2)
+    base = np.asarray(base, float)
+    new = fix(b, xy, base)
+    _, idx = b._tree.query(xy)
+    f = b._fr1
+    d = np.einsum("ij,ij->i", xy - f.p[idx, :2], f.n[idx])
+    excess = np.maximum(np.where(d >= 0, d - b._hl1[idx], -d - b._hr1[idx]), 0)
+    k = _smoothstep((excess - KEEP_M) / KEEP_FADE_M)
+    return base + k * (new - base)
