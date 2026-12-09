@@ -106,4 +106,19 @@ PYEOF
     BRK=brkcurve_r1.json
     log "braking: worst $W5%, second pass with the corrected scale (brkcurve_r1.json)"
 done
+# 1.0.7 (lesson 44; the user, 9 Dec: "Slow down the ai"): the race AI ~1.2 % slower at 60, through the records' corner
+# speeds (Dubai 122 / 127, ai_corner_slow.py), solved on the dry records at difficulty 60; then the pass marks again
+AI_SLOW_PCT="${AI_SLOW_PCT:-1.2}"
+if [ "$AI_SLOW_PCT" != 0 ]; then
+    log "8 the AI slower in the corners: +$AI_SLOW_PCT % at 60 (ai_corner_slow.py)"
+    $P/ai_corner_slow.py "$WK/race/package/watkins.erp" "$WK/race/package/watkins.slow.erp" "$AI_SLOW_PCT" "$WK/ai_slow.json"
+    mv "$WK/race/package/watkins.slow.erp" "$WK/race/package/watkins.erp"
+    $P/brkcurve.py "$WK/race/package/watkins.erp" "$WK/brkcurve_slow.json" > "$WK/brkcurve_slow.txt"; tail -1 "$WK/brkcurve_slow.txt"
+    W5=$(tail -1 "$WK/brkcurve_slow.txt" | grep -oE "[0-9.]+%" | head -1 | tr -d %)
+    awk -v w="$W5" 'BEGIN{exit !(w <= 5.0)}' || { echo "EA braking by difficulty after the slowdown: worst $W5% (pass mark 5%)"; exit 1; }
+    $PY "$R/tools/wglen/kmt_run.py" kuwaitpkg.lint --pkg "$WK/race/package" --gamedata "$GAMEDATA" \
+        --out "$WK/lint_slow" --only ai.pace,ai.gates > "$WK/lint_slow.log" 2>&1 || true
+    grep -E "^\| ai\." "$WK/lint_slow/LINT.md"
+    grep -q "^| ai.pace | \*\*FAIL" "$WK/lint_slow/LINT.md" && { echo "ai.pace FAIL after the slowdown"; exit 1; }
+fi
 log "done: $WK/race/package (ERS settings: $WK/ers.json)"

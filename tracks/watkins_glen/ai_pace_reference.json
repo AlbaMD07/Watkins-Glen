@@ -1,13 +1,18 @@
 {
  "_doc": "Watkins Glen's AI pace reference (constitution gate; Dubai lesson 47): the 2026 McLaren's dry, grip-1, ERS-1 records of build w1 (EA's level: the level step's model-lap ratio after it, 1.0025 / 0.9976, is the stock tracks' median, 1.0025 / 0.9976; top speeds 297 / 312 / 328 km/h against EA's 297 / 312 / 332; braking by difficulty within 1.9 % of EA's after the second pass, lesson 22). Change only with a written reason in 'history'.",
- "mclaren_2026_top_lap_s": 71.437,
- "mclaren_2026_median_lap_s": 84.099,
+ "mclaren_2026_top_lap_s": 71.83,
+ "mclaren_2026_median_lap_s": 85.12,
  "tolerance_pct": 0.3,
  "history": [
   {
    "build": "w1",
    "date": "2026-12-06",
    "reason": "first reference: the level step put McLaren at the stock tracks' model-lap ratio (work/a1/h_w1/pace/build.log 'level', 'ratio_after'); 96 records; no record at the scale limit"
+  },
+  {
+   "build": "w10 (1.0.7)",
+   "date": "2026-12-09",
+   "reason": "the user, 9 Dec, after 1.0.5's race at 60 (docs/reviews/RACE_1.0.5.md: fastest AI best / the user's best 1.014 against 1.026-1.027 on stock Bahrain and MotorLand): \"Slow down the ai\". tools/wglen/pace/ai_corner_slow.py (Dubai 122/127's lever: the records' corner speeds) solved for +1.2 % on the dry team records at difficulty 60 (steps 0.78-0.625): corner speeds x0.963 below 150 km/h, fading to none at 250. Measured on 1.0.6's records: McLaren top step 71.44 -> 71.83 s (+0.55 %), median 84.10 -> 85.12 s (+1.21 %); EA braking by difficulty worst 3.0 % (pass 5 %); lint ai.pace PASS (braking at most 1.24 of the limit); fom_gate PASS (0.98 / 0.97); origin_test median -5 m; the braking cue's red moved at most 2 m at every corner (cue_check). To confirm with a race at 60, the AI's laps 2-5"
   }
  ]
 }
