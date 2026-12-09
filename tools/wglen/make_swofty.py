@@ -118,7 +118,7 @@ def readme() -> str:
     """tracks/<code>/README_addon.md + a changelog: each build's question (builds/<v>/NOTES.md, its first paragraph)."""
     text = (TJ.parent / "README_addon.md").read_text()
     rows = []
-    for d in sorted((ROOT / "builds").glob("r*"), key=lambda p: int(p.name[1:]) if p.name[1:].isdigit() else 0):
+    for d in sorted((ROOT / "builds").glob("w*"), key=lambda p: int(p.name[1:]) if p.name[1:].isdigit() else 0):   # WG 37: was RA's r*
         n = d / "NOTES.md"
         if n.exists():
             para = n.read_text().split("\n\n")[1].replace("\n", " ").strip() if "\n\n" in n.read_text() else ""
