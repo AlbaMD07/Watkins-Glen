@@ -182,12 +182,16 @@ def main(pkg, gd, out):
                     continue
                 if kind == "main":
                     _, _, lat_in, _ = tlat(p[li][[0, 2]])
-                    if lat < bound[i] and lat_in > bound[i] + 0.5:
+                    # Watkins Glen (lesson 36): any track-limit point beyond the boundary; Aragón's 0.5 m margin
+                    # assumed a wall 4-5 m off the track, and Watkins Glen's stands on the track's edge (0.3-0.4 m)
+                    if lat < bound[i] and lat_in > bound[i]:
                         new[o] = clip(p[li], p[o], bound[i])
                         stats["main_clipped"] += 1
                 else:
                     ov = OVERLAP_M if wall[i] < edge[i] else OPEN_OVERLAP_M
-                    lim = min(bound[i] + ov, edge[i] - EDGE_KEEP_M)
+                    # behind a wall the pit list ends OVERLAP_M past its face (lesson 36: EDGE_KEEP_M, meant for open
+                    # ground, left a strip in neither list in front of a wall standing on the track's edge)
+                    lim = min(bound[i] + ov, edge[i]) if wall[i] < edge[i] else min(bound[i] + ov, edge[i] - EDGE_KEEP_M)
                     if lat > lim:                                # the track's side
                         mid = (p[2] + p[3]) / 2
                         new[o] = clip(mid, p[o], lim)
@@ -246,7 +250,8 @@ def main(pkg, gd, out):
         lat = [float(np.interp(s, cs, cl_lat[:, j])) for j in range(4)]
         if apart[i]:
             ov = OVERLAP_M if wall[i] < edge[i] else OPEN_OVERLAP_M
-            lat[TR] = min(bound[i] + ov, edge[i] - EDGE_KEEP_M)    # never onto the track's road
+            # never onto the track's road; behind a wall, OVERLAP_M past its face (lesson 36)
+            lat[TR] = min(bound[i] + ov, edge[i]) if wall[i] < edge[i] else min(bound[i] + ov, edge[i] - EDGE_KEEP_M)
             lat[TI] = min(lat[TI], lat[TR] - 0.25)
         y = float(np.interp(s, cs, cy))
         new_secs.append({f"point{j + 1}": fmt([*(F.P[i] + toward * lat[j])[:1], y, (F.P[i] + toward * lat[j])[1]])

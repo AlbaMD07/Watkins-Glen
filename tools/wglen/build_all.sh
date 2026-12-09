@@ -327,6 +327,9 @@ $K fom_gate "$prev/watkins.erp" > "$H/gate_fom.log" 2>&1 || G_FAIL="$G_FAIL fom"
 $K pkg_audit "$prev" --bahrain "$B/bahrain_common.erp" --b2 "$R/vendor/kuwait-f1-mod/game_files/decoded/b2pkg" \
     --json "$H/pkg_audit.json" > "$H/gate_pkg.log" 2>&1 || G_FAIL="$G_FAIL pkg_audit"
 $K trackinfo_gate "$prev/watkins.erp" > "$H/gate_trackinfo.log" 2>&1 || G_FAIL="$G_FAIL trackinfo"   # lesson 27
+sh "$R/tools/wglen/audit/run.sh" pitvol "$prev/watkins.erp" > "$H/gate_pitvol.log" 2>&1   # lesson 36: pit objects in the pit list only (EA's Bahrain)
+$PY -c "import re,sys; t=open('$H/gate_pitvol.log').read(); o=re.findall(r'^  \S+ +s .* in (\[.*\])$', t, re.M); print(f'pitvol: {len(o)} pit objects, {sum(\"main\" in x for x in o)} in the main list'); sys.exit(0 if o and not any('main' in x for x in o) else 1)" \
+    >> "$H/gate_pitvol.log" || G_FAIL="$G_FAIL pitvol"
 $K visual.tex_gate "$prev" > "$H/gate_tex.log" 2>&1 || G_FAIL="$G_FAIL tex"   # lesson 34: 1.0.2 named a texture it lacked
 $PY - "$H/pace/reline_info.json" "$R/tracks/watkins_glen/brake_seat.json" > "$H/gate_brakeseat.log" 2>&1 <<'PY' || G_FAIL="$G_FAIL brake_seat"
 import json, sys                                    # lesson 35: every forced brake line seated on a real corner
@@ -338,7 +341,7 @@ PY
 $K origin_test "watkinsglen=$prev/watkins.erp" > "$H/gate_origin.log" 2>&1
 $PY -c "import re,sys; m=re.search(r'a line\+route: median +([-+0-9]+)', open('$H/gate_origin.log').read()); sys.exit(0 if m and abs(int(m.group(1))) <= 10 else 1)" \
     || G_FAIL="$G_FAIL origin"
-cat "$H/gate_pace.log" "$H/gate_fom.log" "$H/gate_trackinfo.log" "$H/gate_tex.log" "$H/gate_brakeseat.log"; tail -1 "$H/gate_pkg.log"; tail -1 "$H/gate_origin.log"
+cat "$H/gate_pace.log" "$H/gate_fom.log" "$H/gate_trackinfo.log" "$H/gate_tex.log" "$H/gate_brakeseat.log"; tail -1 "$H/gate_pitvol.log"; tail -1 "$H/gate_pkg.log"; tail -1 "$H/gate_origin.log"
 if [ -n "$G_FAIL" ]; then log "GATES FAILED:$G_FAIL (no zip)"; exit 1; fi
 log "gates PASS (markup gate ran at its step)"
 KEEP="$(dirname "$prev")/"                       # the final stage's folder (prev is <stage>/package)
