@@ -22,8 +22,9 @@ from __future__ import annotations
 import numpy as np
 
 APRON = "kwt_outfield_sand_01"
-HIS = ("ac_aragon_grass_ext", "ac_aragon_grass_mult", "ac_aragon_rock", "ac_aragon_rock_b", "ac_aragon_rock_c",
-       "ac_aragon_sand", "ac_aragon_sandbrd")
+# Watkins Glen 1.0.6 (lesson 39): LilSki's ground (tg_run HIS_GROUND, imported as ac_land_*).  Aragón's names stood
+# here through 1.0.5: nothing matched ("skipped": "no join"), so his edges stood 6-28 cm over our apron (black seams)
+HIS = ("ac_land_grass", "ac_land_land1", "ac_land_land2", "ac_land_asphaltlight")
 OURS_PREFIX = ("kwt_gravel", "kwt_offtrack", "kwt_track", "kwt_kerb", "kwt_pit", "kwt_paddock", "kwt_infield")
 BLEND_M = 30.0
 GRID_M = 4.0

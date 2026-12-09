@@ -74,16 +74,28 @@ def frames(line, front, ground, back=0.0):
         x = p1 - p0
         if np.linalg.norm(x) < 1e-3:
             continue
-        x /= np.linalg.norm(x)
+        seg = float(np.linalg.norm(x))
+        x /= seg
         z = np.array([-x[1], x[0]])
         if np.dot(z, front(0.5 * (p0 + p1))) < 0:
             p0, x, z = p1, -x, -z
         o = p0 - z * back
-        y = ground(o + x * SEG_M * 0.5, z)
-        if y is None:
-            continue
+        # 1.0.6 (lesson 40): each piece is pitched to the ground between its two ends, so neighbours meet at one height.
+        # Level pieces at their middle's height stepped 10-20 cm at every joint on the hills (a staircase of rails).
+        y0, y1 = ground(o, z), ground(o + x * seg, z)
+        if y0 is None or y1 is None:
+            y = ground(o + x * seg * 0.5, z)
+            if y is None:
+                continue
+            y0 = y1 = y
+        X = np.array([x[0], (y1 - y0) / seg, x[1]])
+        X /= np.linalg.norm(X)
+        Z = np.array([z[0], 0.0, z[1]])
+        Y = np.cross(Z, X)
+        if Y[1] < 0:
+            Y = -Y
         M = np.eye(4)
-        M[0, :3], M[1, :3], M[2, :3], M[3, :3] = [x[0], 0, x[1]], [0, 1, 0], [z[0], 0, z[1]], [o[0], y, o[1]]
+        M[0, :3], M[1, :3], M[2, :3], M[3, :3] = X, Y, Z, [o[0], y0, o[1]]
         out.append(M)
     return out
 
