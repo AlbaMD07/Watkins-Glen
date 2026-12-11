@@ -2,81 +2,454 @@
  "_doc": "Watkins Glen: marshal posts and straight-mode boards from Bahrain stock (behind a wall only, kmt_run's trackside hook) and EA's whole marshal post at each of LilSki's 19 flag stations (tools/wglen/hut_posts.py, lesson 15). Grandstands (lesson 46, the user 11 Dec 2026): EA's bah_building_grandstand_l with its own seated crowd in the places of LilSki's nine stands, which leave the import; written by tools/wglen/his_stands.py plan (one unit per 69 m of his stand, front on his front line, at most 12 m behind it). No spectator areas: his crowd cards on open ground stay EA members (crowd_seats.py, lesson 16). Spacing 205 m: Aragon's.",
  "grandstands": [
   {
-   "s": 5418.0,
+   "s": 5418.01,
    "side": "L",
-   "min_offset": 21.8,
-   "max_offset": 33.8,
-   "label": "main grandstand (front straight)"
+   "offset": 25.28,
+   "model": "l",
+   "label": "main grandstand (front straight)",
+   "footprint": [
+    [
+     -459.25,
+     -431.51
+    ],
+    [
+     -453.42,
+     -500.48
+    ],
+    [
+     -480.91,
+     -502.81
+    ],
+    [
+     -486.74,
+     -433.83
+    ]
+   ]
   },
   {
-   "s": 22.6,
+   "s": 22.66,
    "side": "L",
-   "min_offset": 21.8,
-   "max_offset": 33.8,
-   "label": "main grandstand (front straight)"
+   "offset": 25.28,
+   "model": "l",
+   "label": "main grandstand (front straight)",
+   "footprint": [
+    [
+     -453.44,
+     -500.5
+    ],
+    [
+     -447.57,
+     -569.47
+    ],
+    [
+     -475.06,
+     -571.81
+    ],
+    [
+     -480.93,
+     -502.84
+    ]
+   ]
   },
   {
-   "s": 52.6,
+   "s": 10.67,
    "side": "R",
-   "min_offset": 38.8,
-   "max_offset": 50.8,
-   "label": "pit straight bleachers"
+   "offset": 48.85,
+   "model": "k",
+   "label": "pit straight bleachers",
+   "footprint": [
+    [
+     -378.74,
+     -504.06
+    ],
+    [
+     -376.58,
+     -529.47
+    ],
+    [
+     -361.63,
+     -528.2
+    ],
+    [
+     -363.79,
+     -502.79
+    ]
+   ]
   },
   {
-   "s": 121.8,
+   "s": 36.17,
    "side": "R",
-   "min_offset": 38.8,
-   "max_offset": 50.8,
-   "label": "pit straight bleachers"
+   "offset": 48.85,
+   "model": "k",
+   "label": "pit straight bleachers",
+   "footprint": [
+    [
+     -376.58,
+     -529.45
+    ],
+    [
+     -374.41,
+     -554.86
+    ],
+    [
+     -359.47,
+     -553.58
+    ],
+    [
+     -361.64,
+     -528.17
+    ]
+   ]
   },
   {
-   "s": 346.9,
-   "side": "L",
-   "min_offset": 43.4,
-   "max_offset": 55.4,
-   "label": "T1 outside"
-  },
-  {
-   "s": 395.0,
-   "side": "L",
-   "min_offset": 68.6,
-   "max_offset": 80.6,
-   "label": "T1 back"
-  },
-  {
-   "s": 625.2,
-   "side": "L",
-   "min_offset": 13.4,
-   "max_offset": 25.4,
-   "label": "Esses"
-  },
-  {
-   "s": 1016.8,
+   "s": 61.67,
    "side": "R",
-   "min_offset": 28.0,
-   "max_offset": 40.0,
-   "label": "the Toe"
+   "offset": 48.85,
+   "model": "k",
+   "label": "pit straight bleachers",
+   "footprint": [
+    [
+     -374.42,
+     -554.83
+    ],
+    [
+     -372.24,
+     -580.24
+    ],
+    [
+     -357.29,
+     -578.96
+    ],
+    [
+     -359.47,
+     -553.55
+    ]
+   ]
   },
   {
-   "s": 4736.4,
+   "s": 87.17,
    "side": "R",
-   "min_offset": 25.4,
-   "max_offset": 37.4,
-   "label": "Inner Loop"
+   "offset": 48.85,
+   "model": "k",
+   "label": "pit straight bleachers",
+   "footprint": [
+    [
+     -372.24,
+     -580.23
+    ],
+    [
+     -370.05,
+     -605.63
+    ],
+    [
+     -355.11,
+     -604.35
+    ],
+    [
+     -357.29,
+     -578.94
+    ]
+   ]
   },
   {
-   "s": 5098.4,
-   "side": "L",
-   "min_offset": 24.2,
-   "max_offset": 36.2,
-   "label": "T11 approach"
+   "s": 112.67,
+   "side": "R",
+   "offset": 48.85,
+   "model": "k",
+   "label": "pit straight bleachers",
+   "footprint": [
+    [
+     -370.05,
+     -605.62
+    ],
+    [
+     -367.86,
+     -631.02
+    ],
+    [
+     -352.92,
+     -629.73
+    ],
+    [
+     -355.11,
+     -604.33
+    ]
+   ]
   },
   {
-   "s": 5301.7,
+   "s": 138.17,
+   "side": "R",
+   "offset": 48.85,
+   "model": "k",
+   "label": "pit straight bleachers",
+   "footprint": [
+    [
+     -367.86,
+     -631.03
+    ],
+    [
+     -365.67,
+     -656.43
+    ],
+    [
+     -350.72,
+     -655.14
+    ],
+    [
+     -352.92,
+     -629.74
+    ]
+   ]
+  },
+  {
+   "s": 163.67,
+   "side": "R",
+   "offset": 48.85,
+   "model": "k",
+   "label": "pit straight bleachers",
+   "footprint": [
+    [
+     -365.67,
+     -656.42
+    ],
+    [
+     -363.47,
+     -681.82
+    ],
+    [
+     -348.53,
+     -680.53
+    ],
+    [
+     -350.73,
+     -655.12
+    ]
+   ]
+  },
+  {
+   "s": 341.92,
    "side": "L",
-   "min_offset": 23.6,
-   "max_offset": 35.6,
-   "label": "last corner"
+   "offset": 43.4,
+   "model": "l",
+   "label": "T1 outside",
+   "footprint": [
+    [
+     -447.67,
+     -847.03
+    ],
+    [
+     -407.06,
+     -903.08
+    ],
+    [
+     -429.4,
+     -919.27
+    ],
+    [
+     -470.01,
+     -863.22
+    ]
+   ]
+  },
+  {
+   "s": 395.03,
+   "side": "L",
+   "offset": 68.64,
+   "model": "l",
+   "label": "T1 back",
+   "footprint": [
+    [
+     -369.55,
+     -941.49
+    ],
+    [
+     -301.03,
+     -931.71
+    ],
+    [
+     -297.13,
+     -959.03
+    ],
+    [
+     -365.65,
+     -968.81
+    ]
+   ]
+  },
+  {
+   "s": 632.68,
+   "side": "L",
+   "offset": 13.44,
+   "model": "l",
+   "label": "Esses",
+   "footprint": [
+    [
+     -142.31,
+     -841.98
+    ],
+    [
+     -75.51,
+     -823.83
+    ],
+    [
+     -68.28,
+     -850.46
+    ],
+    [
+     -135.08,
+     -868.6
+    ]
+   ]
+  },
+  {
+   "s": 1004.08,
+   "side": "R",
+   "offset": 27.99,
+   "model": "k",
+   "label": "the Toe",
+   "footprint": [
+    [
+     26.02,
+     -506.66
+    ],
+    [
+     41.56,
+     -486.44
+    ],
+    [
+     29.67,
+     -477.3
+    ],
+    [
+     14.13,
+     -497.52
+    ]
+   ]
+  },
+  {
+   "s": 1029.58,
+   "side": "R",
+   "offset": 27.99,
+   "model": "k",
+   "label": "the Toe",
+   "footprint": [
+    [
+     43.88,
+     -483.8
+    ],
+    [
+     61.81,
+     -465.67
+    ],
+    [
+     51.14,
+     -455.12
+    ],
+    [
+     33.21,
+     -473.25
+    ]
+   ]
+  },
+  {
+   "s": 4731.42,
+   "side": "R",
+   "offset": 25.38,
+   "model": "l",
+   "label": "Inner Loop",
+   "footprint": [
+    [
+     -81.89,
+     -23.53
+    ],
+    [
+     -121.5,
+     -80.29
+    ],
+    [
+     -98.87,
+     -96.08
+    ],
+    [
+     -59.27,
+     -39.31
+    ]
+   ]
+  },
+  {
+   "s": 5098.35,
+   "side": "L",
+   "offset": 24.18,
+   "model": "l",
+   "label": "T11 approach",
+   "footprint": [
+    [
+     -463.73,
+     -105.64
+    ],
+    [
+     -484.66,
+     -171.62
+    ],
+    [
+     -510.96,
+     -163.28
+    ],
+    [
+     -490.03,
+     -97.3
+    ]
+   ]
+  },
+  {
+   "s": 5288.9,
+   "side": "L",
+   "offset": 23.65,
+   "model": "k",
+   "label": "last corner",
+   "footprint": [
+    [
+     -466.93,
+     -324.64
+    ],
+    [
+     -464.65,
+     -350.04
+    ],
+    [
+     -479.59,
+     -351.38
+    ],
+    [
+     -481.87,
+     -325.98
+    ]
+   ]
+  },
+  {
+   "s": 5314.4,
+   "side": "L",
+   "offset": 23.65,
+   "model": "k",
+   "label": "last corner",
+   "footprint": [
+    [
+     -464.65,
+     -350.0
+    ],
+    [
+     -462.42,
+     -375.41
+    ],
+    [
+     -477.37,
+     -376.72
+    ],
+    [
+     -479.6,
+     -351.32
+    ]
+   ]
   }
  ],
  "marshal_spacing_m": 205.0,

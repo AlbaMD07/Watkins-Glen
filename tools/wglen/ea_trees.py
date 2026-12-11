@@ -51,6 +51,8 @@ MAX_TREES = int(os.environ.get("RA_TREES_MAX", "0")) or None
 LAYER_MAX = 9600
 
 
+STAND_CLEAR_M = 2.0      # a tree's trunk this far from an EA stand's footprint at least (lesson 46)
+
 def layer_names(n_items: int) -> list[str]:
     k = max(1, -(-n_items // LAYER_MAX))
     return [LAYER] + [f"{LAYER}_{chr(ord('b') + j)}" for j in range(k - 1)]
@@ -151,7 +153,15 @@ def main(pkg, gd, fn, out):
     _, i = kd.query(K[:, :2])
     lat = ((K[:, :2] - C[i]) * N[i]).sum(1)
     edge = np.where(lat > 0, lat - WL[i], -lat - WR[i])
-    for (x, z, h), ed in zip(K, edge):
+    import shapely                                 # lesson 46: no tree in EA's stands (his cards stood behind his stands,
+    sys.path.insert(0, str(Path(__file__).resolve().parent))      # and the pit-straight row stands 10 m behind his front)
+    import his_stands
+    stands = shapely.union_all([pg.buffer(STAND_CLEAR_M) for pg in his_stands.site_polys()]) if his_stands.enabled() else None
+    on_stand = shapely.contains_xy(stands, K[:, 0], K[:, 1]) if stands is not None and not stands.is_empty else np.zeros(len(K), bool)
+    rep["on_stand"] = int(on_stand.sum())
+    for (x, z, h), ed, st in zip(K, edge, on_stand):
+        if st:
+            continue
         if ed < EDGE_CLEAR_M:
             rep["near_track"] += 1
             continue

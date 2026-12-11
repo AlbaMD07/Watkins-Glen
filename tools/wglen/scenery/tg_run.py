@@ -465,7 +465,12 @@ def _his_stands_salt() -> int:
     1.0.7's import with his stands in: the salt carried DROP_EXACT's length, not this list)."""
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     import his_stands
-    return 1 + len(his_stands.DROP) if his_stands.enabled() else 0
+    if not his_stands.enabled():
+        return 0
+    import hashlib                                # the footprints decide the clutter cut: a new plan re-imports
+    fp = json.dumps([st["footprint"] for st in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                     "..", "..", "..", "tracks", "watkins_glen", "trackside.json")))["grandstands"]])
+    return 1 + len(his_stands.DROP) + 1000 * (int(hashlib.sha256(fp.encode()).hexdigest()[:6], 16) % 997)
 
 
 def _drop_nodes(k) -> int:
@@ -501,6 +506,13 @@ def install():
                 if his_stands.enabled():
                     print(f"[tg_run] {os.path.basename(str(path))}: {his_stands.drop(k)} stand nodes left out "
                           f"(his 9 stands and what hangs on them; EA's grandstands stand there: lesson 46)", file=sys.stderr)
+            if os.path.basename(str(path)) in ("lilski_watkins_glen.kn5", "veh.kn5", "endurance.kn5"):
+                sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+                import his_stands
+                if his_stands.enabled():
+                    c = his_stands.cut_clutter(k, os.path.basename(str(path)), his_stands.site_polys())
+                    print(f"[tg_run] {os.path.basename(str(path))}: {c} triangles of his tents, cars, bins and poles "
+                          f"inside EA's grandstands' footprints left out (lesson 46)", file=sys.stderr)
             if dropped:
                 print(f"[tg_run] {os.path.basename(str(path))}: {dropped} AC-only nodes left out ({DROP_NODES})", file=sys.stderr)
             st = _bake(k)

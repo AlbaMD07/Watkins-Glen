@@ -332,6 +332,8 @@ $PY -c "import re,sys; t=open('$H/gate_pitvol.log').read(); o=re.findall(r'^  \S
     >> "$H/gate_pitvol.log" || G_FAIL="$G_FAIL pitvol"
 $K visual.tex_gate "$prev" > "$H/gate_tex.log" 2>&1 || G_FAIL="$G_FAIL tex"   # lesson 34: 1.0.2 named a texture it lacked
 $K qa.pit_smooth_gate "$prev" "$GD" > "$H/gate_pitsmooth.log" 2>&1 || G_FAIL="$G_FAIL pit_smooth"   # lesson 37: the pit exit's stairs
+ARAGON_TERRAIN_ERP="$W/terrain/watkins_terrain.erp" $K stands_check "$prev" "$GD" "$TRN" "$W/terrain/watkins_terrain.erp" \
+    "$R/tracks/watkins_glen/trackside.json" "$H/stands_check.json" > "$H/gate_stands.log" 2>&1 || G_FAIL="$G_FAIL stands"   # lesson 46
 $PY - "$H/pace/reline_info.json" "$R/tracks/watkins_glen/brake_seat.json" > "$H/gate_brakeseat.log" 2>&1 <<'PY' || G_FAIL="$G_FAIL brake_seat"
 import json, sys                                    # lesson 35: every forced brake line seated on a real corner
 L = json.load(open(sys.argv[1]))["brakes"]["lines"]
@@ -342,7 +344,7 @@ PY
 $K origin_test "watkinsglen=$prev/watkins.erp" > "$H/gate_origin.log" 2>&1
 $PY -c "import re,sys; m=re.search(r'a line\+route: median +([-+0-9]+)', open('$H/gate_origin.log').read()); sys.exit(0 if m and abs(int(m.group(1))) <= 10 else 1)" \
     || G_FAIL="$G_FAIL origin"
-cat "$H/gate_pace.log" "$H/gate_fom.log" "$H/gate_trackinfo.log" "$H/gate_tex.log" "$H/gate_brakeseat.log" "$H/gate_pitsmooth.log"; tail -1 "$H/gate_pitvol.log"; tail -1 "$H/gate_pkg.log"; tail -1 "$H/gate_origin.log"
+grep -E '"(result|placed|members|buried)"' "$H/stands_check.json" | tr -d '\n '; echo; cat "$H/gate_pace.log" "$H/gate_fom.log" "$H/gate_trackinfo.log" "$H/gate_tex.log" "$H/gate_brakeseat.log" "$H/gate_pitsmooth.log"; tail -1 "$H/gate_pitvol.log"; tail -1 "$H/gate_pkg.log"; tail -1 "$H/gate_origin.log"
 if [ -n "$G_FAIL" ]; then log "GATES FAILED:$G_FAIL (no zip)"; exit 1; fi
 log "gates PASS (markup gate ran at its step)"
 KEEP="$(dirname "$prev")/"                       # the final stage's folder (prev is <stage>/package)

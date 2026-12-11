@@ -1,0 +1,131 @@
+{
+ "main grandstand (front straight)": {
+  "his_s": [
+   -82.3,
+   58.4
+  ],
+  "his_front_m": 21.8,
+  "model": "bah_building_grandstand_l",
+  "units_planned": 2,
+  "set_back_m": 3.5,
+  "step_m": 0.0,
+  "units": 2,
+  "clutter_cut": []
+ },
+ "pit straight bleachers": {
+  "his_s": [
+   1.9,
+   172.4
+  ],
+  "his_front_m": 38.8,
+  "model": "bah_building_grandstand_k",
+  "units_planned": 7,
+  "set_back_m": 10.0,
+  "units": 7,
+  "left_out": [],
+  "clutter_cut": []
+ },
+ "T1 outside": {
+  "his_s": [
+   332.3,
+   361.5
+  ],
+  "his_front_m": 43.4,
+  "model": "bah_building_grandstand_l",
+  "units_planned": 1,
+  "set_back_m": 0.0,
+  "step_m": -5.0,
+  "units": 1,
+  "clutter_cut": [
+   "speaker pole1_as.021 (TSO3)"
+  ]
+ },
+ "T1 back": {
+  "his_s": [
+   369.2,
+   420.9
+  ],
+  "his_front_m": 68.6,
+  "model": "bah_building_grandstand_l",
+  "units_planned": 1,
+  "set_back_m": 0.0,
+  "step_m": 0.0,
+  "units": 1,
+  "clutter_cut": [
+   "speaker pole1_as.021 (TSO3)"
+  ]
+ },
+ "Esses": {
+  "his_s": [
+   596.0,
+   654.4
+  ],
+  "his_front_m": 13.4,
+  "model": "bah_building_grandstand_l",
+  "units_planned": 1,
+  "set_back_m": 0.0,
+  "step_m": 7.5,
+  "units": 1,
+  "clutter_cut": [
+   "speaker pole1_as.021 (TSO3)"
+  ]
+ },
+ "the Toe": {
+  "his_s": [
+   989.4,
+   1044.2
+  ],
+  "his_front_m": 28.0,
+  "model": "bah_building_grandstand_k",
+  "units_planned": 2,
+  "set_back_m": 0.0,
+  "units": 2,
+  "left_out": [],
+  "clutter_cut": [
+   "speaker pole1_as.021 (TSO3)"
+  ]
+ },
+ "Inner Loop": {
+  "his_s": [
+   4714.6,
+   4758.2
+  ],
+  "his_front_m": 25.4,
+  "model": "bah_building_grandstand_l",
+  "units_planned": 1,
+  "set_back_m": 0.0,
+  "step_m": -5.0,
+  "units": 1,
+  "clutter_cut": [
+   "speaker pole1_as.000 (TSO3)"
+  ]
+ },
+ "T11 approach": {
+  "his_s": [
+   5077.6,
+   5119.1
+  ],
+  "his_front_m": 24.2,
+  "model": "bah_building_grandstand_l",
+  "units_planned": 1,
+  "set_back_m": 0.0,
+  "step_m": 0.0,
+  "units": 1,
+  "clutter_cut": [
+   "speaker pole1_as.000 (TSO3)"
+  ]
+ },
+ "last corner": {
+  "his_s": [
+   5270.2,
+   5333.1
+  ],
+  "his_front_m": 23.6,
+  "model": "bah_building_grandstand_k",
+  "units_planned": 2,
+  "set_back_m": 0.0,
+  "units": 2,
+  "left_out": [],
+  "clutter_cut": []
+ }
+}
