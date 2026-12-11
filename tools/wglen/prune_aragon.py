@@ -7,7 +7,10 @@ import sys
 
 import prune_dead as P
 
-P.DEAD = list(P.DEAD) + [r"terrain/textures/bah_rumble_unique_a_01_dh\.tif"]
+P.DEAD = [d.replace("|bah_building_grandstand_l|", "|") for d in P.DEAD] + [r"terrain/textures/bah_rumble_unique_a_01_dh\.tif"]
+# lesson 46: EA's large grandstand stands in LilSki's stands' places; Dubai's list has it dead (Dubai places none).  The
+# assert at prune_dead's end stopped W11's first run when the trackside layer named it, as it should
+assert not any("grandstand_l" in d for d in P.DEAD)
 
 if __name__ == "__main__":
     P.main(*sys.argv[1:])
