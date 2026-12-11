@@ -460,6 +460,14 @@ def _cut_over_tunnels(k, raw_read) -> int:
     return n
 
 
+def _his_stands_salt() -> int:
+    """Lesson 46: the stands' drop changes the import; the stage cache's key must know it (1.0.8's first build reused
+    1.0.7's import with his stands in: the salt carried DROP_EXACT's length, not this list)."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    import his_stands
+    return 1 + len(his_stands.DROP) if his_stands.enabled() else 0
+
+
 def _drop_nodes(k) -> int:
     n = 0
     for node, _ in k.world_meshes():
@@ -566,7 +574,7 @@ def _install_keepout():
     from egoformats.trn import TrackCollision, WALL_MATERIALS
     from egoformats.trnquery import Ground
     from terraingen.objload import load_obj
-    AP.ACPROPS_SALT = AP.ACPROPS_SALT * 100000 + KEEPOUT_SALT + 10**19 * len(DROP_EXACT) + 10**21 * 33 + 10**12 * int(round((HIS_OVER_APRON_SINK_M + 1) * 100)) + 10**16 * OPAQUE_SALT  # 0.29b: the apron sink re-imports; 0.33: opaque textures
+    AP.ACPROPS_SALT = AP.ACPROPS_SALT * 100000 + KEEPOUT_SALT + 10**19 * len(DROP_EXACT) + 10**21 * 33 + 10**12 * int(round((HIS_OVER_APRON_SINK_M + 1) * 100)) + 10**16 * OPAQUE_SALT + 10**23 * _his_stands_salt()  # 0.29b: the apron sink re-imports; 0.33: opaque textures
     obj = Path(os.environ["ARAGON_OBJ"])
     trn = Path(os.environ["ARAGON_TRN"])
     Base = KO.Keepout
