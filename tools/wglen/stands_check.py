@@ -94,7 +94,8 @@ def main(pkg, gd, trn, terrain, cfg, out):
     # post, a marshal post).  Markers nobody sees (audio, vfx, lights, cameras, markup) may stand in it.
     unseen = ("audio_", "vfx", "lights", "camera", "trackmarkup", "-ai.layer", "lightprobes", "route_overrides", "track_data",
               "timeofday", "post_process", "fog", "compass", "straight_mode", "cutscene", "dynamic_racing_line", "skydome",
-              "animations", "terrain.layer", "grandstand-crowd", "trackside_buildings", "safety_car")
+              "animations", "terrain.layer", "grandstand-crowd", "trackside_buildings", "safety_car",
+              "grandstand_dressing")    # the stand's own kit (EA's fan flags and rail banners), placed with it
     polys = [Polygon(st["footprint"]).buffer(-0.3) for st in sites]
     inside, barriers = {}, []
     for r in e.resources:
