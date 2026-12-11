@@ -233,7 +233,13 @@ def import_lift(erp: Erp, feet: np.ndarray) -> tuple[np.ndarray, dict]:
 
 def card_members(erp: Erp, C: np.ndarray, track: cKDTree):
     F = card_feet()
+    n_all = len(F)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import his_stands
+    if his_stands.enabled():                     # lesson 46: his stands left, EA's (trackside) stand there with their people
+        F = F[his_stands.cards_off_stands(F)]
     lift, rep = import_lift(erp, F)
+    rep["cards_on_his_stands_dropped"] = int(n_all - len(F))
     P = F.copy()
     P[:, 1] += lift + HIP_M
     _, i = track.query(P[:, [0, 2]])

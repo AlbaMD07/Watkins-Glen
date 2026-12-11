@@ -29,6 +29,8 @@ Edits:
     under the x-mode marking").  It skips "outer", as lint's own mesh loader does.
   * trackside: marshal posts only behind a wall (require_wall, as KMT's stands2 rebuilt them): the T13
     hairpin's inside has no barrier, and 3 posts stood on drivable run-off there (lint scene.drivable).
+  * trackside's grandstands (lesson 46) search for free ground from min_offset to the site's max_offset (his stand's
+    front line + 12 m) in 1 m steps, not to 120 m in 2 m steps: EA's stand stands where his did, or is reported skipped.
   * sceneaudit / f1garages: Aragón mirrored Bahrain's pit set (its pit lane is on the driver's left); Watkins Glen
     runs clockwise with its pit lane on the driver's right, as Bahrain: no flip, nothing to accept (lesson 7).
   * flags: route3.flag() draws Kuwait's flag into the menu pictures and stocklayers paints it on the race-intro
@@ -113,6 +115,9 @@ EDITS: dict[str, list[tuple[str, str, object]]] = {
          'if r.name.endswith("_terrain.idf?context=render") and "outer" not in r.name).split(".idf")[0]', 1),
     ],
     "kuwaitpkg.trackside": [
+        # lesson 46: a grandstand stays near the stand it replaces (his front line + PUSH_M), else it is reported skipped
+        ('for o in np.arange(float(st.get("min_offset", 12.0)), 120.0, 2.0):',
+         'for o in np.arange(float(st.get("min_offset", 12.0)), float(st.get("max_offset", 120.0)) + 0.01, 1.0):', 1),
         ('posts = marshal_posts(W, P, crowd, float(cfg.get("marshal_spacing_m", 215.0)), rep)',
          'posts = marshal_posts(W, P, crowd, float(cfg.get("marshal_spacing_m", 215.0)), rep, require_wall=True)\n'
          '    __import__("hut_posts").extend(W, P, crowd, posts, rep)   # Aragon 0.54: flag marshals at Fenryr\'s huts', 1),

@@ -487,6 +487,12 @@ def install():
                 print(f"[tg_run] {os.path.basename(str(path))}: {n} opaque materials' textures made fully opaque", file=sys.stderr)
         if load_mesh:
             dropped = _drop_nodes(k)
+            if os.path.basename(str(path)) == "lilski_watkins_glen.kn5":      # lesson 46: EA's stands in his stands' places
+                sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+                import his_stands
+                if his_stands.enabled():
+                    print(f"[tg_run] {os.path.basename(str(path))}: {his_stands.drop(k)} stand nodes left out "
+                          f"(his 9 stands and what hangs on them; EA's grandstands stand there: lesson 46)", file=sys.stderr)
             if dropped:
                 print(f"[tg_run] {os.path.basename(str(path))}: {dropped} AC-only nodes left out ({DROP_NODES})", file=sys.stderr)
             st = _bake(k)

@@ -38,6 +38,10 @@ Dubai-Autodrome and MotorLand Aragón. The sibling repositories are checked out 
 - **Colours: never desaturate.** Keep the track's colours (kerbs, run-off paint, edge bands, logos, seats) as vivid as
   the source, or brighter.
 - **Wear the hat of an OCD architect:** every off-track shape neat and deliberate.
+- **EA's elements in place of the author's wherever EA's stock has one** (the user, 11 Dec 2026: "replace all original
+  creator's elements with EA's if there are available in stock tracks"). LilSki's model says what and where; EA's assets
+  are the material (Dubai lesson 38). One family per build, in `docs/reviews/EA_REPLACEMENTS.md`'s order; his piece and
+  everything hanging on it leave the import, nothing left floating. His buildings stay where EA has nothing that fits.
 - Cars stay 1.5 m from the white lines (`SHRINK_M = 1.5`).
 - **The US flag:** 13 horizontal stripes, red at top and bottom; the blue canton with 50 white stars at the hoist,
   top left as the flag flies to the viewer's right.
